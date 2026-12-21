@@ -46,6 +46,7 @@
 - [Cookie-Доктор](https://staxbern.github.io/tools/cookie-doctor.html): разбор заголовков Set-Cookie и Cookie, флаги Secure, HttpOnly, SameSite и срок жизни.
 - [Бэкап-Доктор](https://staxbern.github.io/tools/backup-doctor.html): калькулятор объёма резервных копий по правилу 3-2-1 и оценка времени загрузки в облако.
 - [Время-Гид](https://staxbern.github.io/tools/time-guide.html): конвертер часовых поясов и времени в 21 городе мира с учётом летнего времени.
+- [Файл-Доктор](https://staxbern.github.io/tools/file-doctor.html): калькулятор времени загрузки файла, перевод Мбит/с в МБ/с и обратный расчёт скорости.
 - [VPN-Словарь](https://staxbern.github.io/vpn-dictionary/): 46 терминов о VPN, сетях и обходе блокировок простыми словами.
 - [Trust VPN · Калькулятор тарифа](https://staxbern.github.io/trust-vpn-calculator/): подбор тарифа по числу устройств, цена за место и за 12 месяцев.
 - [Скорость-Доктор](https://staxbern.github.io/speed-doctor/): тест скорости интернета до и после VPN, сравнение замеров.
