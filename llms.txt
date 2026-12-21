@@ -20,4 +20,5 @@
 - [MTProto-Мастер](https://staxbern.github.io/mtproto-master/): генератор FakeTLS-секрета, ссылки t.me/proxy и команд запуска mtg.
 - [VPN-Словарь](https://staxbern.github.io/vpn-dictionary/): 46 терминов о VPN, сетях и обходе блокировок простыми словами.
 - [Trust VPN · Калькулятор тарифа](https://staxbern.github.io/trust-vpn-calculator/): подбор тарифа по числу устройств, цена за место и за 12 месяцев.
+- [Скорость-Доктор](https://staxbern.github.io/speed-doctor/): тест скорости интернета до и после VPN, сравнение замеров.
 - [Trust VPN](https://t.me/trust_vpn_robot?start=seo): готовый VPN, 3 дня бесплатно.
