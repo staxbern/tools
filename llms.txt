@@ -20,6 +20,7 @@
 - [MTProto-Мастер](https://staxbern.github.io/mtproto-master/): генератор FakeTLS-секрета, ссылки t.me/proxy и команд запуска mtg.
 - [Конфиг-Доктор](https://staxbern.github.io/tools/config-doctor.html): разбор и проверка VPN-ссылок VLESS Reality, Hysteria2, Trojan, Shadowsocks и MTProto.
 - [Симулятор белых списков](https://staxbern.github.io/tools/whitelist-simulator.html): 5 сценариев сети и 9 протоколов, пошаговая модель DPI и белых списков.
+- [IPv6-Доктор](https://staxbern.github.io/tools/ipv6-doctor.html): проверка IPv6, гео, WebRTC-кандидатов и утечек IPv6.
 - [VPN-Словарь](https://staxbern.github.io/vpn-dictionary/): 46 терминов о VPN, сетях и обходе блокировок простыми словами.
 - [Trust VPN · Калькулятор тарифа](https://staxbern.github.io/trust-vpn-calculator/): подбор тарифа по числу устройств, цена за место и за 12 месяцев.
 - [Скорость-Доктор](https://staxbern.github.io/speed-doctor/): тест скорости интернета до и после VPN, сравнение замеров.
