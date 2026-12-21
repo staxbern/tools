@@ -16,6 +16,7 @@
 | VPN-Панель | Веб-панель управления AmneziaWG / WireGuard сервером | https://staxbern.github.io/vpn-panel/ |
 | DPI-Тест | Проверка доступности популярных сервисов | https://staxbern.github.io/dpi-test/ |
 | UDP-Доктор | Проверка UDP и QUIC через STUN, выбор протокола | https://staxbern.github.io/udp-doctor/ |
+| DNS-Доктор | Проверка DoH-резолверов и фильтрации домена | https://staxbern.github.io/dns-doctor/ |
 | IP-Доктор | Проверка IP, утечки WebRTC и браузера | https://staxbern.github.io/ip-doctor/ |
 | Пароль-Мастер | Генератор паролей и проверка стойкости | https://staxbern.github.io/password-master/ |
 | Trust VPN Гид | 20 статей о белых списках, устройствах, играх и обходе блокировок | https://staxbern.github.io/trust-vpn-guide/ |
