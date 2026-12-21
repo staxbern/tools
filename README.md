@@ -34,7 +34,7 @@
 | Утечка-Доктор | Проверка пароля по базе Pwned Passwords (k-anonymity) | https://staxbern.github.io/leak-doctor/ |
 | Часы-Доктор | Проверка точности времени для VPN и TLS | https://staxbern.github.io/clock-doctor/ |
 | Выбор-Гид | VPN, прокси, MTProto или Tor: подбор по задаче и сравнение | https://staxbern.github.io/choice-guide/ |
-| Страны-Гид Trust VPN | 9 стран серверов и подбор локации под задачу | https://staxbern.github.io/tools/countries-guide.html |
+| Страны-Гид Trust VPN | 9 стран серверов и подбор локации под задачу | https://staxbern.github.io/countries-guide/ |
 | Клиент-Гид | Какое приложение выбрать для ключа Trust VPN по платформе | https://staxbern.github.io/client-guide/ |
 | TOTP-Мастер | Генератор 2FA-кодов из Base32-секрета (RFC 6238) | https://staxbern.github.io/totp-master/ |
 | Почта-Доктор | Проверка MX, SPF, DMARC и DKIM домена через DoH | https://staxbern.github.io/mail-doctor/ |
