@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookie-Доктор: разбор Set-Cookie и Cookie, флаги Secure, HttpOnly, SameSite</title>
+<meta name="description" content="Вставьте заголовок Set-Cookie или Cookie и проверьте атрибуты: Secure, HttpOnly, SameSite, Max-Age, Expires, Domain, Path, префиксы __Host- и __Secure-. Доктор покажет срок жизни, размер, опасные сочетания и даст рекомендации.">
+<meta name="keywords" content="set-cookie разбор, проверить cookie, secure httponly samesite, атрибуты cookie, samesite none без secure, max-age и expires, cookie заголовок проверить, __host- cookie, безопасность cookie, cookie калькулятор">
+<meta property="og:title" content="Cookie-Доктор: разбор и проверка атрибутов cookie">
+<meta property="og:description" content="Вставьте Set-Cookie или Cookie: флаги, срок жизни, размер, опасные сочетания и понятные рекомендации.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://staxbern.github.io/tools/cookie-doctor.html">
+<link rel="canonical" href="https://staxbern.github.io/tools/cookie-doctor.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050b16'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2322d3ee' stroke-width='5'/%3E%3Ccircle cx='25' cy='25' r='3.5' fill='%23fb923c'/%3E%3Ccircle cx='38' cy='23' r='2.5' fill='%23fb923c'/%3E%3Ccircle cx='35' cy='38' r='3.5' fill='%23fb923c'/%3E%3Ccircle cx='23' cy='39' r='2.5' fill='%23fb923c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b16;--bg2:#0b1426;--panel:#0f1c33;--panel2:#152645;--line:rgba(103,232,249,.16);--ink:#f0f9ff;--muted:#94a3b8;--dim:#64748b;--acc:#22d3ee;--cta:#fb923c;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--radius:16px;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(700px 320px at 85% -5%,rgba(34,211,238,.14),transparent 70%),radial-gradient(500px 300px at 0% 35%,rgba(251,146,60,.07),transparent 70%),var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit;cursor:pointer}::selection{background:var(--acc);color:#04212b}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(5,11,22,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:10px;padding:12px 0}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.02em}.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}.logo-mark svg{width:21px;height:21px}.logo em{font-style:normal;color:var(--acc)}
+.top .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;border:1px solid transparent;cursor:pointer;transition:transform .12s,background .2s,border-color .2s;text-align:center}.btn:hover{transform:translateY(-1px)}.btn-cta{background:var(--cta);color:#2b1000}.btn-cta:hover{background:#fdba74}.btn-acc{background:var(--acc);color:#04212b}.btn-acc:hover{background:#67e8f9}.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn-ghost:hover{border-color:var(--acc);color:var(--acc)}.btn-sm{padding:9px 13px;font-size:13px;border-radius:10px}.row{display:flex;flex-wrap:wrap;gap:8px}
+.hero{padding:34px 0 18px}.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 8px}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.06;letter-spacing:-.03em;margin:0 0 14px;font-weight:800;max-width:880px;text-wrap:balance}h1 em{font-style:normal;color:var(--acc)}
+.lead{color:#cbd5e1;font-size:clamp(1rem,1.6vw,1.12rem);margin:0;max-width:800px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;min-width:0}.card h2{font-size:1.15rem;margin:0 0 5px;letter-spacing:-.01em}.card .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.field{margin-bottom:12px}.field label.lbl{display:block;font-size:13px;font-weight:700;color:#dbe3ee;margin-bottom:5px}
+textarea.input{width:100%;min-height:120px;resize:vertical;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-family:var(--mono);font-size:12.5px;line-height:1.6;outline:none;color:#e2e8f0;display:block;cursor:text;white-space:pre;overflow:auto}textarea.input:focus{border-color:var(--acc)}
+.hint{color:var(--dim);font-size:12px;margin:5px 0 0;line-height:1.5}
+.result{display:none}.result.show{display:block}
+.verdict{padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:var(--bg2);font-size:13.5px;color:#cbd5e1;line-height:1.55;margin-bottom:12px}.verdict b{display:block;color:#fff;font-size:15px;margin-bottom:3px}.verdict.ok{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.06)}.verdict.warn{border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.06)}.verdict.bad{border-color:rgba(251,113,133,.45);background:rgba(251,113,133,.06)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:14px}.metric{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}.metric .lbl{font-size:11px;color:var(--muted);margin-bottom:3px;font-weight:600}.metric b{font-family:var(--mono);font-size:1.15rem;color:#fff;letter-spacing:-.02em}.metric.bad b{color:var(--bad)}.metric.warn b{color:var(--warn)}.metric.ok b{color:var(--ok)}
+.cookie{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;min-width:0}.cookie.bad{border-color:rgba(251,113,133,.4)}.cookie.warn{border-color:rgba(251,191,36,.32)}.chead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}.chead b{font-family:var(--mono);font-size:14.5px;color:#fff;word-break:break-all}.cval{font-family:var(--mono);font-size:11.5px;color:#94a3b8;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 9px;word-break:break-all;line-height:1.5;margin-bottom:9px}.cval b{color:var(--muted);font-weight:700;margin-right:6px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.pill{font-family:var(--mono);font-size:10.5px;font-weight:700;border-radius:7px;padding:2px 7px;border:1px solid var(--line);background:var(--panel);color:var(--muted);white-space:nowrap}.pill.on{color:var(--ok);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.07)}.pill.off{color:#fca5a5;border-color:rgba(251,113,133,.35);background:rgba(251,113,133,.07)}.pill.ss{color:#a5f3fc;border-color:rgba(34,211,238,.3);background:rgba(34,211,238,.08)}.pill.warnp{color:#fde68a;border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.06)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:9px}.fact{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 9px;min-width:0}.fact .k{font-size:10.5px;color:var(--dim);margin-bottom:1px}.fact b{display:block;font-family:var(--mono);font-size:11.5px;color:#dbe3ee;word-break:break-word;line-height:1.4;font-weight:700}
+.issues{display:grid;gap:6px}.issue{display:flex;gap:8px;font-size:12.5px;line-height:1.5;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--panel)}.issue .ic{flex:none;font-family:var(--mono);font-weight:800;font-size:11px;border-radius:5px;padding:0 5px;height:18px;display:grid;place-items:center;margin-top:1px}.issue.bad .ic{background:rgba(251,113,133,.16);color:var(--bad)}.issue.warn .ic{background:rgba(251,191,36,.15);color:var(--warn)}.issue.info .ic{background:rgba(34,211,238,.12);color:var(--acc)}.issue.ok .ic{background:rgba(52,211,153,.14);color:var(--ok)}.issue.bad{border-color:rgba(251,113,133,.35)}.issue.warn{border-color:rgba(251,191,36,.3)}.issue span{color:#cbd5e1}.issue b{color:#fff}
+.attrspec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}.spec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.spec b{display:block;font-family:var(--mono);font-size:12.5px;color:var(--acc);margin-bottom:4px}.spec p{margin:0;color:#b6c2d4;font-size:13px;line-height:1.55}.spec p code{font-family:var(--mono);font-size:11px;color:#a5f3fc;background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 4px}
+.steps{counter-reset:st;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.steps li{counter-increment:st;position:relative;padding-left:36px;font-size:13.5px;color:#cbd5e1;line-height:1.6;min-width:0}.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:8px;background:var(--acc);color:#04212b;font-size:12px;font-weight:800;display:grid;place-items:center}.steps b{color:#fff}.steps code{font-family:var(--mono);font-size:11.5px;color:#a5f3fc;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;word-break:break-all}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}.tip{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.tip h3{font-size:14.5px;margin:0 0 6px}.tip p{margin:0;color:#b6c2d4;font-size:13.5px;line-height:1.55}
+.faq details{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:0 15px;margin-bottom:8px}.faq details[open]{border-color:rgba(34,211,238,.35)}.faq summary{cursor:pointer;list-style:none;padding:13px 26px 13px 0;font-weight:700;font-size:14.5px;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--acc);font-size:20px}.faq details[open] summary::after{content:"−"}.faq .a{color:#cbd5e1;font-size:13.5px;padding:0 0 14px;line-height:1.6}.faq .a p{margin:0 0 8px}.faq .a p:last-child{margin:0}.faq .a code{font-family:var(--mono);font-size:11.5px;color:#a5f3fc;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 4px;word-break:break-all}
+.cta-box{padding:20px;border-radius:16px;border:1px solid rgba(251,146,60,.4);background:linear-gradient(150deg,#13233d,#0a1222);display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}.cta-box .txt{flex:1;min-width:250px}.cta-box b{display:block;font-size:1.15rem;margin-bottom:4px}.cta-box p{margin:0;color:#cbd5e1;font-size:13.5px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.glink{display:flex;flex-direction:column;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 14px;transition:border-color .15s}.glink:hover{border-color:var(--acc)}.glink b{font-size:14px}.glink span{color:var(--muted);font-size:12.5px}
+footer{margin-top:26px;border-top:1px solid var(--line);padding:20px 0 34px;color:var(--dim);font-size:12.5px;line-height:1.8}footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}footer a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.attrspec{grid-template-columns:minmax(0,1fr)}.tips{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.links{grid-template-columns:minmax(0,1fr)}.top .btn-ghost{display:none}.top .logo em{display:none}.hero{padding-top:24px}.card{padding:16px}.cta-box{padding:16px}.logo{font-size:16px}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cookie-Доктор","url":"https://staxbern.github.io/tools/cookie-doctor.html","applicationCategory":"SecurityApplication","operatingSystem":"Any","inLanguage":"ru-RU","description":"Разбор и проверка cookie из заголовков Set-Cookie и Cookie: Secure, HttpOnly, SameSite, Max-Age, Expires, Domain, Path, префиксы __Host- и __Secure-, срок жизни, размер и рекомендации.","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Что делает атрибут Secure у cookie?","acceptedAnswer":{"@type":"Answer","text":"Cookie с Secure отправляется только по HTTPS. Без него браузер может передать cookie по открытому HTTP, и её перехватят в публичной сети. Для сессионных и авторизационных cookie Secure обязателен."}},
+{"@type":"Question","name":"Зачем нужен HttpOnly?","acceptedAnswer":{"@type":"Answer","text":"HttpOnly запрещает читать cookie из JavaScript через document.cookie. Это защищает сессионную cookie от кражи через XSS-скрипт. Если значение нужно читать в JS, храните там нечувствительные данные."}},
+{"@type":"Question","name":"Как работает SameSite?","acceptedAnswer":{"@type":"Answer","text":"SameSite ограничивает отправку cookie в межсайтовых запросах. Lax отправляет cookie при переходах по ссылкам с другого сайта, но не в большинстве фоновых запросов. Strict не отправляет cookie с чужих сайтов совсем. None отправляет всегда, но требует Secure; без Secure браузер такую cookie отклонит."}},
+{"@type":"Question","name":"Чем отличаются Max-Age и Expires?","acceptedAnswer":{"@type":"Answer","text":"Max-Age задаёт срок жизни в секундах от момента получения, Expires задаёт конкретную дату. Если указаны оба, браузер использует Max-Age. Без обоих атрибутов cookie сессионная и удаляется при закрытии браузера. Chrome ограничивает срок жизни cookie 400 днями."}},
+{"@type":"Question","name":"Что такое префиксы __Host- и __Secure-?","acceptedAnswer":{"@type":"Answer","text":"__Secure- требует, чтобы cookie ставилась с флагом Secure. __Host- строже: нужны Secure, Path=/ и отсутствие Domain. Браузер отклонит cookie, если условия не выполнены, поэтому такие префиксы защищают от подмены cookie с поддомена."}},
+{"@type":"Question","name":"Cookie-Доктор отправляет мои cookie на сервер?","acceptedAnswer":{"@type":"Answer","text":"Нет. Разбор идёт в браузере, текст никуда не передаётся. Но не вставляйте сюда настоящие рабочие токены на чужих компьютерах: это чувствительные данные."}}
+]}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="#22d3ee" stroke-width="5"/><circle cx="25" cy="25" r="3.5" fill="#fb923c"/><circle cx="38" cy="23" r="2.5" fill="#fb923c"/><circle cx="35" cy="38" r="3.5" fill="#fb923c"/><circle cx="23" cy="39" r="2.5" fill="#fb923c"/></svg></span><span>Cookie<em>-Доктор</em></span></a>
+  <div class="spacer"></div>
+  <a class="btn btn-ghost btn-sm" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a>
+  <a class="btn btn-cta btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">3 дня бесплатно</a>
+</div></header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <p class="kicker">Set-Cookie · Secure · HttpOnly · SameSite · Max-Age · __Host-</p>
+    <h1>Разбор и проверка <em>cookie</em></h1>
+    <p class="lead">Вставьте заголовок Set-Cookie из ответа сервера или Cookie из запроса. Cookie-Доктор проверит флаги Secure, HttpOnly и SameSite, срок жизни, размер и префиксы __Host- и __Secure-, наймёт опасные сочетания и объяснит, что исправить.</p>
+  </section>
+
+  <section class="card">
+    <h2>1. Заголовок cookie</h2>
+    <p class="sub">Можно вставить одну или несколько строк. Префикс <code>Set-Cookie:</code> и <code>Cookie:</code> необязателен. Разбор идёт в браузере, данные никуда не отправляются.</p>
+    <div class="field">
+      <label class="lbl" for="input">Set-Cookie или Cookie</label>
+      <textarea class="input" id="input" spellcheck="false" autocomplete="off" placeholder="Set-Cookie: session_id=abc123; Path=/; Secure; HttpOnly; SameSite=Lax"></textarea>
+      <p class="hint" id="hint">Вставьте заголовок и нажмите «Проверить» или выберите пример.</p>
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-acc" id="runBtn">Проверить</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="sampleGood">Пример: хорошая сессия</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="sampleBad">Пример: трекер с ошибками</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="sampleReq">Пример: Cookie из запроса</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="clearBtn">Очистить</button>
+    </div>
+  </section>
+
+  <section class="result" id="result" aria-live="polite">
+    <section class="card">
+      <h2>2. Итог</h2>
+      <div class="verdict" id="verdict"></div>
+      <div class="metrics" id="metrics"></div>
+      <p class="hint" style="margin:0">Критичные проблемы обычно связаны с отсутствием Secure у сессионной cookie, SameSite=None без Secure или нарушением правил префиксов __Host- и __Secure-.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Разбор cookie</h2>
+      <p class="sub" id="listSub">Каждая cookie показана отдельно: значение, флаги, срок жизни, домен, путь и найденные замечания.</p>
+      <div id="list"></div>
+    </section>
+  </section>
+
+  <section>
+    <h2 style="font-size:1.2rem;margin:0 0 10px">Что означают атрибуты</h2>
+    <div class="attrspec">
+      <div class="spec"><b>Secure</b><p>Cookie отправляется только по HTTPS. Без него браузер передаст её и по открытому HTTP. Для сессий и авторизации обязателен.</p></div>
+      <div class="spec"><b>HttpOnly</b><p>Запрещает доступ к cookie из JavaScript через <code>document.cookie</code>. Защищает сессию от кражи через XSS.</p></div>
+      <div class="spec"><b>SameSite=Lax</b><p>Хороший выбор по умолчанию: cookie уходит при обычных переходах по ссылкам, но не в большинстве фоновых межсайтовых запросов.</p></div>
+      <div class="spec"><b>SameSite=Strict</b><p>Cookie не отправляется с чужих сайтов совсем. Подходит для чувствительных действий, но переход по внешней ссылке может показать вас разлогиненным.</p></div>
+      <div class="spec"><b>SameSite=None</b><p>Cookie отправляется во всех запросах, в том числе межсайтовых. Требует <code>Secure</code>, иначе браузер её отклонит.</p></div>
+      <div class="spec"><b>Max-Age и Expires</b><p><code>Max-Age</code> задаёт срок в секундах от текущего момента, <code>Expires</code> конкретную дату. Если есть оба, используется <code>Max-Age</code>. Без них cookie сессионная.</p></div>
+      <div class="spec"><b>Domain и Path</b><p><code>Domain=.example.com</code> расширяет cookie на поддомены. <code>Path=/</code> отправляет её на весь сайт. Чем шире область, тем больше мест, где cookie может утечь.</p></div>
+      <div class="spec"><b>__Host- и __Secure-</b><p><code>__Host-</code> требует <code>Secure</code>, <code>Path=/</code> и отсутствие <code>Domain</code>. <code>__Secure-</code> требует только <code>Secure</code>. Браузер отклонит cookie с нарушением правил.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Как проверить cookie в своём браузере</h2>
+    <ol class="steps">
+      <li><b>Откройте инструменты разработчика.</b> Нажмите <code>F12</code> или <code>Ctrl+Shift+I</code> и перейдите на вкладку Application (Приложение).</li>
+      <li><b>Найдите Cookies.</b> Слева выберите раздел Storage, затем Cookies и нужный сайт. Там видны имена, значения, домен, путь, срок и флаги.</li>
+      <li><b>Проверьте сессионные cookie.</b> У cookie с сессией или токеном должны стоять Secure, HttpOnly и SameSite=Lax или Strict.</li>
+      <li><b>Скопируйте заголовок ответа.</b> Во вкладке Network выберите запрос и посмотрите Response Headers: строки Set-Cookie можно вставить сюда для быстрой проверки.</li>
+      <li><b>Удалите лишнее.</b> Рекламные и трекинговые cookie с сроком в годы лучше блокировать в настройках браузера или расширением.</li>
+      <li><b>Помните про XSS.</b> HttpOnly защищает cookie, но не саму страницу. Следите за обновлениями сайта и не ставьте сомнительные расширения.</li>
+    </ol>
+  </section>
+
+  <section class="tips">
+    <div class="tip"><h3>Срок жизни</h3><p>Сессионной cookie хватит до закрытия браузера. Если сессия должна жить дольше, ставьте разумный срок, например 7-30 дней, а не годы.</p></div>
+    <div class="tip"><h3>SameSite=None</h3><p>Нужен для встраивания и кросс-доменных виджетов, но только вместе с Secure. Для обычного сайта достаточно Lax.</p></div>
+    <div class="tip"><h3>Размер cookie</h3><p>Браузеры обычно принимают cookie до 4096 байт вместе с именем и атрибутами. Длинные токены лучше хранить в защищённом хранилище на сервере.</p></div>
+  </section>
+
+  <section class="faq">
+    <h2 style="font-size:1.2rem;margin:0 0 10px">Частые вопросы о cookie</h2>
+    <details><summary>Что делает атрибут Secure у cookie?</summary><div class="a"><p>Cookie с Secure отправляется только по HTTPS. Без него браузер может передать cookie по открытому HTTP, и её перехватят в публичной сети. Для сессионных и авторизационных cookie Secure обязателен.</p></div></details>
+    <details><summary>Зачем нужен HttpOnly?</summary><div class="a"><p>HttpOnly запрещает читать cookie из JavaScript через document.cookie. Это защищает сессионную cookie от кражи через XSS-скрипт. Если значение нужно читать в JS, храните там нечувствительные данные.</p></div></details>
+    <details><summary>Как работает SameSite?</summary><div class="a"><p>SameSite ограничивает отправку cookie в межсайтовых запросах. Lax отправляет cookie при переходах по ссылкам с другого сайта, но не в большинстве фоновых запросов. Strict не отправляет cookie с чужих сайтов совсем. None отправляет всегда, но требует Secure; без Secure браузер такую cookie отклонит.</p></div></details>
+    <details><summary>Чем отличаются Max-Age и Expires?</summary><div class="a"><p>Max-Age задаёт срок жизни в секундах от момента получения, Expires задаёт конкретную дату. Если указаны оба, браузер использует Max-Age. Без обоих атрибутов cookie сессионная и удаляется при закрытии браузера. Chrome ограничивает срок жизни cookie 400 днями.</p></div></details>
+    <details><summary>Что такое префиксы __Host- и __Secure-?</summary><div class="a"><p>__Secure- требует, чтобы cookie ставилась с флагом Secure. __Host- строже: нужны Secure, Path=/ и отсутствие Domain. Браузер отклонит cookie, если условия не выполнены, поэтому такие префиксы защищают от подмены cookie с поддомена.</p></div></details>
+    <details><summary>Cookie-Доктор отправляет мои cookie на сервер?</summary><div class="a"><p>Нет. Разбор идёт в браузере, текст никуда не передаётся. Но не вставляйте сюда настоящие рабочие токены на чужих компьютерах: это чувствительные данные.</p></div></details>
+  </section>
+
+  <div class="cta-box">
+    <div class="txt">
+      <b>Публичный Wi-Fi и чужие cookie?</b>
+      <p>Trust VPN: 40+ серверов в 9 странах, протоколы VLESS Reality, gRPC и Hysteria2, бесплатный тест на 3 дня. Шифрует трафик в открытых сетях и обходит блокировки.</p>
+    </div>
+    <div class="row">
+      <a class="btn btn-cta" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">Открыть @trust_vpn_robot</a>
+      <a class="btn btn-ghost" href="https://staxbern.github.io/privacy-doctor/" target="_blank" rel="noopener">Приватность-Доктор</a>
+      <a class="btn btn-ghost" href="https://staxbern.github.io/phishing-doctor/" target="_blank" rel="noopener">Фишинг-Доктор</a>
+    </div>
+  </div>
+
+  <section>
+    <h2 style="font-size:1.2rem;margin:0 0 10px">Связанные инструменты</h2>
+    <div class="links">
+      <a class="glink" href="https://staxbern.github.io/privacy-doctor/" target="_blank" rel="noopener"><b>Приватность-Доктор</b><span>Чек-лист из 25 шагов для защиты аккаунтов</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/fingerprint-doctor.html" target="_blank" rel="noopener"><b>Отпечаток-Доктор</b><span>Цифровой отпечаток браузера и canvas</span></a>
+      <a class="glink" href="https://staxbern.github.io/config-doctor/" target="_blank" rel="noopener"><b>Конфиг-Доктор</b><span>Разбор VPN-ссылок и опасных настроек</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/telegram-doctor.html" target="_blank" rel="noopener"><b>Telegram-Доктор</b><span>Чек-лист из 12 шагов по безопасности</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/unicode-doctor.html" target="_blank" rel="noopener"><b>Юникод-Доктор</b><span>Скрытые символы, homoglyph и punycode</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener"><b>Все проекты</b><span>Хаб всех инструментов</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <div>Cookie-Доктор · разбор и проверка cookie. <a href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a> · <a href="https://github.com/staxbern/tools" target="_blank" rel="noopener">GitHub</a></div>
+  </footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var ATTRS={secure:1,httponly:1,samesite:1,'max-age':1,expires:1,domain:1,path:1,priority:1,partitioned:1,'sameparty':1};
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function norm(s){ return String(s||'').trim(); }
+function splitLine(line){
+ // split by ; but respect quoted strings in Expires
+ var parts=[], cur='', q=false;
+ for(var i=0;i<line.length;i++){
+  var ch=line[i];
+  if(ch==='"'){ q=!q; cur+=ch; continue; }
+  if(ch===';'&&!q){ parts.push(cur); cur=''; continue; }
+  cur+=ch;
+ }
+ if(cur.trim()!=='') parts.push(cur);
+ return parts.map(norm).filter(Boolean);
+}
+function parseInput(raw){
+ var lines=raw.split(/\r?\n/).map(norm).filter(Boolean);
+ var cookies=[], warnings=[];
+ if(!lines.length) return {cookies:cookies,warnings:warnings};
+ lines.forEach(function(line){
+  var m=line.match(/^(set-cookie|cookie)\s*:\s*(.*)$/i);
+  if(m){
+   var prefix=m[1].toLowerCase();
+   line=m[2];
+   var sm=line.indexOf(';');
+   var first=sm>=0?line.slice(0,sm):line;
+   if(first.indexOf('=')<0){ warnings.push('Строка без пары name=value: '+esc(line.slice(0,40))); return; }
+   var parts=sm>=0?splitLine(line.slice(sm+1)):[];
+   // if Cookie: header, every part is a pair
+   if(prefix==='cookie'){
+    var pairs=[first].concat(parts.filter(function(p){return p.indexOf('=')>=0 && !ATTRS[p.split('=')[0].trim().toLowerCase()];}));
+    pairs.forEach(function(p){
+     var idx=p.indexOf('='); if(idx<0) return;
+     cookies.push({name:norm(p.slice(0,idx)),value:norm(p.slice(idx+1)),attrs:{},request:true,raw:p});
+    });
+    return;
+   }
+   // Set-Cookie
+   var c={name:'',value:'',attrs:{},request:false,raw:line};
+   var eq=first.indexOf('=');
+   c.name=norm(first.slice(0,eq)); c.value=norm(first.slice(eq+1));
+   parts.forEach(function(part){
+    var ai=part.indexOf('=');
+    if(ai<0){ c.attrs[part.trim().toLowerCase()]=true; return; }
+    var k=part.slice(0,ai).trim().toLowerCase(), v=norm(part.slice(ai+1));
+    if(!ATTRS[k] && k.indexOf('=')<0 && c.request){ /* ignore */ }
+    c.attrs[k]=v.replace(/^"|"$/g,'');
+   });
+   cookies.push(c);
+   return;
+  }
+  // no prefix: guess
+  var sm2=line.indexOf(';');
+  var first2=sm2>=0?line.slice(0,sm2):line;
+  if(first2.indexOf('=')<0){ warnings.push('Строка без пары name=value: '+esc(line.slice(0,40))); return; }
+  var parts2=sm2>=0?splitLine(line.slice(sm2+1)):[];
+  var looksSet=parts2.some(function(p){ return ATTRS[p.split('=')[0].trim().toLowerCase()]; });
+  if(looksSet){
+   var c2={name:'',value:'',attrs:{},request:false,raw:line};
+   var eq2=first2.indexOf('=');
+   c2.name=norm(first2.slice(0,eq2)); c2.value=norm(first2.slice(eq2+1));
+   parts2.forEach(function(part){
+    var ai=part.indexOf('=');
+    if(ai<0){ c2.attrs[part.trim().toLowerCase()]=true; return; }
+    c2.attrs[part.slice(0,ai).trim().toLowerCase()]=norm(part.slice(ai+1)).replace(/^"|"$/g,'');
+   });
+   cookies.push(c2);
+  } else {
+   var pairs2=[first2].concat(parts2.filter(function(p){return p.indexOf('=')>=0;}));
+   pairs2.forEach(function(p){
+    var idx=p.indexOf('='); if(idx<0) return;
+    cookies.push({name:norm(p.slice(0,idx)),value:norm(p.slice(idx+1)),attrs:{},request:true,raw:p});
+   });
+  }
+ });
+ return {cookies:cookies,warnings:warnings};
+}
+function decodeVal(v){
+ try{ if(/%[0-9A-Fa-f]{2}/.test(v)) return decodeURIComponent(v); }catch(e){}
+ return '';
+}
+function looksJwt(v){ return /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(v)&&v.length>40; }
+function fmtDate(d){
+ try{ return d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(e){ return d.toISOString(); }
+}
+function fmtDur(sec){
+ if(sec<0) return 'истекла';
+ if(sec<3600) return 'через '+Math.round(sec/60)+' мин';
+ if(sec<86400) return 'через '+(sec/3600).toFixed(1).replace('.',',')+' ч';
+ if(sec<86400*365) return 'через '+Math.round(sec/86400)+' дн.';
+ return 'через '+(sec/(86400*365)).toFixed(1).replace('.',',')+' г.';
+}
+function analyzeCookie(c,now){
+ var a=c.attrs, issues=[], name=c.name, lower=name.toLowerCase();
+ var isSessionPrefix=/^__(host|secure)-/i.test(name);
+ var secure=a.secure===true||a.secure===''||String(a.secure).toLowerCase()==='secure';
+ secure=('secure' in a);
+ var httponly=('httponly' in a);
+ var samesite=('samesite' in a)?String(a.samesite).toLowerCase():'';
+ if(samesite && ['lax','strict','none'].indexOf(samesite)<0) samesite='invalid';
+ var maxAge=null;
+ if('max-age' in a){
+  var ma=parseInt(String(a['max-age']).replace(/^"|"$/g,''),10);
+  if(isFinite(ma)) maxAge=ma;
+ }
+ var expDate=null, expLabel='', expTime=null;
+ if(maxAge!==null){
+  expTime=now.getTime()/1000+maxAge;
+  expDate=new Date(expTime*1000);
+  expLabel='Max-Age='+maxAge+' ('+fmtDate(expDate)+', '+fmtDur(maxAge)+')';
+ } else if(a.expires){
+  var d=new Date(a.expires);
+  if(!isNaN(d.getTime())){
+   expDate=d; expTime=d.getTime()/1000;
+   expLabel='Expires='+a.expires+' ('+fmtDate(d)+', '+fmtDur(expTime-now.getTime()/1000)+')';
+  } else expLabel='Expires='+a.expires+' (не распознана дата)';
+ } else { expLabel='Сессионная (удаляется при закрытии браузера)'; }
+ var isSession=expTime===null;
+ var expired=expTime!==null&&expTime<now.getTime()/1000;
+ // prefix checks
+ if(/^__host-/i.test(name)){
+  if(!secure) issues.push({cls:'bad',t:'<b>Префикс __Host- требует Secure.</b> Браузер отклонит такую cookie.'});
+  else if(String(a.path||'')!=='/') issues.push({cls:'bad',t:'<b>Префикс __Host- требует Path=/.</b> Сейчас Path '+(a.path?esc(a.path):'не указан')+'.'});
+  else if(a.domain) issues.push({cls:'bad',t:'<b>Префикс __Host- запрещает атрибут Domain.</b> Уберите Domain, иначе браузер отклонит cookie.'});
+  else issues.push({cls:'ok',t:'<b>Префикс __Host- соблюдён:</b> Secure, Path=/ и без Domain.'});
+ } else if(/^__secure-/i.test(name)){
+  if(!secure) issues.push({cls:'bad',t:'<b>Префикс __Secure- требует Secure.</b> Браузер отклонит такую cookie.'});
+  else issues.push({cls:'ok',t:'<b>Префикс __Secure- соблюдён:</b> флаг Secure установлен.'});
+ }
+ // flags
+ if(!secure) issues.push({cls:'warn',t:'<b>Нет флага Secure.</b> Cookie может уйти по открытому HTTP. Добавьте Secure, особенно для авторизации и сессий.'});
+ if(!httponly) issues.push({cls:'warn',t:'<b>Нет флага HttpOnly.</b> Значение читается из JavaScript через document.cookie. Для сессионных cookie добавьте HttpOnly.'});
+ if(!samesite) issues.push({cls:'warn',t:'<b>SameSite не указан.</b> Поведение зависит от браузера и версии. Лучше явно указать SameSite=Lax или SameSite=Strict.'});
+ else if(samesite==='invalid') issues.push({cls:'warn',t:'<b>Неизвестное значение SameSite.</b> Допустимы Lax, Strict и None.'});
+ else if(samesite==='none'&&!secure) issues.push({cls:'bad',t:'<b>SameSite=None без Secure.</b> Современные браузеры отклонят такую cookie. Добавьте Secure.'});
+ // long-lived
+ if(!isSession&&expTime!==null&&!expired){
+  var life=expTime-now.getTime()/1000;
+  if(life>400*86400) issues.push({cls:'warn',t:'<b>Срок больше 400 дней.</b> Chrome ограничит жизнь cookie 400 днями. Укажите разумный срок, например 30-90 дней.'});
+  else if(life>180*86400) issues.push({cls:'info',t:'<b>Долгий срок жизни:</b> '+fmtDur(life)+'. Проверьте, нужна ли cookie столько храниться.'});
+ }
+ if(expired) issues.push({cls:'info',t:'<b>Срок действия истёк.</b> Cookie с таким заголовком будет удалена браузером.'});
+ // domain
+ if(a.domain){
+  var dom=String(a.domain);
+  if(dom.charAt(0)==='.') issues.push({cls:'info',t:'<b>Domain начинается с точки ('+esc(dom)+').</b> Ведущая точка в современных браузерах игнорируется, но cookie всё равно действует на поддомены.'});
+  if(/^\.?[a-z]{2,}$/i.test(dom)) issues.push({cls:'warn',t:'<b>Слишком широкий Domain:</b> '+esc(dom)+'. Проверьте, что cookie действительно нужна на всех поддоменах.'});
+ }
+ // size
+ var size=0;
+ try{ size=new Blob([c.raw]).size; }catch(e){ size=c.raw.length; }
+ if(size>4096) issues.push({cls:'bad',t:'<b>Размер '+size+' байт.</b> Браузеры обычно отклоняют cookie больше 4096 байт.'});
+ // JWT / sensitive
+ if(looksJwt(c.value)) issues.push({cls:'info',t:'<b>Значение похоже на JWT.</b> Если это токен доступа, ему нужны HttpOnly и короткий срок жизни, а не хранение в JS-доступной cookie.'});
+ if(lower.indexOf('session')>=0||lower.indexOf('sess')>=0||lower.indexOf('auth')>=0||lower.indexOf('token')>=0){
+  if(!secure||!httponly) issues.push({cls:'warn',t:'<b>Имя похоже на сессионную cookie.</b> Для '+esc(name)+' особенно важны Secure и HttpOnly.'});
+ }
+ var hasBad=issues.some(function(x){return x.cls==='bad'}), hasWarn=issues.some(function(x){return x.cls==='warn'});
+ var cls=hasBad?'bad':(hasWarn?'warn':'ok');
+ return {name:name,value:c.value,attrs:a,secure:secure,httponly:httponly,samesite:samesite,maxAge:maxAge,expLabel:expLabel,expired:expired,isSession:isSession,size:size,issues:issues,cls:cls,request:c.request};
+}
+function run(){
+ var raw=$('input').value;
+ if(!raw.trim()){ $('result').classList.remove('show'); $('hint').textContent='Вставьте заголовок Set-Cookie или Cookie, чтобы проверить.'; $('hint').style.color='var(--bad)'; return; }
+ $('hint').textContent='Вставьте заголовок и нажмите «Проверить» или выберите пример.'; $('hint').style.color='';
+ var parsed=parseInput(raw);
+ if(!parsed.cookies.length){ $('result').classList.remove('show'); $('hint').textContent='Не удалось найти ни одной пары name=value. Проверьте формат заголовка.'; $('hint').style.color='var(--bad)'; return; }
+ var now=new Date();
+ var list=parsed.cookies.map(function(c){ return analyzeCookie(c,now); });
+ var bad=0,warn=0,info=0,okc=0;
+ list.forEach(function(c){ c.issues.forEach(function(it){ if(it.cls==='bad') bad++; else if(it.cls==='warn') warn++; else if(it.cls==='info') info++; else okc++; }); });
+ var totalIssues=bad+warn;
+ var v=$('verdict'), vcls, vtitle, vtext;
+ if(bad>0){ vcls='bad'; vtitle='Есть критические проблемы'; vtext='Найдено важных ошибок: '+bad+'. Исправьте их в первую очередь: они ломают cookie или делают её небезопасной.'; }
+ else if(warn>0){ vcls='warn'; vtitle='Есть что улучшить'; vtext='Предупреждений: '+warn+'. Cookie работает, но флаги или срок жизни стоит настроить аккуратнее.'; }
+ else { vcls='ok'; vtitle='Замечаний нет'; vtext='Все базовые проверки пройдены. Для сессионных cookie это хороший уровень настроек.'; }
+ v.className='verdict '+vcls; v.innerHTML='<b>'+vtitle+'</b>'+vtext;
+ var requestCount=list.filter(function(x){return x.request;}).length;
+ $('metrics').innerHTML=
+  '<div class="metric"><div class="lbl">Cookie найдено</div><b>'+list.length+'</b></div>'+
+  '<div class="metric '+(bad?'bad':(warn?'warn':'ok'))+'"><div class="lbl">Важных / предупреждений</div><b>'+bad+' / '+warn+'</b></div>'+
+  '<div class="metric"><div class="lbl">Запрос / ответ</div><b>'+requestCount+' / '+(list.length-requestCount)+'</b></div>'+
+  '<div class="metric"><div class="lbl">Байт в заголовке</div><b>'+new Blob([raw]).size+'</b></div>';
+ // render cookies
+ var html='';
+ if(parsed.warnings.length) html+='<div class="issue warn" style="margin-bottom:10px"><span class="ic">!</span><span>'+parsed.warnings.join('; ')+'</span></div>';
+ list.forEach(function(c){
+  var pills='';
+  if(c.request){
+   pills='<span class="pill warnp">Cookie из запроса: атрибуты не показаны</span>';
+  } else {
+   pills+='<span class="pill '+(c.secure?'on':'off')+'">Secure '+(c.secure?'есть':'нет')+'</span>';
+   pills+='<span class="pill '+(c.httponly?'on':'off')+'">HttpOnly '+(c.httponly?'есть':'нет')+'</span>';
+   pills+='<span class="pill '+(c.samesite==='lax'||c.samesite==='strict'?'ss':(c.samesite==='none'&&c.secure?'ss':'warnp'))+'">SameSite '+(c.samesite||'не указан')+'</span>';
+   if(c.isSession) pills+='<span class="pill">Сессионная</span>';
+   else pills+='<span class="pill '+(c.expired?'warnp':'')+'">'+esc(c.expLabel.split(' (')[0])+'</span>';
+   if(c.attrs.domain) pills+='<span class="pill">Domain '+esc(c.attrs.domain)+'</span>';
+   if(c.attrs.path) pills+='<span class="pill">Path '+esc(c.attrs.path)+'</span>';
+  }
+  var dec=decodeVal(c.value);
+  var facts='';
+  facts+='<div class="fact"><div class="k">Имя</div><b>'+esc(c.name||'(пусто)')+'</b></div>';
+  facts+='<div class="fact"><div class="k">Размер cookie</div><b>'+c.size+' байт</b></div>';
+  if(!c.request){
+   facts+='<div class="fact"><div class="k">Срок жизни</div><b>'+esc(c.expLabel)+'</b></div>';
+   facts+='<div class="fact"><div class="k">SameSite</div><b>'+esc(c.samesite||'не указан')+'</b></div>';
+   facts+='<div class="fact"><div class="k">Domain</div><b>'+esc(c.attrs.domain||'не указан (только текущий хост)')+'</b></div>';
+   facts+='<div class="fact"><div class="k">Path</div><b>'+esc(c.attrs.path||'не указан (по умолчанию)')+'</b></div>';
+  }
+  var issHtml='';
+  c.issues.forEach(function(it){ issHtml+='<div class="issue '+it.cls+'"><span class="ic">'+(it.cls==='ok'?'+':(it.cls==='info'?'i':'!'))+'</span><span>'+it.t+'</span></div>'; });
+  html+='<div class="cookie '+c.cls+'"><div class="chead"><b>'+esc(c.name||'(без имени)')+'</b><span class="pill '+(c.cls==='ok'?'on':(c.cls==='warn'?'warnp':'off'))+'">'+(c.cls==='ok'?'без замечаний':(c.cls==='warn'?'предупреждения':'критично'))+'</span></div>'+
+   '<div class="cval"><b>Значение</b>'+esc(c.value)+'</div>'+
+   (dec&&dec!==c.value?'<div class="cval"><b>После URL-декодирования</b>'+esc(dec)+'</div>':'')+
+   '<div class="pills">'+pills+'</div><div class="facts">'+facts+'</div>'+
+   (issHtml?'<div class="issues">'+issHtml+'</div>':'')+
+   '</div>';
+ });
+ $('list').innerHTML=html;
+ $('listSub').textContent='Найдено cookie: '+list.length+'. Замечаний: '+totalIssues+' (важных '+bad+', предупреждений '+warn+').';
+ $('result').classList.add('show');
+}
+$('runBtn').addEventListener('click',run);
+$('sampleGood').addEventListener('click',function(){ $('input').value='Set-Cookie: session_id=abc123xyz; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=604800'; run(); });
+$('sampleBad').addEventListener('click',function(){ $('input').value='Set-Cookie: _ga=GA1.2.123456789.1700000000; Path=/; Domain=.example.com; Max-Age=63072000'; run(); });
+$('sampleReq').addEventListener('click',function(){ $('input').value='Cookie: theme=dark; lang=ru; session_id=abc123xyz'; run(); });
+$('clearBtn').addEventListener('click',function(){ $('input').value=''; $('result').classList.remove('show'); $('hint').textContent='Вставьте заголовок и нажмите «Проверить» или выберите пример.'; $('hint').style.color=''; });
+})();
+</script>
+</body>
+</html>

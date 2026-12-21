@@ -43,6 +43,7 @@
 - [Отпечаток-Доктор](https://staxbern.github.io/tools/fingerprint-doctor.html): проверка цифрового отпечатка браузера, хеш, энтропия и советы по приватности.
 - [Юникод-Доктор](https://staxbern.github.io/tools/unicode-doctor.html): поиск невидимых символов, bidi, homoglyph и punycode с очисткой текста.
 - [Wi-Fi-Доктор](https://staxbern.github.io/tools/wifi-doctor.html): уровень сигнала Wi-Fi в dBm, каналы 2,4 и 5 ГГц и советы по роутеру.
+- [Cookie-Доктор](https://staxbern.github.io/tools/cookie-doctor.html): разбор заголовков Set-Cookie и Cookie, флаги Secure, HttpOnly, SameSite и срок жизни.
 - [VPN-Словарь](https://staxbern.github.io/vpn-dictionary/): 46 терминов о VPN, сетях и обходе блокировок простыми словами.
 - [Trust VPN · Калькулятор тарифа](https://staxbern.github.io/trust-vpn-calculator/): подбор тарифа по числу устройств, цена за место и за 12 месяцев.
 - [Скорость-Доктор](https://staxbern.github.io/speed-doctor/): тест скорости интернета до и после VPN, сравнение замеров.
