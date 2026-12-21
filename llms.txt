@@ -40,6 +40,7 @@
 - [Подсеть-Мастер](https://staxbern.github.io/tools/subnet-master.html): калькулятор IPv4-подсетей, CIDR, масок и разбиения на подсети.
 - [Трафик-Мастер](https://staxbern.github.io/tools/traffic-master.html): калькулятор расхода интернет-трафика за день, месяц и год и проверка тарифа.
 - [SEO-Доктор](https://staxbern.github.io/tools/seo-doctor.html): проверка метатегов, title, description, Open Graph и предпросмотр сниппета по HTML страницы.
+- [Отпечаток-Доктор](https://staxbern.github.io/tools/fingerprint-doctor.html): проверка цифрового отпечатка браузера, хеш, энтропия и советы по приватности.
 - [VPN-Словарь](https://staxbern.github.io/vpn-dictionary/): 46 терминов о VPN, сетях и обходе блокировок простыми словами.
 - [Trust VPN · Калькулятор тарифа](https://staxbern.github.io/trust-vpn-calculator/): подбор тарифа по числу устройств, цена за место и за 12 месяцев.
 - [Скорость-Доктор](https://staxbern.github.io/speed-doctor/): тест скорости интернета до и после VPN, сравнение замеров.

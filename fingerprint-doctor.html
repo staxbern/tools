@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отпечаток-Доктор: проверка цифрового отпечатка браузера</title>
+<meta name="description" content="Проверьте, что о вас сообщает браузер: User-Agent, экран, часовой пояс, языки, canvas, WebGL и шрифты. Отпечаток-Доктор соберёт хеш отпечатка, оценит энтропию и подскажет, как уменьшить слежку.">
+<meta name="keywords" content="цифровой отпечаток браузера, fingerprint браузера, canvas fingerprint проверить, webgl fingerprint, браузерная идентификация, как узнать свой fingerprint, privacy тест браузера, отпечаток устройства, dnt, canvas 2d">
+<meta property="og:title" content="Отпечаток-Доктор: что браузер сообщает о вас">
+<meta property="og:description" content="User-Agent, экран, языки, canvas и WebGL, шрифты и хеш отпечатка. Оценка энтропии и способы уменьшить слежку.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://staxbern.github.io/tools/fingerprint-doctor.html">
+<link rel="canonical" href="https://staxbern.github.io/tools/fingerprint-doctor.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050b16'/%3E%3Cpath d='M32 12c-9 0-15 7-15 16v14M32 12c9 0 15 7 15 16v10M24 20c2-2 5-3 8-3s6 1 8 3M22 42c1 5 3 8 5 10M27 30c0-4 2-6 5-6s5 2 5 6v10c0 4 1 6 3 8M37 40c0 4-1 7-3 10' fill='none' stroke='%2322d3ee' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='45' r='5' fill='%23fb923c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b16;--bg2:#0b1426;--panel:#0f1c33;--panel2:#152645;--line:rgba(103,232,249,.16);--ink:#f0f9ff;--muted:#94a3b8;--dim:#64748b;--acc:#22d3ee;--cta:#fb923c;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--radius:16px;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(700px 320px at 85% -5%,rgba(34,211,238,.14),transparent 70%),radial-gradient(500px 300px at 0% 35%,rgba(251,146,60,.07),transparent 70%),var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit;cursor:pointer}::selection{background:var(--acc);color:#04212b}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(5,11,22,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:10px;padding:12px 0}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.02em}.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}.logo-mark svg{width:21px;height:21px}.logo em{font-style:normal;color:var(--acc)}
+.top .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;border:1px solid transparent;cursor:pointer;transition:transform .12s,background .2s,border-color .2s;text-align:center}.btn:hover{transform:translateY(-1px)}.btn-cta{background:var(--cta);color:#2b1000}.btn-cta:hover{background:#fdba74}.btn-acc{background:var(--acc);color:#04212b}.btn-acc:hover{background:#67e8f9}.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn-ghost:hover{border-color:var(--acc);color:var(--acc)}.btn-sm{padding:9px 13px;font-size:13px;border-radius:10px}.btn.done{border-color:rgba(52,211,153,.55);color:var(--ok)}.row{display:flex;flex-wrap:wrap;gap:8px}
+.hero{padding:34px 0 18px}.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 8px}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.06;letter-spacing:-.03em;margin:0 0 14px;font-weight:800;max-width:880px;text-wrap:balance}h1 em{font-style:normal;color:var(--acc)}
+.lead{color:#cbd5e1;font-size:clamp(1rem,1.6vw,1.12rem);margin:0;max-width:800px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;min-width:0}.card h2{font-size:1.15rem;margin:0 0 5px;letter-spacing:-.01em}.card .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.herocard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:stretch;margin-bottom:16px}.herocard>*{min-width:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}
+.hashbox{background:linear-gradient(160deg,#142946,#0a1427);border:1px solid rgba(34,211,238,.35);border-radius:15px;padding:17px;margin-bottom:12px}.hashbox .k{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:4px}.hashval{font-family:var(--mono);font-size:1.05rem;font-weight:700;color:#fff;letter-spacing:.02em;word-break:break-all;line-height:1.45}
+.entropy{margin-top:14px}.entropy-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}.entropy-top span{font-size:12.5px;color:var(--muted)}.entropy-top b{font-family:var(--mono);font-size:1.4rem;color:#fff;letter-spacing:-.02em}.ebar{height:9px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}.ebar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--warn),var(--bad));transition:width .4s ease;border-radius:999px}
+.entropy-note{font-size:12px;color:var(--dim);line-height:1.5;margin:8px 0 0}
+.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.sum{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:10px 11px;min-width:0}.sum .k{font-size:11px;color:var(--muted);margin-bottom:2px}.sum b{display:block;font-family:var(--mono);font-size:12.5px;color:#dbe3ee;word-break:break-word;line-height:1.4}
+.verdict{padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-size:13px;color:#cbd5e1;line-height:1.55}.verdict b{color:#fff}.verdict.warn{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.06)}.verdict.bad{border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.06)}.verdict.ok{border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.06)}
+.fieldlist{display:grid;gap:8px;margin-bottom:4px}.frow{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;align-items:baseline}.frow .fk{font-size:12.5px;font-weight:700;color:var(--muted)}.frow .fv{font-family:var(--mono);font-size:12px;color:#dbe3ee;word-break:break-word;line-height:1.5}.frow .fv small{font-family:var(--font);font-size:11.5px;color:var(--dim);display:block;margin-top:2px;font-weight:400}
+.group{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin:12px 0 8px;background:var(--panel2)}
+.fonts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.fonttag{font-family:var(--mono);font-size:11px;color:#dbe3ee;background:var(--bg2);border:1px solid var(--line);border-radius:7px;padding:3px 7px}.fonttag.none{color:var(--dim)}
+.steps{counter-reset:st;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:11px}.steps li{counter-increment:st;position:relative;padding-left:36px;font-size:13.5px;color:#cbd5e1;line-height:1.6;min-width:0}.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:8px;background:var(--acc);color:#04212b;font-size:12px;font-weight:800;display:grid;place-items:center}.steps b{color:#fff}.steps code{font-family:var(--mono);font-size:11.5px;color:#a5f3fc;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;word-break:break-all}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}.tip{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.tip h3{font-size:14.5px;margin:0 0 6px}.tip p{margin:0;color:#b6c2d4;font-size:13.5px;line-height:1.55}
+.faq details{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:0 15px;margin-bottom:8px}.faq details[open]{border-color:rgba(34,211,238,.35)}.faq summary{cursor:pointer;list-style:none;padding:13px 26px 13px 0;font-weight:700;font-size:14.5px;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--acc);font-size:20px}.faq details[open] summary::after{content:"−"}.faq .a{color:#cbd5e1;font-size:13.5px;padding:0 0 14px;line-height:1.6}.faq .a p{margin:0 0 8px}.faq .a p:last-child{margin:0}.faq .a a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}.faq .a code{font-family:var(--mono);font-size:11.5px;color:#a5f3fc;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 4px;word-break:break-all}
+.cta-box{padding:20px;border-radius:16px;border:1px solid rgba(251,146,60,.4);background:linear-gradient(150deg,#13233d,#0a1222);display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}.cta-box .txt{flex:1;min-width:250px}.cta-box b{display:block;font-size:1.15rem;margin-bottom:4px}.cta-box p{margin:0;color:#cbd5e1;font-size:13.5px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.glink{display:flex;flex-direction:column;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 14px;transition:border-color .15s}.glink:hover{border-color:var(--acc)}.glink b{font-size:14px}.glink span{color:var(--muted);font-size:12.5px}
+footer{margin-top:26px;border-top:1px solid var(--line);padding:20px 0 34px;color:var(--dim);font-size:12.5px;line-height:1.8}footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}footer a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){.herocard{grid-template-columns:minmax(0,1fr)}.tips{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.links{grid-template-columns:minmax(0,1fr)}.top .btn-ghost{display:none}.top .logo em{display:none}.hero{padding-top:24px}.card,.panel{padding:16px}.cta-box{padding:16px}.logo{font-size:16px}.frow{grid-template-columns:minmax(0,1fr);gap:3px}.summary{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Отпечаток-Доктор","url":"https://staxbern.github.io/tools/fingerprint-doctor.html","applicationCategory":"SecurityApplication","operatingSystem":"Any","inLanguage":"ru-RU","description":"Проверка цифрового отпечатка браузера: User-Agent, экран, часовой пояс, языки, canvas, WebGL, шрифты. Хеш отпечатка, оценка энтропии и советы по уменьшению слежки.","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Что такое цифровой отпечаток браузера?","acceptedAnswer":{"@type":"Answer","text":"Это набор характеристик браузера и устройства: User-Agent, разрешение экрана, часовой пояс, языки, шрифты, параметры canvas и WebGL, число ядер. Вместе они часто отличают одно устройство от других даже без cookie, поэтому сайты могут узнавать вас между сессиями."}},
+{"@type":"Question","name":"Что такое canvas fingerprint?","acceptedAnswer":{"@type":"Answer","text":"Сайт рисует на скрытом canvas текст и фигуры, а затем читает получившиеся пиксели. Разные видеокарты, драйверы, шрифты и сглаживание дают немного разные пиксели, и их хеш становится частью отпечатка. Отпечаток-Доктор показывает хеш вашего canvas только локально в браузере."}},
+{"@type":"Question","name":"Можно ли полностью скрыть отпечаток браузера?","acceptedAnswer":{"@type":"Answer","text":"Полностью скрыть его в обычном браузере сложно: чем больше параметров, тем выше уникальность. Практичный подход: не смешивать обычный профиль с чувствительными задачами, использовать защищённые браузеры вроде Tor Browser или настройки resistFingerprinting в Firefox, а также блокировщики, которые ограничивают canvas и WebGL. Но это может ломать сайты и не даёт полной анонимности."}},
+{"@type":"Question","name":"Почему у разных браузеров отпечаток отличается, даже если устройство одно?","acceptedAnswer":{"@type":"Answer","text":"User-Agent, набор шрифтов, отрисовка canvas, WebGL и разрешение окна зависят от браузера, его версии и настроек. Поэтому один и тот же компьютер в Chrome и Firefox выглядит для сайтов по-разному."}},
+{"@type":"Question","name":"Отпечаток-Доктор отправляет мои данные на сервер?","acceptedAnswer":{"@type":"Answer","text":"Нет. Все значения собираются и хешируются прямо в браузере, на сервер ничего не уходит. Хеш отпечатка показывается только вам и меняется при смене браузера, окна или видеодрайвера."}}
+]}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12c-9 0-15 7-15 16v14M32 12c9 0 15 7 15 16v10M24 20c2-2 5-3 8-3s6 1 8 3M22 42c1 5 3 8 5 10M27 30c0-4 2-6 5-6s5 2 5 6v10c0 4 1 6 3 8M37 40c0 4-1 7-3 10" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/><circle cx="45" cy="45" r="5" fill="#fb923c"/></svg></span><span>Отпечаток<em>-Доктор</em></span></a>
+  <div class="spacer"></div>
+  <a class="btn btn-ghost btn-sm" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a>
+  <a class="btn btn-cta btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">3 дня бесплатно</a>
+</div></header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <p class="kicker">User-Agent · экран · языки · canvas · WebGL · шрифты</p>
+    <h1>Что браузер сообщает <em>о вас</em>?</h1>
+    <p class="lead">Сайты могут различать устройства без cookie по цифровому отпечатку: разрешение экрана, часовой пояс, языки, canvas и WebGL, набор шрифтов. Посмотрите свои параметры, хеш отпечатка и грубую оценку энтропии. Всё считается локально в браузере.</p>
+  </section>
+
+  <div class="herocard">
+    <section class="panel">
+      <h2>Ваш отпечаток</h2>
+      <p class="sub" style="color:var(--muted);font-size:13px;margin:0 0 14px">Хеш собирается из параметров ниже. Он изменится, если сменить браузер, масштаб, размер окна или видеодрайвер.</p>
+      <div class="hashbox">
+        <div class="k">Хеш отпечатка (SHA-256, первые 16 символов)</div>
+        <div class="hashval" id="fpHash">считается...</div>
+      </div>
+      <div class="entropy">
+        <div class="entropy-top"><span>Грубая оценка энтропии</span><b id="entropyVal">0 бит</b></div>
+        <div class="ebar" aria-hidden="true"><i id="entropyBar"></i></div>
+        <p class="entropy-note">Оценка складывается из типичных вкладов параметров и нужна только для сравнения. Реальная уникальность зависит от аудитории и не измеряется точно.</p>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button type="button" class="btn btn-ghost btn-sm" id="copyBtn">Скопировать отчёт</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="recheckBtn">Пересчитать</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>Коротко</h2>
+      <div class="summary" id="summary"></div>
+      <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <section class="card">
+    <h2>Параметры отпечатка</h2>
+    <p class="sub">Именно эти значения обычно читают скрипты аналитики, антифрода и капч. Некоторые из них браузер может ограничить настройками или расширениями.</p>
+    <div class="group">Браузер и устройство</div>
+    <div class="fieldlist" id="listBrowser"></div>
+    <div class="group">Экран и время</div>
+    <div class="fieldlist" id="listScreen"></div>
+    <div class="group">Графика и шрифты</div>
+    <div class="fieldlist" id="listGraphics"></div>
+  </section>
+
+  <section class="card">
+    <h2>Как уменьшить отпечаток</h2>
+    <p class="sub">Универсального переключателя «стать невидимым» нет: чем больше вы меняете параметров, тем подозрительнее можете выглядеть для антифрод-систем. Разумнее разделять сценарии.</p>
+    <ol class="steps">
+      <li><b>Не смешивайте профили.</b> Для чувствительных задач (банк, госуслуги, рабочие аккаунты) используйте отдельный браузер или профиль, а обычный серфинг держите в другом.</li>
+      <li><b>Сопротивление отпечатку.</b> В Firefox можно включить <code>privacy.resistFingerprinting</code> в <code>about:config</code>, а Tor Browser делает это по умолчанию. Он приводит многие параметры к общему виду, но может ломать капчи и сайты.</li>
+      <li><b>Блокируйте canvas и WebGL.</b> Расширения с защитой от отпечатка могут добавлять шум в canvas или запрещать WebGL. Это снижает точность идентификации, но некоторые игры и карты перестанут работать.</li>
+      <li><b>Ограничьте разрешение окна.</b> Не держите браузер в нестандартном размере постоянно: необычное сочетание ширины и высоты само по себе выделяет устройство.</li>
+      <li><b>Меньше лишних расширений.</b> Установленные плагины и их версии тоже видны сайтам и добавляют уникальности. Оставляйте только нужные.</li>
+      <li><b>Не путайте с VPN.</b> VPN скрывает IP, но не меняет User-Agent, canvas и шрифты. Для анонимности нужны и сеть, и браузер.</li>
+    </ol>
+  </section>
+
+  <section class="tips">
+    <div class="tip"><h3>Отпечаток против cookie</h3><p>Cookie можно удалить, а отпечаток остаётся: он строится из свойств устройства, которые редко меняются. Поэтому очистка cookie не делает вас невидимым для аналитики.</p></div>
+    <div class="tip"><h3>Разные браузеры, разный отпечаток</h3><p>Один и тот же компьютер в Chrome и Firefox выглядит по-разному: отличаются User-Agent, шрифты и отрисовка canvas. Сравните хеш в двух браузерах.</p></div>
+    <div class="tip"><h3>VPN и отпечаток</h3><p>VPN меняет IP-адрес и регион, но браузер продолжает сообщать экран, язык, часовой пояс и canvas. Для приватности важны оба уровня: сеть и браузер.</p></div>
+  </section>
+
+  <section class="faq">
+    <h2 style="font-size:1.2rem;margin:0 0 10px">Частые вопросы об отпечатке</h2>
+    <details><summary>Что такое цифровой отпечаток браузера?</summary><div class="a"><p>Это набор характеристик браузера и устройства: User-Agent, разрешение экрана, часовой пояс, языки, шрифты, параметры canvas и WebGL, число ядер. Вместе они часто отличают одно устройство от других даже без cookie, поэтому сайты могут узнавать вас между сессиями.</p></div></details>
+    <details><summary>Что такое canvas fingerprint?</summary><div class="a"><p>Сайт рисует на скрытом canvas текст и фигуры, а затем читает получившиеся пиксели. Разные видеокарты, драйверы, шрифты и сглаживание дают немного разные пиксели, и их хеш становится частью отпечатка. Отпечаток-Доктор показывает хеш вашего canvas только локально в браузере.</p></div></details>
+    <details><summary>Можно ли полностью скрыть отпечаток браузера?</summary><div class="a"><p>Полностью скрыть его в обычном браузере сложно: чем больше параметров, тем выше уникальность. Практичный подход: не смешивать обычный профиль с чувствительными задачами, использовать защищённые браузеры вроде Tor Browser или настройки resistFingerprinting в Firefox, а также блокировщики, которые ограничивают canvas и WebGL. Но это может ломать сайты и не даёт полной анонимности.</p></div></details>
+    <details><summary>Почему у разных браузеров отпечаток отличается, даже если устройство одно?</summary><div class="a"><p>User-Agent, набор шрифтов, отрисовка canvas, WebGL и разрешение окна зависят от браузера, его версии и настроек. Поэтому один и тот же компьютер в Chrome и Firefox выглядит для сайтов по-разному.</p></div></details>
+    <details><summary>Отпечаток-Доктор отправляет мои данные на сервер?</summary><div class="a"><p>Нет. Все значения собираются и хешируются прямо в браузере, на сервер ничего не уходит. Хеш отпечатка показывается только вам и меняется при смене браузера, окна или видеодрайвера.</p></div></details>
+  </section>
+
+  <div class="cta-box">
+    <div class="txt">
+      <b>Хотите скрыть не только отпечаток, но и IP?</b>
+      <p>Trust VPN: 40+ серверов в 9 странах, протоколы VLESS Reality, gRPC и Hysteria2, бесплатный тест на 3 дня. VPN меняет IP и регион, а браузерные параметры проверьте здесь же.</p>
+    </div>
+    <div class="row">
+      <a class="btn btn-cta" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">Открыть @trust_vpn_robot</a>
+      <a class="btn btn-ghost" href="https://staxbern.github.io/privacy-doctor/" target="_blank" rel="noopener">Приватность-Доктор</a>
+      <a class="btn btn-ghost" href="https://staxbern.github.io/ip-doctor/" target="_blank" rel="noopener">IP-Доктор</a>
+    </div>
+  </div>
+
+  <section>
+    <h2 style="font-size:1.2rem;margin:0 0 10px">Связанные инструменты</h2>
+    <div class="links">
+      <a class="glink" href="https://staxbern.github.io/privacy-doctor/" target="_blank" rel="noopener"><b>Приватность-Доктор</b><span>Чек-лист из 25 шагов для защиты аккаунтов</span></a>
+      <a class="glink" href="https://staxbern.github.io/ip-doctor/" target="_blank" rel="noopener"><b>IP-Доктор</b><span>IP, WebRTC-утечки и параметры браузера</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/telegram-doctor.html" target="_blank" rel="noopener"><b>Telegram-Доктор</b><span>Чек-лист из 12 шагов по безопасности</span></a>
+      <a class="glink" href="https://staxbern.github.io/phishing-doctor/" target="_blank" rel="noopener"><b>Фишинг-Доктор</b><span>Тест на распознавание фишинга</span></a>
+      <a class="glink" href="https://staxbern.github.io/config-doctor/" target="_blank" rel="noopener"><b>Конфиг-Доктор</b><span>Разбор VPN-ссылок и опасных настроек</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener"><b>Все проекты</b><span>Хаб всех инструментов</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <div>Отпечаток-Доктор · проверка цифрового отпечатка браузера. <a href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a> · <a href="https://github.com/staxbern/tools" target="_blank" rel="noopener">GitHub</a></div>
+  </footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var lastReport='';
+function safe(fn,fallback){ try{ var v=fn(); return v==null||v===''?fallback:v; }catch(e){ return fallback; } }
+function canvasHash(){
+ try{
+  var c=document.createElement('canvas'); c.width=280; c.height=60;
+  var ctx=c.getContext('2d'); if(!ctx) return 'недоступно';
+  ctx.textBaseline='top'; ctx.font='16px Arial';
+  ctx.fillStyle='#f60'; ctx.fillRect(2,2,120,24);
+  ctx.fillStyle='#2266cc'; ctx.fillText('Отпечаток-Доктор 42!', 4, 28);
+  ctx.strokeStyle='rgba(30,120,200,0.7)'; ctx.beginPath(); ctx.arc(200,30,20,0,Math.PI*1.5); ctx.stroke();
+  var data=c.toDataURL();
+  return fnv(data);
+ }catch(e){ return 'недоступно'; }
+}
+function webglInfo(){
+ try{
+  var c=document.createElement('canvas');
+  var gl=c.getContext('webgl')||c.getContext('experimental-webgl');
+  if(!gl) return {vendor:'недоступно',renderer:'недоступно'};
+  var ext=gl.getExtension('WEBGL_debug_renderer_info');
+  return {
+   vendor: ext?String(gl.getParameter(ext.UNMASKED_VENDOR_WEBGL)):String(gl.getParameter(gl.VENDOR)||'недоступно'),
+   renderer: ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)):String(gl.getParameter(gl.RENDERER)||'недоступно')
+  };
+ }catch(e){ return {vendor:'недоступно',renderer:'недоступно'}; }
+}
+var FONT_LIST=['Arial','Times New Roman','Courier New','Georgia','Verdana','Tahoma','Trebuchet MS','Impact','Comic Sans MS','Consolas','Calibri','Roboto','Ubuntu','DejaVu Sans','Liberation Sans','JetBrains Mono','Inter','Segoe UI','Helvetica Neue','Monaco'];
+function detectFonts(){
+ var base='monospace', detected=[];
+ var span=document.createElement('span');
+ span.style.position='absolute'; span.style.left='-9999px'; span.style.top='-9999px'; span.style.fontSize='72px'; span.textContent='mmmmmmmmmmlliWWQ@#';
+ document.body.appendChild(span);
+ function width(font){ span.style.fontFamily=font+', '+base; return span.offsetWidth; }
+ var baseW=width(base);
+ FONT_LIST.forEach(function(f){ var w=width('"'+f+'"'); if(Math.abs(w-baseW)>0.5 && w>0) detected.push(f); });
+ // also compare against sans-serif for fonts close to monospace metrics
+ var baseSans=width('sans-serif');
+ span.style.fontFamily='monospace'; var monoW=span.offsetWidth;
+ span.style.fontFamily='sans-serif'; var sansW=span.offsetWidth;
+ document.body.removeChild(span);
+ var found=detected.slice();
+ FONT_LIST.forEach(function(f){
+  if(found.indexOf(f)>=0) return;
+  var s=document.createElement('span');
+  s.style.cssText='position:absolute;left:-9999px;top:-9999px;font-size:72px;white-space:nowrap;visibility:hidden';
+  s.textContent='mmmmmmmmmmlliWWQ@#';
+  document.body.appendChild(s);
+  s.style.fontFamily='"'+f+'", monospace'; var a=s.offsetWidth;
+  s.style.fontFamily='"'+f+'", sans-serif'; var b=s.offsetWidth;
+  document.body.removeChild(s);
+  if((a!==monoW && Math.abs(a-monoW)>0.5) || (b!==sansW && Math.abs(b-sansW)>0.5)) found.push(f);
+ });
+ return found;
+}
+function fnv(str){
+ var h=0x811c9dc5;
+ for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,0x01000193); }
+ return ('00000000'+(h>>>0).toString(16)).slice(-8);
+}
+function sha256(str){
+ if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function(buf){
+   var arr=new Uint8Array(buf), hex='';
+   for(var i=0;i<arr.length;i++) hex+=('0'+arr[i].toString(16)).slice(-2);
+   return hex;
+  }).catch(function(){ return fnv(str)+fnv(str+'x'); });
+ }
+ return Promise.resolve(fnv(str)+fnv(str+'x'));
+}
+function collect(){
+ var ua=navigator.userAgent||'недоступно';
+ var langList=(navigator.languages&&navigator.languages.length)?navigator.languages.join(', '):(navigator.language||'недоступно');
+ var tz=safe(function(){ return Intl.DateTimeFormat().resolvedOptions().timeZone; },'недоступно');
+ var tzOffset=safe(function(){ var m=new Date().getTimezoneOffset(); return 'UTC'+(m<0?'+':'-')+Math.abs(m/60); },'');
+ var gl=webglInfo();
+ var fonts=detectFonts();
+ var cHash=canvasHash();
+ var d={
+  ua:ua,
+  platform:navigator.platform||'недоступно',
+  languages:langList,
+  timezone:tz+(tzOffset?' ('+tzOffset+')':''),
+  screen:safe(function(){ return screen.width+'x'+screen.height; },'недоступно'),
+  avail:safe(function(){ return screen.availWidth+'x'+screen.availHeight; },'недоступно'),
+  win:safe(function(){ return window.innerWidth+'x'+window.innerHeight; },'недоступно'),
+  dpr:safe(function(){ return String(window.devicePixelRatio||1); },'1'),
+  colorDepth:safe(function(){ return screen.colorDepth+' бит'; },'недоступно'),
+  cores:safe(function(){ return navigator.hardwareConcurrency?navigator.hardwareConcurrency+' шт':''; },'недоступно'),
+  memory:safe(function(){ return navigator.deviceMemory?navigator.deviceMemory+' ГБ':''; },'недоступно (браузер не сообщает)'),
+  touch:safe(function(){ return ('ontouchstart' in window||navigator.maxTouchPoints>0)?'да, точек: '+(navigator.maxTouchPoints||1):'нет'; },'недоступно'),
+  cookies:safe(function(){ return navigator.cookieEnabled?'включены':'выключены'; },'недоступно'),
+  dnt:safe(function(){ return navigator.doNotTrack==='1'?'включён (1)':'не включён'; },'недоступно'),
+  gpuVendor:gl.vendor,
+  gpuRenderer:gl.renderer,
+  canvas:cHash,
+  fonts:fonts
+ };
+ return d;
+}
+function rows(list,items){
+ var html='';
+ items.forEach(function(it){ html+='<div class="frow"><div class="fk">'+esc(it[0])+'</div><div class="fv">'+(it[3]?it[1]:esc(it[1]))+(it[2]?'<small>'+esc(it[2])+'</small>':'')+'</div></div>'; });
+ $(list).innerHTML=html;
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function render(d){
+ rows('listBrowser',[
+  ['User-Agent', d.ua, 'Основная строка, по которой сайты определяют браузер и ОС'],
+  ['Платформа', d.platform],
+  ['Языки', d.languages],
+  ['Ядра CPU', d.cores],
+  ['Память', d.memory],
+  ['Сенсорный ввод', d.touch],
+  ['Cookie', d.cookies],
+  ['Do Not Track', d.dnt]
+ ]);
+ rows('listScreen',[
+  ['Экран', d.screen, 'Физическое разрешение в CSS-пикселях'],
+  ['Доступная область', d.avail, 'Без панелей задач и доков'],
+  ['Окно браузера', d.win, 'Меняется при изменении размера окна'],
+  ['Масштаб (DPR)', d.dpr],
+  ['Глубина цвета', d.colorDepth],
+  ['Часовой пояс', d.timezone, 'Дата и время система тоже сообщает сайтам']
+ ]);
+ var fontText=d.fonts.length?d.fonts.map(function(f){return '<span class="fonttag">'+esc(f)+'</span>';}).join(' '):'<span class="fonttag none">Типовые шрифты не обнаружены</span>';
+ rows('listGraphics',[
+  ['Canvas 2D', 'хеш рисунка: '+d.canvas, 'Зависит от видеокарты, драйвера и шрифтов'],
+  ['WebGL-производитель', d.gpuVendor],
+  ['WebGL-рендерер', d.gpuRenderer],
+  ['Шрифты', fontText, d.fonts.length?('Найдено: '+d.fonts.length+' из '+FONT_LIST.length):'Проверено '+FONT_LIST.length+' популярных шрифтов', true]
+ ]);
+ // summary
+ $('summary').innerHTML=
+  '<div class="sum"><div class="k">Экран</div><b>'+esc(d.screen)+'</b></div>'+
+  '<div class="sum"><div class="k">Окно / DPR</div><b>'+esc(d.win)+' / '+esc(d.dpr)+'</b></div>'+
+  '<div class="sum"><div class="k">Часовой пояс</div><b>'+esc(d.timezone)+'</b></div>'+
+  '<div class="sum"><div class="k">Языки</div><b>'+esc(d.languages)+'</b></div>'+
+  '<div class="sum"><div class="k">Ядра / память</div><b>'+esc(d.cores)+' / '+esc(d.memory)+'</b></div>'+
+  '<div class="sum"><div class="k">Шрифты</div><b>'+d.fonts.length+' из '+FONT_LIST.length+'</b></div>';
+ // entropy heuristic
+ var bits=0;
+ bits+=5; // UA/os coarse
+ if(d.screen!=='недоступно') bits+=4.5;
+ if(d.dpr!=='1') bits+=1.5;
+ if(d.languages.split(',').length>1) bits+=2; else bits+=1;
+ bits+=3; // timezone
+ bits+=Math.min(6,Math.max(0,d.fonts.length*0.35));
+ bits+=(d.canvas!=='недоступно'?6:0);
+ bits+=(d.gpuRenderer!=='недоступно'?5:0);
+ if(d.cores!=='недоступно') bits+=1.5;
+ if(d.memory.indexOf('недоступно')<0) bits+=1;
+ if(d.touch.indexOf('да')===0) bits+=1;
+ bits=Math.round(bits*10)/10;
+ var shownBits=Math.min(bits,34);
+ var pct=Math.max(0,Math.min(100,Math.round(shownBits/34*100)));
+ $('entropyVal').textContent=String(bits).replace('.',',')+' бит';
+ $('entropyBar').style.width=pct+'%';
+ var v=$('verdict'), cls, txt;
+ if(bits>=22){ cls='bad'; txt='<b>Высокая уникальность.</b> Набор параметров довольно редкий: сайты могут различать ваше устройство даже без cookie. Для приватности используйте отдельные профили браузера и не смешивайте чувствительные задачи с обычным серфингом.'; }
+ else if(bits>=15){ cls='warn'; txt='<b>Средняя уникальность.</b> Многие параметры типичны, но сочетание экрана, шрифтов, canvas и WebGL уже выделяет устройство. Помогают отдельные профили и браузеры с защитой от отпечатка.'; }
+ else { cls='ok'; txt='<b>Невысокая уникальность.</b> Параметры близки к массовым, но это не анонимность: IP, cookie и поведение всё равно связывают сессии. Проверьте приватность целиком в Приватность-Докторе.'; }
+ v.className='verdict '+cls; v.innerHTML=txt;
+ // hash base
+ var fp=[d.ua,d.platform,d.languages,d.timezone,d.screen,d.avail,d.colorDepth,d.dpr,d.cores,d.memory,d.touch,d.cookies,d.dnt,d.gpuVendor,d.gpuRenderer,d.canvas,d.fonts.join('|')].join('||');
+ lastReport='Отпечаток-Доктор\n'+
+  'Хеш: '+($('fpHash').textContent)+'\n'+
+  'Оценка энтропии: '+String(bits).replace('.',',')+' бит\n'+
+  'User-Agent: '+d.ua+'\n'+
+  'Платформа: '+d.platform+'\n'+
+  'Языки: '+d.languages+'\n'+
+  'Экран: '+d.screen+' (доступно '+d.avail+'), окно '+d.win+', DPR '+d.dpr+', цвет '+d.colorDepth+'\n'+
+  'Часовой пояс: '+d.timezone+'\n'+
+  'Ядра: '+d.cores+', память: '+d.memory+'\n'+
+  'Сенсор: '+d.touch+', cookie: '+d.cookies+', DNT: '+d.dnt+'\n'+
+  'Canvas: '+d.canvas+'\n'+
+  'WebGL: '+d.gpuVendor+' / '+d.gpuRenderer+'\n'+
+  'Шрифты ('+d.fonts.length+'): '+(d.fonts.join(', ')||'не обнаружены')+'\n'+
+  'Страница: https://staxbern.github.io/tools/fingerprint-doctor.html';
+ $('fpHash').textContent='считается...';
+ sha256(fp).then(function(hex){ $('fpHash').textContent=hex.slice(0,16); lastReport=lastReport.replace('Хеш: считается...','Хеш: '+hex.slice(0,16)); });
+}
+function run(){ try{ var d=collect(); render(d); }catch(e){ $('verdict').className='verdict bad'; $('verdict').textContent='Не удалось собрать часть параметров: '+e.message; } }
+$('recheckBtn').addEventListener('click',run);
+$('copyBtn').addEventListener('click',function(){
+ var btn=$('copyBtn');
+ function done(ok){ btn.textContent=ok?'Скопировано':'Не удалось скопировать'; btn.classList.toggle('done',ok); setTimeout(function(){ btn.textContent='Скопировать отчёт'; btn.classList.remove('done'); },1700); }
+ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(lastReport).then(function(){done(true);}).catch(fallback); } else fallback();
+ function fallback(){ var ok=false; try{ var ta=document.createElement('textarea'); ta.value=lastReport; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); document.body.removeChild(ta); }catch(e){ ok=false; } done(ok); }
+});
+if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(run).catch(run); } else { run(); }
+})();
+</script>
+</body>
+</html>
