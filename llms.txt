@@ -24,7 +24,7 @@
 - [Сейф-Мастер](https://staxbern.github.io/vault-master/): шифрование VPN-конфигов и заметок паролем в браузере (PBKDF2-SHA256 + AES-256-GCM).
 - [Заявка-Мастер](https://staxbern.github.io/support-master/): конструктор обращения в поддержку Trust VPN с копированием и скачиванием .txt.
 - [Протокол-Квиз](https://staxbern.github.io/protocol-quiz/): квиз из 5 вопросов и рекомендация протокола VLESS Reality, gRPC или Hysteria2.
-- [VPS-Мастер](https://staxbern.github.io/tools/vps-master.html): генератор bash-скрипта для VPS: обновления, ufw, BBR, fail2ban, Docker, SSH.
+- [VPS-Мастер](https://staxbern.github.io/vps-master/): генератор bash-скрипта для VPS: обновления, ufw, BBR, fail2ban, Docker, SSH.
 - [Утечка-Доктор](https://staxbern.github.io/tools/leak-doctor.html): проверка пароля по Pwned Passwords через k-anonymity и локальная оценка стойкости.
 - [Часы-Доктор](https://staxbern.github.io/tools/clock-doctor.html): проверка точности времени по UTC, расхождение с серверами и инструкции по синхронизации.
 - [Выбор-Гид](https://staxbern.github.io/tools/choice-guide.html): VPN, прокси, MTProto-прокси или Tor: подбор по задаче, таблица сравнения и мифы.
