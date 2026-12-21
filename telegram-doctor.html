@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram-Доктор: чек-лист безопасности и приватности Telegram (12 шагов)</title>
+<meta name="description" content="Проверьте защиту аккаунта Telegram за 5 минут: 12 шагов по входу, приватности и данным. Облачный пароль, активные сеансы, скрытие номера, P2P-звонки, уведомления и секретные чаты. Прогресс сохраняется в браузере.">
+<meta name="keywords" content="настройки приватности telegram, защита аккаунта телеграм, двухэтапная проверка телеграм, облачный пароль телеграм, скрыть номер телефона телеграм, p2p звонки телеграм, активные сеансы телеграм, безопасность телеграм">
+<meta property="og:title" content="Telegram-Доктор: чек-лист из 12 шагов">
+<meta property="og:description" content="2FA, активные сеансы, скрытие номера, P2P-звонки, уведомления и секретные чаты: отметьте шаги и узнайте, что сделать в первую очередь.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://staxbern.github.io/tools/telegram-doctor.html">
+<link rel="canonical" href="https://staxbern.github.io/tools/telegram-doctor.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050b16'/%3E%3Cpath d='M12 22l40-8-8 38-14-8-8 6-2-12z' fill='none' stroke='%2322d3ee' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M24 38l20-14' stroke='%23fb923c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b16;--bg2:#0b1426;--panel:#0f1c33;--panel2:#152645;--line:rgba(103,232,249,.16);--ink:#f0f9ff;--muted:#94a3b8;--dim:#64748b;--acc:#22d3ee;--cta:#fb923c;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--radius:16px;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(700px 320px at 85% -5%,rgba(34,211,238,.14),transparent 70%),radial-gradient(500px 300px at 0% 35%,rgba(251,146,60,.07),transparent 70%),var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit;cursor:pointer}::selection{background:var(--acc);color:#04212b}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(5,11,22,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:10px;padding:12px 0}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.02em}.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}.logo-mark svg{width:21px;height:21px}.logo em{font-style:normal;color:var(--acc)}
+.top .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;border:1px solid transparent;cursor:pointer;transition:transform .12s,background .2s,border-color .2s;text-align:center}.btn:hover{transform:translateY(-1px)}.btn-cta{background:var(--cta);color:#2b1000}.btn-cta:hover{background:#fdba74}.btn-acc{background:var(--acc);color:#04212b}.btn-acc:hover{background:#67e8f9}.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn-ghost:hover{border-color:var(--acc);color:var(--acc)}.btn-sm{padding:9px 13px;font-size:13px;border-radius:10px}.btn.done{border-color:rgba(52,211,153,.55);color:var(--ok)}.row{display:flex;flex-wrap:wrap;gap:8px}
+.hero{padding:34px 0 18px}.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 8px}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.06;letter-spacing:-.03em;margin:0 0 14px;font-weight:800;max-width:860px;text-wrap:balance}h1 em{font-style:normal;color:var(--acc)}
+.lead{color:#cbd5e1;font-size:clamp(1rem,1.6vw,1.12rem);margin:0;max-width:760px}
+.dash{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:stretch;margin-bottom:16px}.dash>*{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}.card h2{font-size:1.15rem;margin:0 0 5px;letter-spacing:-.01em}.card .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.progress-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}.pct{font-size:2.9rem;line-height:1;font-weight:800;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}.pct small{font-size:1.2rem;color:var(--muted);font-weight:700;letter-spacing:0}.level{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:8px;padding:4px 9px;background:rgba(34,211,238,.1);color:var(--acc);border:1px solid rgba(34,211,238,.3);white-space:nowrap}
+.bar{height:10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin:14px 0 8px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width .3s ease;border-radius:999px}
+.progress-lbl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}.progress-lbl b{color:#dbe3ee}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.next{background:linear-gradient(160deg,#142946,#0a1427);border:1px solid rgba(34,211,238,.35);border-radius:15px;padding:17px}.next h2{font-size:1rem;margin:0 0 4px}.next .sub{margin-bottom:10px}.next-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}.next-list li{display:flex;align-items:flex-start;gap:8px}.next-list button{background:none;border:0;padding:0;color:#dbe3ee;font-size:13.5px;font-weight:600;text-align:left;line-height:1.45;transition:color .15s}.next-list button:hover{color:var(--acc)}.next-list .n{flex:none;width:21px;height:21px;border-radius:7px;background:var(--acc);color:#04212b;font-family:var(--mono);font-size:11px;font-weight:700;display:grid;place-items:center;margin-top:1px}.next-list .ptag{font-family:var(--mono);font-size:10px;font-weight:700;border-radius:6px;padding:1px 5px;margin-left:5px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}.next-list .ptag.high{color:#fca5a5;border-color:rgba(251,113,133,.35)}.next-all{font-size:13.5px;color:#cbd5e1;line-height:1.6;margin:0}.next-all a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}
+.toolbar{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid var(--line);background:var(--bg2);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;color:var(--muted);transition:border-color .15s,color .15s,background .15s}.chip:hover{border-color:var(--acc);color:var(--acc)}.chip.on{border-color:var(--acc);color:var(--acc);background:rgba(34,211,238,.09)}.shown{color:var(--dim);font-size:12.5px;margin:9px 0 0}
+.list{display:grid;gap:9px;margin-bottom:16px}
+.item{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px;min-width:0;transition:border-color .2s,background .2s}.item[hidden]{display:none}.item.done{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.05)}.item.flash{border-color:var(--acc);box-shadow:0 0 0 2px rgba(34,211,238,.2)}
+.check{position:relative;flex:none;display:block;width:24px;height:24px;margin-top:1px}.check input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}.check .box{position:absolute;inset:0;border-radius:8px;border:2px solid rgba(148,163,184,.5);background:var(--bg2);display:grid;place-items:center;transition:border-color .15s,background .15s}.check .box::after{content:"";width:11px;height:6px;border-left:2.5px solid #04212b;border-bottom:2.5px solid #04212b;transform:rotate(-45deg) scale(0);transition:transform .15s;margin-top:-2px}.check input:checked + .box{background:var(--ok);border-color:var(--ok)}.check input:checked + .box::after{transform:rotate(-45deg) scale(1)}.check input:focus-visible + .box{outline:2px solid var(--acc);outline-offset:2px}
+.item .body{flex:1;min-width:0}.item .head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px}.item h3{font-size:15.5px;font-weight:800;letter-spacing:-.01em;margin:0;color:#fff;line-height:1.35}.tag{font-family:var(--mono);font-size:10.5px;font-weight:700;border-radius:7px;padding:2px 7px;border:1px solid var(--line);white-space:nowrap}.tag.cat{background:var(--panel2);color:var(--acc)}.tag.prio.high{color:#fca5a5;border-color:rgba(251,113,133,.35);background:rgba(251,113,133,.08)}.tag.prio.medium{color:#fde68a;border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.06)}
+.item .where{margin:0 0 5px;padding:8px 10px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);font-size:12.5px;color:#bae6fd;line-height:1.5;word-break:break-word}.item .where b{color:#fff;font-weight:700}.item .text{margin:0 0 5px;color:#cbd5e1;font-size:13.5px;line-height:1.6}.item .why{margin:0;color:var(--muted);font-size:12.5px;line-height:1.55}.item .why b{color:#dbe3ee;font-weight:700}.rel{margin-top:8px;font-size:12.5px;color:var(--dim);line-height:1.7}.rel span{font-weight:700;color:var(--muted)}.rel a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 16px}.tips .item2{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.tips h3{font-size:15px;margin:0 0 6px}.tips p{margin:0;color:#b6c2d4;font-size:13.5px}
+.cta-box{padding:20px;border-radius:16px;border:1px solid rgba(251,146,60,.4);background:linear-gradient(150deg,#13233d,#0a1222);display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}.cta-box .txt{flex:1;min-width:250px}.cta-box b{display:block;font-size:1.15rem;margin-bottom:4px}.cta-box p{margin:0;color:#cbd5e1;font-size:13.5px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.glink{display:flex;flex-direction:column;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 14px;transition:border-color .15s}.glink:hover{border-color:var(--acc)}.glink b{font-size:14px}.glink span{color:var(--muted);font-size:12.5px}
+footer{margin-top:26px;border-top:1px solid var(--line);padding:20px 0 34px;color:var(--dim);font-size:12.5px;line-height:1.8}footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}footer a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){.dash{grid-template-columns:minmax(0,1fr)}.tips{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.links{grid-template-columns:minmax(0,1fr)}.top .btn-ghost{display:none}.top .logo em{display:none}.hero{padding-top:24px}.card,.next{padding:16px}.cta-box{padding:16px}.logo{font-size:16px}.item{padding:13px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Telegram-Доктор", "url": "https://staxbern.github.io/tools/telegram-doctor.html", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "inLanguage": "ru-RU", "description": "Чек-лист из 12 шагов по безопасности и приватности Telegram: 2FA, активные сеансы, скрытие номера, P2P-звонки, уведомления и секретные чаты.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как защитить аккаунт Telegram от взлома?", "acceptedAnswer": {"@type": "Answer", "text": "Включите облачный пароль (двухэтапную проверку), привяжите почту для восстановления, поставьте код-пароль на устройстве, проверьте активные сеансы и не отправляйте коды входа никому."}}, {"@type": "Question", "name": "Как скрыть номер телефона в Telegram?", "acceptedAnswer": {"@type": "Answer", "text": "Откройте Настройки > Конфиденциальность и безопасность > Номер телефона и выберите «Никто» или «Мои контакты». В исключениях оставьте только доверенных людей."}}, {"@type": "Question", "name": "Что такое P2P-звонки в Telegram и почему их лучше отключить?", "acceptedAnswer": {"@type": "Answer", "text": "При P2P-звонке соединение идёт напрямую между устройствами, и собеседник может узнать ваш IP-адрес. В разделе Конфиденциальность > Звонки > Peer-to-peer можно выбрать «Никто», чтобы звонки шли через серверы Telegram."}}, {"@type": "Question", "name": "Сохраняется ли прогресс Telegram-Доктора?", "acceptedAnswer": {"@type": "Answer", "text": "Да, отметки хранятся только в вашем браузере в localStorage и не отправляются на сервер. Сбросить их можно кнопкой «Сбросить прогресс»."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 22l40-8-8 38-14-8-8 6-2-12z" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linejoin="round"/><path d="M24 38l20-14" stroke="#fb923c" stroke-width="4" stroke-linecap="round"/></svg></span><span>Telegram<em>-Доктор</em></span></a>
+  <div class="spacer"></div>
+  <a class="btn btn-ghost btn-sm" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a>
+  <a class="btn btn-cta btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">3 дня бесплатно</a>
+</div></header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <p class="kicker">Чек-лист из 12 шагов · 3 категории · прогресс в браузере</p>
+    <h1>Защищён ли ваш <em>Telegram</em>?</h1>
+    <p class="lead">Отметьте шаги, которые уже выполнены: Telegram-Доктор покажет процент готовности, уровень защиты и что сделать в первую очередь. Прогресс хранится только в вашем браузере и не отправляется на сервер.</p>
+  </section>
+
+  <div class="dash">
+    <section class="card">
+      <h2>Ваш прогресс</h2>
+      <p class="sub">Отмечайте шаги ниже. В каждом пункте указано, где найти настройку в Telegram.</p>
+      <div class="progress-top"><div class="pct"><span id="pctNum">0</span><small>%</small></div><span class="level" id="level">Начальный уровень</span></div>
+      <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+      <div class="progress-lbl"><span>Выполнено <b id="doneCount">0</b> из <b>12</b></span><span id="leftCount">Осталось 12 шагов</span></div>
+      <div class="acts"><button type="button" class="btn btn-ghost btn-sm" id="copyPlan">Скопировать план</button><button type="button" class="btn btn-ghost btn-sm" id="resetBtn">Сбросить прогресс</button></div>
+    </section>
+    <aside class="next" aria-live="polite"><h2>Что сделать в первую очередь</h2><p class="sub">Три ближайших шага из ещё не выполненных. Нажмите, чтобы перейти к пункту.</p><div id="nextBox"></div></aside>
+  </div>
+
+  <section class="toolbar" aria-label="Категории">
+    <div class="chips" id="chips" role="group" aria-label="Фильтр по категориям"><button type="button" class="chip on" data-cat="all" aria-pressed="true">Все (12)</button><button type="button" class="chip" data-cat="login" aria-pressed="false">Вход (4)</button><button type="button" class="chip" data-cat="privacy" aria-pressed="false">Приватность (4)</button><button type="button" class="chip" data-cat="data" aria-pressed="false">Данные (4)</button></div>
+    <p class="shown" id="shownCount">Показано 12 из 12</p>
+  </section>
+
+  <section class="list" id="list" aria-label="Чек-лист"><article class="item" id="item-2fa" data-cat="login" data-prio="high"><label class="check"><input type="checkbox" data-id="2fa" aria-label="Включите облачный пароль (2FA)"><span class="box"></span></label><div class="body"><div class="head"><h3>Включите облачный пароль (2FA)</h3><span class="tag cat">Вход</span><span class="tag prio high">важно</span></div><p class="where"><b>Где найти:</b> Настройки > Конфиденциальность и безопасность > Двухэтапная проверка</p><p class="text">Задайте отдельный пароль, который Telegram спросит при входе с нового устройства. Не используйте тот же пароль, что от почты или других сервисов.</p><p class="why"><b>Зачем:</b> Без 2FA одного перехваченного кода входа достаточно, чтобы открыть переписку и контакты.</p><div class="rel"><span>Проверить:</span> <a href="https://staxbern.github.io/privacy-doctor/" target="_blank" rel="noopener">Приватность-Доктор</a></div></div></article>
+<article class="item" id="item-recovery-email" data-cat="login" data-prio="high"><label class="check"><input type="checkbox" data-id="recovery-email" aria-label="Привяжите почту для восстановления 2FA"><span class="box"></span></label><div class="body"><div class="head"><h3>Привяжите почту для восстановления 2FA</h3><span class="tag cat">Вход</span><span class="tag prio high">важно</span></div><p class="where"><b>Где найти:</b> Двухэтапная проверка > Электронная почта для восстановления</p><p class="text">Укажите почту, к которой у вас есть постоянный доступ. Если забудете облачный пароль, Telegram сможет отправить ссылку для восстановления.</p><p class="why"><b>Зачем:</b> Без привязанной почты забытый облачный пароль почти гарантированно означает потерю аккаунта.</p></div></article>
+<article class="item" id="item-passcode" data-cat="login" data-prio="high"><label class="check"><input type="checkbox" data-id="passcode" aria-label="Включите код-пароль на устройстве"><span class="box"></span></label><div class="body"><div class="head"><h3>Включите код-пароль на устройстве</h3><span class="tag cat">Вход</span><span class="tag prio high">важно</span></div><p class="where"><b>Где найти:</b> Настройки > Конфиденциальность и безопасность > Код-пароль (на компьютере: Локальный пароль)</p><p class="text">Дополнительный PIN или пароль при открытии Telegram. На iPhone и Android можно включить разблокировку по Face ID или отпечатку.</p><p class="why"><b>Зачем:</b> Если телефон или компьютер попадёт в чужие руки, без кода не получится прочитать переписку.</p></div></article>
+<article class="item" id="item-sessions" data-cat="login" data-prio="high"><label class="check"><input type="checkbox" data-id="sessions" aria-label="Проверьте активные сеансы и устройства"><span class="box"></span></label><div class="body"><div class="head"><h3>Проверьте активные сеансы и устройства</h3><span class="tag cat">Вход</span><span class="tag prio high">важно</span></div><p class="where"><b>Где найти:</b> Настройки > Устройства (или Конфиденциальность > Активные сеансы)</p><p class="text">Завершите все незнакомые устройства и сеансы. Если подозреваете взлом, смените облачный пароль и проверьте список устройств ещё раз.</p><p class="why"><b>Зачем:</b> Злоумышленник может оставаться в аккаунте даже после смены пароля, пока открыт его сеанс.</p><div class="rel"><span>Проверить:</span> <a href="https://staxbern.github.io/trust-vpn-guide/vpn-dlya-telegram-pri-belyh-spiskah.html" target="_blank" rel="noopener">Статья про Telegram</a></div></div></article>
+<article class="item" id="item-phone" data-cat="privacy" data-prio="high"><label class="check"><input type="checkbox" data-id="phone" aria-label="Скройте номер телефона"><span class="box"></span></label><div class="body"><div class="head"><h3>Скройте номер телефона</h3><span class="tag cat">Приватность</span><span class="tag prio high">важно</span></div><p class="where"><b>Где найти:</b> Конфиденциальность > Номер телефона > Никто или Мои контакты</p><p class="text">Ограничьте, кто видит ваш номер. В исключениях оставьте только людей, которым доверяете.</p><p class="why"><b>Зачем:</b> По номеру можно найти аккаунт, попытаться восстановить доступ или вычислить владельца.</p></div></article>
+<article class="item" id="item-lastseen" data-cat="privacy" data-prio="medium"><label class="check"><input type="checkbox" data-id="lastseen" aria-label="Ограничьте «Время последнего посещения» и «Онлайн»"><span class="box"></span></label><div class="body"><div class="head"><h3>Ограничьте «Время последнего посещения» и «Онлайн»</h3><span class="tag cat">Приватность</span><span class="tag prio medium">желательно</span></div><p class="where"><b>Где найти:</b> Конфиденциальность > Время последнего посещения > Мои контакты или Никто</p><p class="text">Не показывайте всем, когда вы в сети. Помните: если скрыть свой статус, вы тоже перестанете видеть чужой.</p><p class="why"><b>Зачем:</b> Меньше информации о вашем распорядке и активности для посторонних.</p></div></article>
+<article class="item" id="item-photo" data-cat="privacy" data-prio="medium"><label class="check"><input type="checkbox" data-id="photo" aria-label="Закройте фото, звонки и приглашения в группы"><span class="box"></span></label><div class="body"><div class="head"><h3>Закройте фото, звонки и приглашения в группы</h3><span class="tag cat">Приватность</span><span class="tag prio medium">желательно</span></div><p class="where"><b>Где найти:</b> Конфиденциальность > Фото профиля, Звонки, Группы и каналы > Мои контакты</p><p class="text">Ограничьте, кто видит фото, может звонить и добавлять вас в группы и каналы без спроса.</p><p class="why"><b>Зачем:</b> Так сложнее спамить, звонить с незнакомых номеров и затягивать в мошеннические чаты.</p></div></article>
+<article class="item" id="item-p2p" data-cat="privacy" data-prio="high"><label class="check"><input type="checkbox" data-id="p2p" aria-label="Отключите P2P в звонках"><span class="box"></span></label><div class="body"><div class="head"><h3>Отключите P2P в звонках</h3><span class="tag cat">Приватность</span><span class="tag prio high">важно</span></div><p class="where"><b>Где найти:</b> Конфиденциальность > Звонки > Peer-to-peer > Никто (или «Никогда»)</p><p class="text">При P2P-звонке собеседник может узнать ваш IP-адрес. Отключите P2P, чтобы звонки шли через серверы Telegram.</p><p class="why"><b>Зачем:</b> IP-адрес раскрывает провайдера и примерное местоположение, даже если вы не показываете номер.</p><div class="rel"><span>Проверить:</span> <a href="https://staxbern.github.io/ip-doctor/" target="_blank" rel="noopener">IP-Доктор</a> · <a href="https://staxbern.github.io/ipv6-doctor/" target="_blank" rel="noopener">IPv6-Доктор</a></div></div></article>
+<article class="item" id="item-notifications" data-cat="data" data-prio="medium"><label class="check"><input type="checkbox" data-id="notifications" aria-label="Скройте текст уведомлений"><span class="box"></span></label><div class="body"><div class="head"><h3>Скройте текст уведомлений</h3><span class="tag cat">Данные</span><span class="tag prio medium">желательно</span></div><p class="where"><b>Где найти:</b> Настройки > Уведомления и звук > Показывать текст сообщений (выключить)</p><p class="text">На экране блокировки не будет текста сообщений и кодов. Дополнительно отключите превью уведомлений в системных настройках телефона.</p><p class="why"><b>Зачем:</b> Текст уведомлений виден случайным прохожим, детям и на трансляциях экрана.</p></div></article>
+<article class="item" id="item-secret" data-cat="data" data-prio="medium"><label class="check"><input type="checkbox" data-id="secret" aria-label="Для чувствительного используйте секретные чаты"><span class="box"></span></label><div class="body"><div class="head"><h3>Для чувствительного используйте секретные чаты</h3><span class="tag cat">Данные</span><span class="tag prio medium">желательно</span></div><p class="where"><b>Где найти:</b> Меню чата > Создать секретный чат</p><p class="text">Секретные чаты используют сквозное шифрование и не хранятся в облаке Telegram. Они привязаны к устройству: историю нельзя перенести на другое устройство.</p><p class="why"><b>Зачем:</b> Облачные чаты удобны, но секретные дают дополнительный уровень защиты для особо важных разговоров.</p></div></article>
+<article class="item" id="item-codes" data-cat="data" data-prio="high"><label class="check"><input type="checkbox" data-id="codes" aria-label="Не отправляйте коды и проверяйте ботов"><span class="box"></span></label><div class="body"><div class="head"><h3>Не отправляйте коды и проверяйте ботов</h3><span class="tag cat">Данные</span><span class="tag prio high">важно</span></div><p class="where"><b>Где найти:</b> Правило безопасности, а не настройка</p><p class="text">Коды входа и облачный пароль нельзя никому отправлять, даже «поддержке» или другу. Проверяйте ссылки в Конфиг-Докторе и умеете ли отличать фишинг.</p><p class="why"><b>Зачем:</b> Код входа или 2FA даёт доступ к аккаунту, а фейковый бот может украсть данные или деньги.</p><div class="rel"><span>Проверить:</span> <a href="https://staxbern.github.io/config-doctor/" target="_blank" rel="noopener">Конфиг-Доктор</a> · <a href="https://staxbern.github.io/phishing-doctor/" target="_blank" rel="noopener">Фишинг-Доктор</a></div></div></article>
+<article class="item" id="item-autodelete" data-cat="data" data-prio="medium"><label class="check"><input type="checkbox" data-id="autodelete" aria-label="Ограничьте срок удаления аккаунта"><span class="box"></span></label><div class="body"><div class="head"><h3>Ограничьте срок удаления аккаунта</h3><span class="tag cat">Данные</span><span class="tag prio medium">желательно</span></div><p class="where"><b>Где найти:</b> Конфиденциальность и безопасность > Если я не захожу > 3 или 6 месяцев</p><p class="text">Если вы надолго перестанете заходить, аккаунт удалится. Это уменьшает срок жизни забытого аккаунта.</p><p class="why"><b>Зачем:</b> Заброшенный аккаунт с доступом к контактам и переписке: риск, если им завладеют.</p></div></article></section>
+
+  <section class="tips">
+    <div class="item2"><h3>Начните с входа</h3><p>Облачный пароль, почта восстановления, код-пароль и проверка устройств закрывают главный риск: вход в аккаунт с чужого устройства. Это займёт пару минут.</p></div>
+    <div class="item2"><h3>Проверьте P2P и номер</h3><p>Скрытый номер и отключённый P2P в звонках не дают посторонним узнать ваш телефон и IP. Это особенно важно, если вы пользуетесь открытыми Wi-Fi и VPN.</p></div>
+    <div class="item2"><h3>Коды только вам</h3><p>Ни поддержка Telegram, ни друзья, ни боты не должны просить код входа или облачный пароль. Сомневаетесь в ссылке, проверьте её в <a href="https://staxbern.github.io/config-doctor/" target="_blank" rel="noopener" style="color:var(--acc)">Конфиг-Докторе</a>.</p></div>
+  </section>
+
+  <div class="cta-box">
+    <div class="txt">
+      <b>Telegram работает медленно или недоступен?</b>
+      <p>Trust VPN: 40+ серверов в 9 странах, протоколы VLESS Reality, gRPC и Hysteria2, бесплатный тест на 3 дня. А если нужен только Telegram, есть бесплатные MTProto-прокси.</p>
+    </div>
+    <div class="row">
+      <a class="btn btn-cta" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">Открыть @trust_vpn_robot</a>
+      <a class="btn btn-ghost" href="https://mt-proxy.world/" target="_blank" rel="noopener">MTProto-прокси</a>
+      <a class="btn btn-ghost" href="https://staxbern.github.io/trust-vpn-guide/vpn-dlya-telegram-pri-belyh-spiskah.html" target="_blank" rel="noopener">Статья про Telegram</a>
+    </div>
+  </div>
+
+  <section>
+    <h2 style="font-size:1.2rem;margin:0 0 10px">Связанные инструменты</h2>
+    <div class="links">
+      <a class="glink" href="https://staxbern.github.io/privacy-doctor/" target="_blank" rel="noopener"><b>Приватность-Доктор</b><span>Чек-лист из 25 шагов для защиты аккаунтов</span></a>
+      <a class="glink" href="https://staxbern.github.io/phishing-doctor/" target="_blank" rel="noopener"><b>Фишинг-Доктор</b><span>Тест на распознавание фишинга и мошеннических SMS</span></a>
+      <a class="glink" href="https://staxbern.github.io/totp-master/" target="_blank" rel="noopener"><b>TOTP-Мастер</b><span>Генератор 2FA-кодов из секрета</span></a>
+      <a class="glink" href="https://staxbern.github.io/config-doctor/" target="_blank" rel="noopener"><b>Конфиг-Доктор</b><span>Разбор VPN-ссылок и опасных настроек</span></a>
+      <a class="glink" href="https://staxbern.github.io/ip-doctor/" target="_blank" rel="noopener"><b>IP-Доктор</b><span>IP, WebRTC-утечки и параметры браузера</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener"><b>Все проекты</b><span>Хаб всех инструментов</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <div>Telegram-Доктор · чек-лист из 12 шагов по безопасности и приватности Telegram. <a href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a> · <a href="https://github.com/staxbern/tools" target="_blank" rel="noopener">GitHub</a></div>
+  </footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var STORE='telegram_doctor_v1';
+var items=[].slice.call(document.querySelectorAll('.item'));
+var checks=[].slice.call(document.querySelectorAll('.item input[type=checkbox]'));
+var total=items.length, state={}, activeCat='all';
+function load(){ try{ var raw=localStorage.getItem(STORE); if(!raw) return; var arr=JSON.parse(raw); if(Array.isArray(arr)) arr.forEach(function(id){ if(typeof id==='string') state[id]=true; }); }catch(e){} }
+load();
+var META=items.map(function(el,i){ return {el:el,id:el.querySelector('input').getAttribute('data-id'),title:el.querySelector('h3').textContent,cat:el.getAttribute('data-cat'),prio:el.getAttribute('data-prio'),order:i}; });
+var PRIO_LABEL={high:'важно',medium:'желательно'}, PRIO_RANK={high:0,medium:1};
+var CAT_LABEL={all:'Все',login:'Вход',privacy:'Приватность',data:'Данные'};
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify(Object.keys(state).filter(function(k){return state[k];}))); }catch(e){} }
+function plural(n,one,few,many){ var m10=n%10,m100=n%100; if(m10===1&&m100!==11) return one; if(m10>=2&&m10<=4&&(m100<12||m100>14)) return few; return many; }
+function update(){
+ var done=0; checks.forEach(function(cb){ if(state[cb.getAttribute('data-id')]) done++; });
+ var pct=total?Math.round(done/total*100):0, left=total-done;
+ $('pctNum').textContent=String(pct); $('barFill').style.width=pct+'%'; $('doneCount').textContent=String(done);
+ $('leftCount').textContent=left===0?'Все шаги выполнены':'Осталось '+left+' '+plural(left,'шаг','шага','шагов');
+ var level; if(done===total) level='Максимальная защита'; else if(pct<40) level='Начальный уровень'; else if(pct<70) level='Хороший уровень'; else level='Высокий уровень';
+ $('level').textContent=level;
+ renderNext(done);
+ document.querySelectorAll('#chips .chip').forEach(function(b){ var cat=b.getAttribute('data-cat'); var n=cat==='all'?total:META.filter(function(m){return m.cat===cat;}).length; b.textContent=CAT_LABEL[cat]+' ('+n+')'; });
+}
+function uncheckedSorted(){ return META.filter(function(m){return !state[m.id];}).sort(function(a,b){ return (PRIO_RANK[a.prio]-PRIO_RANK[b.prio])||(a.order-b.order); }); }
+function escapeHtml(s){ return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function renderNext(done){
+ var box=$('nextBox');
+ if(done===total){ box.innerHTML='<p class="next-all">Все 12 шагов выполнены. Если Telegram тормозит или недоступен, проверьте сеть в <a href="https://staxbern.github.io/dpi-test/" target="_blank" rel="noopener">DPI-Тесте</a> и <a href="https://mt-proxy.world/" target="_blank" rel="noopener">mt-proxy.world</a>.</p>'; return; }
+ var next=uncheckedSorted().slice(0,3), html='<ol class="next-list">';
+ next.forEach(function(m,i){ html+='<li><span class="n">'+(i+1)+'</span><button type="button" data-goto="'+m.id+'">'+escapeHtml(m.title)+'<span class="ptag '+m.prio+'">'+PRIO_LABEL[m.prio]+'</span></button></li>'; });
+ html+='</ol>'; box.innerHTML=html;
+}
+function applyFilter(){
+ var shown=0; items.forEach(function(el){ var ok=activeCat==='all'||el.getAttribute('data-cat')===activeCat; if(ok){ el.removeAttribute('hidden'); shown++; } else el.setAttribute('hidden',''); });
+ $('shownCount').textContent='Показано '+shown+' из '+total;
+}
+function setCat(cat){ activeCat=cat; document.querySelectorAll('#chips .chip').forEach(function(b){ var on=b.getAttribute('data-cat')===cat; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); }); applyFilter(); }
+function syncCard(el){ var cb=el.querySelector('input[type=checkbox]'); el.classList.toggle('done',!!state[cb.getAttribute('data-id')]); }
+function gotoItem(id){
+ setCat('all');
+ var m=META.filter(function(x){return x.id===id;})[0]; if(!m) return;
+ m.el.scrollIntoView({behavior:'smooth',block:'center'});
+ m.el.classList.add('flash'); setTimeout(function(){ m.el.classList.remove('flash'); },1500);
+}
+checks.forEach(function(cb){
+ var id=cb.getAttribute('data-id'), el=cb.closest('.item'); cb.checked=!!state[id]; syncCard(el);
+ cb.addEventListener('change',function(){ if(cb.checked) state[id]=true; else delete state[id]; syncCard(el); save(); update(); });
+});
+$('nextBox').addEventListener('click',function(ev){ var b=ev.target.closest('button[data-goto]'); if(b) gotoItem(b.getAttribute('data-goto')); });
+document.querySelectorAll('#chips .chip').forEach(function(b){ b.addEventListener('click',function(){ setCat(b.getAttribute('data-cat')); }); });
+$('copyPlan').addEventListener('click',function(){
+ var btn=$('copyPlan'), done=checks.filter(function(cb){return state[cb.getAttribute('data-id')];}).length, leftList=uncheckedSorted();
+ var lines=['Telegram-Доктор: выполнено '+done+' из '+total+' шагов.',''];
+ if(!leftList.length) lines.push('Все шаги выполнены.');
+ else {
+  lines.push('Осталось выполнить:');
+  leftList.forEach(function(m){ lines.push('- ['+PRIO_LABEL[m.prio]+'] '+m.title); });
+  lines.push(''); lines.push('Чек-лист: https://staxbern.github.io/tools/telegram-doctor.html');
+ }
+ var text=lines.join('\n');
+ function doneCopy(ok){ btn.textContent=ok?'Скопировано':'Не удалось скопировать'; btn.classList.toggle('done',ok); setTimeout(function(){ btn.textContent='Скопировать план'; btn.classList.remove('done'); },1700); }
+ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){doneCopy(true);}).catch(fallback); } else fallback();
+ function fallback(){ var ok=false; try{ var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); document.body.removeChild(ta); }catch(e){ ok=false; } doneCopy(ok); }
+});
+$('resetBtn').addEventListener('click',function(){ state={}; checks.forEach(function(cb){ cb.checked=false; syncCard(cb.closest('.item')); }); save(); update(); });
+function openHash(){
+ var h=window.location.hash;
+ if(h&&h.indexOf('#item-')===0){
+  var id=h.slice(6), m=META.filter(function(x){return x.id===id;})[0]; if(m){ setCat('all'); m.el.classList.add('flash'); setTimeout(function(){ m.el.classList.remove('flash'); },1500); m.el.scrollIntoView({block:'center'}); }
+ }
+}
+window.addEventListener('hashchange',openHash);
+update(); setCat('all'); openHash();
+})();
+</script>
+</body>
+</html>
