@@ -32,6 +32,7 @@
 | Протокол-Квиз | Квиз из 5 вопросов: VLESS Reality, gRPC или Hysteria2 | https://staxbern.github.io/tools/protocol-quiz.html |
 | VPS-Мастер | Генератор базового скрипта настройки VPS для VPN | https://staxbern.github.io/tools/vps-master.html |
 | Утечка-Доктор | Проверка пароля по базе Pwned Passwords (k-anonymity) | https://staxbern.github.io/tools/leak-doctor.html |
+| Часы-Доктор | Проверка точности времени для VPN и TLS | https://staxbern.github.io/tools/clock-doctor.html |
 | VPN-Словарь | 46 терминов о VPN, сетях и блокировках с поиском | https://staxbern.github.io/vpn-dictionary/ |
 | Скорость-Доктор | Тест скорости до и после VPN, ping, download, upload | https://staxbern.github.io/speed-doctor/ |
 | Приватность-Доктор | Чек-лист из 25 шагов для защиты аккаунтов и сети | https://staxbern.github.io/privacy-doctor/ |
