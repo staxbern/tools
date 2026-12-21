@@ -21,7 +21,7 @@
 - [Конфиг-Доктор](https://staxbern.github.io/config-doctor/): разбор и проверка VPN-ссылок VLESS Reality, Hysteria2, Trojan, Shadowsocks и MTProto.
 - [Симулятор белых списков](https://staxbern.github.io/whitelist-simulator/): 5 сценариев сети и 9 протоколов, пошаговая модель DPI и белых списков.
 - [IPv6-Доктор](https://staxbern.github.io/ipv6-doctor/): проверка IPv6, гео, WebRTC-кандидатов и утечек IPv6.
-- [Сейф-Мастер](https://staxbern.github.io/tools/vault-master.html): шифрование VPN-конфигов и заметок паролем в браузере (PBKDF2-SHA256 + AES-256-GCM).
+- [Сейф-Мастер](https://staxbern.github.io/vault-master/): шифрование VPN-конфигов и заметок паролем в браузере (PBKDF2-SHA256 + AES-256-GCM).
 - [Заявка-Мастер](https://staxbern.github.io/tools/support-master.html): конструктор обращения в поддержку Trust VPN с копированием и скачиванием .txt.
 - [Протокол-Квиз](https://staxbern.github.io/tools/protocol-quiz.html): квиз из 5 вопросов и рекомендация протокола VLESS Reality, gRPC или Hysteria2.
 - [VPS-Мастер](https://staxbern.github.io/tools/vps-master.html): генератор bash-скрипта для VPS: обновления, ufw, BBR, fail2ban, Docker, SSH.
@@ -32,6 +32,7 @@
 - [Клиент-Гид](https://staxbern.github.io/client-guide/): какое приложение выбрать для ключа Trust VPN: Hiddify, v2rayN, Streisand, sing-box.
 - [TOTP-Мастер](https://staxbern.github.io/totp-master/): генератор 2FA-кодов из Base32-секрета по RFC 6238 (SHA-1/SHA-256/SHA-512).
 - [Почта-Доктор](https://staxbern.github.io/mail-doctor/): проверка MX, SPF, DMARC и DKIM домена через Cloudflare DoH.
+- [Фишинг-Доктор](https://staxbern.github.io/phishing-doctor/): тест из 10 ситуаций на распознавание фишинга и разбор признаков.
 - [VPN-Словарь](https://staxbern.github.io/vpn-dictionary/): 46 терминов о VPN, сетях и обходе блокировок простыми словами.
 - [Trust VPN · Калькулятор тарифа](https://staxbern.github.io/trust-vpn-calculator/): подбор тарифа по числу устройств, цена за место и за 12 месяцев.
 - [Скорость-Доктор](https://staxbern.github.io/speed-doctor/): тест скорости интернета до и после VPN, сравнение замеров.
