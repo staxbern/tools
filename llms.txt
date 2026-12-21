@@ -18,7 +18,7 @@
 - [Trust VPN · Помощник](https://staxbern.github.io/trust-vpn-help/): диагностика подключения, база знаний и инструкции для устройств.
 - [mt-proxy.world](https://mt-proxy.world/): бесплатные MTProto-прокси для Telegram.
 - [MTProto-Мастер](https://staxbern.github.io/mtproto-master/): генератор FakeTLS-секрета, ссылки t.me/proxy и команд запуска mtg.
-- [Конфиг-Доктор](https://staxbern.github.io/tools/config-doctor.html): разбор и проверка VPN-ссылок VLESS Reality, Hysteria2, Trojan, Shadowsocks и MTProto.
+- [Конфиг-Доктор](https://staxbern.github.io/config-doctor/): разбор и проверка VPN-ссылок VLESS Reality, Hysteria2, Trojan, Shadowsocks и MTProto.
 - [Симулятор белых списков](https://staxbern.github.io/tools/whitelist-simulator.html): 5 сценариев сети и 9 протоколов, пошаговая модель DPI и белых списков.
 - [IPv6-Доктор](https://staxbern.github.io/tools/ipv6-doctor.html): проверка IPv6, гео, WebRTC-кандидатов и утечек IPv6.
 - [Сейф-Мастер](https://staxbern.github.io/tools/vault-master.html): шифрование VPN-конфигов и заметок паролем в браузере (PBKDF2-SHA256 + AES-256-GCM).
@@ -29,6 +29,7 @@
 - [Часы-Доктор](https://staxbern.github.io/tools/clock-doctor.html): проверка точности времени по UTC, расхождение с серверами и инструкции по синхронизации.
 - [Выбор-Гид](https://staxbern.github.io/tools/choice-guide.html): VPN, прокси, MTProto-прокси или Tor: подбор по задаче, таблица сравнения и мифы.
 - [Страны-Гид Trust VPN](https://staxbern.github.io/tools/countries-guide.html): 9 стран серверов Trust VPN и подбор локации под задачу.
+- [Клиент-Гид](https://staxbern.github.io/client-guide/): какое приложение выбрать для ключа Trust VPN: Hiddify, v2rayN, Streisand, sing-box.
 - [VPN-Словарь](https://staxbern.github.io/vpn-dictionary/): 46 терминов о VPN, сетях и обходе блокировок простыми словами.
 - [Trust VPN · Калькулятор тарифа](https://staxbern.github.io/trust-vpn-calculator/): подбор тарифа по числу устройств, цена за место и за 12 месяцев.
 - [Скорость-Доктор](https://staxbern.github.io/speed-doctor/): тест скорости интернета до и после VPN, сравнение замеров.
