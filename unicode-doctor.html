@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Юникод-Доктор: невидимые символы, смешение алфавитов и фишинг-домены</title>
+<meta name="description" content="Вставьте текст, домен или ссылку и найдите скрытые символы: zero-width, bidi-переопределения, необычные пробелы, смешение кириллицы и латиницы, punycode. Покажет коды символов, очистит текст и скопирует результат.">
+<meta name="keywords" content="невидимые символы проверить, zero width space, bidi символы, смешение кириллицы и латиницы, фишинг домен кириллицей, homoglyph, punycode проверить, скрытые символы в тексте, троянский исходник, юникод анализ текста">
+<meta property="og:title" content="Юникод-Доктор: скрытые символы и смешение алфавитов">
+<meta property="og:description" content="Найдите zero-width, bidi, странные пробелы и слова со смешанной латиницей и кириллицей. Таблица кодов, подсветка и очистка текста.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://staxbern.github.io/tools/unicode-doctor.html">
+<link rel="canonical" href="https://staxbern.github.io/tools/unicode-doctor.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050b16'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2322d3ee'%3E%3F%3C/text%3E%3Ccircle cx='48' cy='18' r='6' fill='%23fb923c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b16;--bg2:#0b1426;--panel:#0f1c33;--panel2:#152645;--line:rgba(103,232,249,.16);--ink:#f0f9ff;--muted:#94a3b8;--dim:#64748b;--acc:#22d3ee;--cta:#fb923c;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--radius:16px;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(700px 320px at 85% -5%,rgba(34,211,238,.14),transparent 70%),radial-gradient(500px 300px at 0% 35%,rgba(251,146,60,.07),transparent 70%),var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit;cursor:pointer}::selection{background:var(--acc);color:#04212b}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(5,11,22,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:10px;padding:12px 0}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.02em}.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}.logo-mark svg{width:21px;height:21px}.logo em{font-style:normal;color:var(--acc)}
+.top .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;border:1px solid transparent;cursor:pointer;transition:transform .12s,background .2s,border-color .2s;text-align:center}.btn:hover{transform:translateY(-1px)}.btn-cta{background:var(--cta);color:#2b1000}.btn-cta:hover{background:#fdba74}.btn-acc{background:var(--acc);color:#04212b}.btn-acc:hover{background:#67e8f9}.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn-ghost:hover{border-color:var(--acc);color:var(--acc)}.btn-sm{padding:9px 13px;font-size:13px;border-radius:10px}.btn.done{border-color:rgba(52,211,153,.55);color:var(--ok)}.row{display:flex;flex-wrap:wrap;gap:8px}
+.hero{padding:34px 0 18px}.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 8px}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.06;letter-spacing:-.03em;margin:0 0 14px;font-weight:800;max-width:880px;text-wrap:balance}h1 em{font-style:normal;color:var(--acc)}
+.lead{color:#cbd5e1;font-size:clamp(1rem,1.6vw,1.12rem);margin:0;max-width:800px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;min-width:0}.card h2{font-size:1.15rem;margin:0 0 5px;letter-spacing:-.01em}.card .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.field{margin-bottom:12px}.field label.lbl{display:block;font-size:13px;font-weight:700;color:#dbe3ee;margin-bottom:5px}
+textarea.input{width:100%;min-height:140px;resize:vertical;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-family:var(--mono);font-size:13px;line-height:1.6;outline:none;color:#e2e8f0;display:block;cursor:text}textarea.input:focus{border-color:var(--acc)}
+.hint{color:var(--dim);font-size:12px;margin:5px 0 0;line-height:1.5}
+.result{display:none}.result.show{display:block}
+.verdict{padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:var(--bg2);font-size:13.5px;color:#cbd5e1;line-height:1.55;margin-bottom:12px}.verdict b{display:block;color:#fff;font-size:15px;margin-bottom:3px}.verdict.ok{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.06)}.verdict.warn{border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.06)}.verdict.bad{border-color:rgba(251,113,133,.45);background:rgba(251,113,133,.06)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:14px}.metric{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}.metric .lbl{font-size:11px;color:var(--muted);margin-bottom:3px;font-weight:600}.metric b{font-family:var(--mono);font-size:1.15rem;color:#fff;letter-spacing:-.02em}.metric.bad b{color:var(--bad)}.metric.warn b{color:var(--warn)}.metric.ok b{color:var(--ok)}
+.preview{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:13px;font-family:var(--mono);font-size:13px;line-height:1.9;color:#e2e8f0;white-space:pre-wrap;word-break:break-word;max-height:280px;overflow:auto;margin-bottom:6px}
+.hl{border-radius:4px;padding:1px 2px;border-bottom:2px solid}.hl.danger{background:rgba(251,113,133,.2);border-color:var(--bad);color:#fecdd3}.hl.warn{background:rgba(251,191,36,.16);border-color:var(--warn);color:#fde68a}.hl.homoglyph{background:rgba(34,211,238,.16);border-color:var(--acc);color:#a5f3fc}.hl.code{font-size:10.5px;font-weight:700;letter-spacing:-.02em;padding:0 2px;margin:0 1px}
+.finding{display:flex;gap:11px;background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-bottom:8px;min-width:0}.finding.danger{border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.05)}.finding.warn{border-color:rgba(251,191,36,.32);background:rgba(251,191,36,.04)}.finding .fic{flex:none;width:23px;height:23px;border-radius:7px;display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:800}.finding.danger .fic{background:rgba(251,113,133,.16);color:var(--bad)}.finding.warn .fic{background:rgba(251,191,36,.15);color:var(--warn)}.finding.info .fic{background:rgba(34,211,238,.12);color:var(--acc)}.finding h3{font-size:14px;margin:0 0 3px;color:#fff}.finding p{margin:0;font-size:12.5px;color:#b6c2d4;line-height:1.55;word-break:break-word}.finding code{font-family:var(--mono);font-size:11px;color:#a5f3fc;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 4px;word-break:break-all}
+.chars{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg2);margin-bottom:14px}table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px}th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);font-weight:700}td{color:#dbe3ee}td.mono,.mono{font-family:var(--mono)}td:last-child{white-space:normal}tr:last-child td{border-bottom:0}
+.mixwords{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 14px}.mixword{font-family:var(--mono);font-size:12.5px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.35);color:#a5f3fc;border-radius:8px;padding:4px 8px;word-break:break-all}
+.clean{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:var(--mono);font-size:13px;line-height:1.6;color:#dbe3ee;white-space:pre-wrap;word-break:break-word;margin-bottom:10px;max-height:180px;overflow:auto}.clean.empty{color:var(--dim)}
+.steps{counter-reset:st;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:11px}.steps li{counter-increment:st;position:relative;padding-left:36px;font-size:13.5px;color:#cbd5e1;line-height:1.6;min-width:0}.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:8px;background:var(--acc);color:#04212b;font-size:12px;font-weight:800;display:grid;place-items:center}.steps b{color:#fff}.steps code{font-family:var(--mono);font-size:11.5px;color:#a5f3fc;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;word-break:break-all}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}.tip{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.tip h3{font-size:14.5px;margin:0 0 6px}.tip p{margin:0;color:#b6c2d4;font-size:13.5px;line-height:1.55}
+.faq details{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:0 15px;margin-bottom:8px}.faq details[open]{border-color:rgba(34,211,238,.35)}.faq summary{cursor:pointer;list-style:none;padding:13px 26px 13px 0;font-weight:700;font-size:14.5px;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--acc);font-size:20px}.faq details[open] summary::after{content:"−"}.faq .a{color:#cbd5e1;font-size:13.5px;padding:0 0 14px;line-height:1.6}.faq .a p{margin:0 0 8px}.faq .a p:last-child{margin:0}.faq .a code{font-family:var(--mono);font-size:11.5px;color:#a5f3fc;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 4px;word-break:break-all}
+.cta-box{padding:20px;border-radius:16px;border:1px solid rgba(251,146,60,.4);background:linear-gradient(150deg,#13233d,#0a1222);display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}.cta-box .txt{flex:1;min-width:250px}.cta-box b{display:block;font-size:1.15rem;margin-bottom:4px}.cta-box p{margin:0;color:#cbd5e1;font-size:13.5px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.glink{display:flex;flex-direction:column;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 14px;transition:border-color .15s}.glink:hover{border-color:var(--acc)}.glink b{font-size:14px}.glink span{color:var(--muted);font-size:12.5px}
+footer{margin-top:26px;border-top:1px solid var(--line);padding:20px 0 34px;color:var(--dim);font-size:12.5px;line-height:1.8}footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}footer a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.tips{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.links{grid-template-columns:minmax(0,1fr)}.top .btn-ghost{display:none}.top .logo em{display:none}.hero{padding-top:24px}.card{padding:16px}.cta-box{padding:16px}.logo{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Юникод-Доктор","url":"https://staxbern.github.io/tools/unicode-doctor.html","applicationCategory":"SecurityApplication","operatingSystem":"Any","inLanguage":"ru-RU","description":"Поиск скрытых и подозрительных символов Юникода: zero-width, bidi-переопределения, необычные пробелы, смешение латиницы и кириллицы, punycode. Подсветка, таблица кодов и очистка текста.","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Что такое невидимые символы Юникода?","acceptedAnswer":{"@type":"Answer","text":"Это символы с нулевой шириной: zero width space U+200B, zero width joiner U+200D, word joiner U+2060, BOM U+FEFF, soft hyphen U+00AD и другие. Они не видны на экране, но могут разделять слова, ломать поиск, копирование и маскировать текст."}},
+{"@type":"Question","name":"Что такое bidi-символы и атака Trojan Source?","acceptedAnswer":{"@type":"Answer","text":"Bidi-управляющие символы (U+202A-U+202E, U+2066-U+2069) меняют направление отображения текста. В коде они могут визуально переставить строки и скрыть вредоносную логику (Trojan Source). В обычном тексте они почти никогда не нужны, кроме специальных задач с арабским или ивритом."}},
+{"@type":"Question","name":"Как кириллица используется в фишинговых доменах?","acceptedAnswer":{"@type":"Answer","text":"Буквы кириллицы а, е, о, р, с, х похожи на латинские a, e, o, p, c, x. Домен вроде аpple.com с кириллической «а» выглядит одинаково, но ведёт на другой адрес. Юникод-Доктор подсвечивает слова со смешением алфавитов и показывает коды символов."}},
+{"@type":"Question","name":"Что такое punycode?","acceptedAnswer":{"@type":"Answer","text":"Punycode это способ записать домен с национальными символами латиницей: такой домен начинается с xn--. Например, кириллический домен превращается в xn--e1afmkfd.xn--p1ai. Вид xn-- в тексте или ссылке стоит проверить внимательнее."}},
+{"@type":"Question","name":"Юникод-Доктор отправляет текст на сервер?","acceptedAnswer":{"@type":"Answer","text":"Нет. Весь разбор, подсветка и очистка выполняются в браузере. Текст никуда не передаётся."}}
+]}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="44" font-size="34" font-family="Arial" font-weight="700" text-anchor="middle" fill="#22d3ee">?</text><circle cx="48" cy="18" r="6" fill="#fb923c"/></svg></span><span>Юникод<em>-Доктор</em></span></a>
+  <div class="spacer"></div>
+  <a class="btn btn-ghost btn-sm" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a>
+  <a class="btn btn-cta btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">3 дня бесплатно</a>
+</div></header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <p class="kicker">Zero-width · bidi · homoglyph · punycode · очистка текста</p>
+    <h1>Скрытые символы и <em>поддельные</em> буквы</h1>
+    <p class="lead">Вставьте текст, домен или ссылку. Юникод-Доктор найдёт невидимые символы, bidi-переопределения, странные пробелы, слова со смешением латиницы и кириллицы и punycode. Покажет коды символов, подсветит места и даст очищенный текст.</p>
+  </section>
+
+  <section class="card">
+    <h2>1. Текст для проверки</h2>
+    <p class="sub">Всё анализируется в браузере, текст никуда не отправляется. Нажмите «Проверить» или один из примеров.</p>
+    <div class="field">
+      <label class="lbl" for="input">Текст, домен или ссылка</label>
+      <textarea class="input" id="input" spellcheck="false" autocomplete="off" placeholder="Вставьте подозрительный текст, домен или ссылку..."></textarea>
+      <p class="hint" id="hint">Например: домен с кириллическими буквами или строку с невидимыми символами.</p>
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-acc" id="runBtn">Проверить</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="samplePhish">Пример: фишинг-домен</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="sampleHidden">Пример: скрытые символы</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="sampleNormal">Пример: обычный текст</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="clearBtn">Очистить поле</button>
+    </div>
+  </section>
+
+  <section class="result" id="result" aria-live="polite">
+    <section class="card">
+      <h2>2. Результат проверки</h2>
+      <div class="verdict" id="verdict"></div>
+      <div class="metrics" id="metrics"></div>
+      <h3 style="font-size:13px;margin:0 0 7px;color:var(--muted);font-weight:700">Подсветка проблемных мест</h3>
+      <div class="preview" id="preview"></div>
+      <p class="hint">Красным выделены управляющие и bidi-символы, жёлтым невидимые и необычные пробелы, голубым буквы-двойники. В скобках показан код символа.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Найденные символы и слова</h2>
+      <p class="sub">Таблица показывает каждый подозрительный символ, его код, название и количество. Слова со смешением алфавитов выводятся отдельно.</p>
+      <div id="charsWrap"></div>
+      <div id="mixWrap"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. Очищенный текст</h2>
+      <p class="sub" id="cleanSub">Невидимые символы, bidi-управление и управляющие символы удалены, необычные пробелы заменены обычными.</p>
+      <div class="clean" id="cleanOut"></div>
+      <div class="row"><button type="button" class="btn btn-ghost btn-sm" id="copyClean">Скопировать очищенный текст</button><button type="button" class="btn btn-ghost btn-sm" id="useClean">Проверить очищенный</button></div>
+    </section>
+  </section>
+
+  <section class="card">
+    <h2>Что ищет Юникод-Доктор</h2>
+    <ol class="steps">
+      <li><b>Невидимые символы.</b> Zero width space <code>U+200B</code>, zero width joiner <code>U+200D</code>, word joiner <code>U+2060</code>, BOM <code>U+FEFF</code>, soft hyphen <code>U+00AD</code> и другие. Они не видны, но ломают поиск и копирование.</li>
+      <li><b>Bidi-управление.</b> Символы от <code>U+202A</code> до <code>U+202E</code> и от <code>U+2066</code> до <code>U+2069</code> переставляют направление текста. В коде и ссылках это может скрывать настоящее содержимое.</li>
+      <li><b>Странные пробелы.</b> Неразрывный <code>U+00A0</code>, тонкий <code>U+2009</code>, узкий неразрывный <code>U+202F</code>, ideographic <code>U+3000</code> и другие. Иногда они специально мешают поиску и фильтрам.</li>
+      <li><b>Смешение алфавитов.</b> Слова, где рядом стоят латинские и кириллические буквы: кириллические а, е, о, р, с, х выглядят как латинские a, e, o, p, c, x. Так делают фишинговые домены.</li>
+      <li><b>Punycode.</b> Домены с <code>xn--</code> в тексте: за ними скрываются национальные символы, и домен стоит проверить отдельно.</li>
+      <li><b>Управляющие символы.</b> C0 и C1-коды, которые не должны попадать в обычный текст, кроме переноса строки и табуляции.</li>
+    </ol>
+  </section>
+
+  <section class="tips">
+    <div class="tip"><h3>Копируйте домены целиком</h3><p>Самый простой способ проверить ссылку: вставить адрес в поле и посмотреть, какие буквы в нём на самом деле. Кириллическая «а» выглядит так же, как латинская.</p></div>
+    <div class="tip"><h3>Bidi в коде</h3><p>Атака Trojan Source использует bidi-символы, чтобы визуально спрятать строки кода. Если в исходнике есть U+202E или U+2066, относитесь к такому файлу с подозрением.</p></div>
+    <div class="tip"><h3>Очистка копипаста</h3><p>Текст из PDF, мессенджеров и сайтов часто содержит неразрывные пробелы и мягкие переносы. Кнопка копирования очищенного текста убирает их для заметок и кода.</p></div>
+  </section>
+
+  <section class="faq">
+    <h2 style="font-size:1.2rem;margin:0 0 10px">Частые вопросы о Юникоде</h2>
+    <details><summary>Что такое невидимые символы Юникода?</summary><div class="a"><p>Это символы с нулевой шириной: zero width space U+200B, zero width joiner U+200D, word joiner U+2060, BOM U+FEFF, soft hyphen U+00AD и другие. Они не видны на экране, но могут разделять слова, ломать поиск, копирование и маскировать текст.</p></div></details>
+    <details><summary>Что такое bidi-символы и атака Trojan Source?</summary><div class="a"><p>Bidi-управляющие символы (от U+202A до U+202E и от U+2066 до U+2069) меняют направление отображения текста. В коде они могут визуально переставить строки и скрыть вредоносную логику (Trojan Source). В обычном тексте они почти никогда не нужны, кроме специальных задач с арабским или ивритом.</p></div></details>
+    <details><summary>Как кириллица используется в фишинговых доменах?</summary><div class="a"><p>Буквы кириллицы а, е, о, р, с, х похожи на латинские a, e, o, p, c, x. Домен вроде аpple.com с кириллической «а» выглядит одинаково, но ведёт на другой адрес. Юникод-Доктор подсвечивает слова со смешением алфавитов и показывает коды символов.</p></div></details>
+    <details><summary>Что такое punycode?</summary><div class="a"><p>Punycode это способ записать домен с национальными символами латиницей: такой домен начинается с xn--. Например, кириллический домен превращается в xn--e1afmkfd.xn--p1ai. Вид xn-- в тексте или ссылке стоит проверить внимательнее.</p></div></details>
+    <details><summary>Юникод-Доктор отправляет текст на сервер?</summary><div class="a"><p>Нет. Весь разбор, подсветка и очистка выполняются в браузере. Текст никуда не передаётся.</p></div></details>
+  </section>
+
+  <div class="cta-box">
+    <div class="txt">
+      <b>Проверяете подозрительную ссылку?</b>
+      <p>Trust VPN: 40+ серверов в 9 странах, протоколы VLESS Reality, gRPC и Hysteria2, бесплатный тест на 3 дня. А распознать фишинг целиком поможет Фишинг-Доктор.</p>
+    </div>
+    <div class="row">
+      <a class="btn btn-cta" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">Открыть @trust_vpn_robot</a>
+      <a class="btn btn-ghost" href="https://staxbern.github.io/phishing-doctor/" target="_blank" rel="noopener">Фишинг-Доктор</a>
+      <a class="btn btn-ghost" href="https://staxbern.github.io/config-doctor/" target="_blank" rel="noopener">Конфиг-Доктор</a>
+    </div>
+  </div>
+
+  <section>
+    <h2 style="font-size:1.2rem;margin:0 0 10px">Связанные инструменты</h2>
+    <div class="links">
+      <a class="glink" href="https://staxbern.github.io/phishing-doctor/" target="_blank" rel="noopener"><b>Фишинг-Доктор</b><span>Тест на распознавание фишинга и мошеннических SMS</span></a>
+      <a class="glink" href="https://staxbern.github.io/config-doctor/" target="_blank" rel="noopener"><b>Конфиг-Доктор</b><span>Разбор VPN-ссылок и опасных настроек</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/fingerprint-doctor.html" target="_blank" rel="noopener"><b>Отпечаток-Доктор</b><span>Цифровой отпечаток браузера и canvas</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/seo-doctor.html" target="_blank" rel="noopener"><b>SEO-Доктор</b><span>Проверка метатегов по HTML страницы</span></a>
+      <a class="glink" href="https://staxbern.github.io/password-master/" target="_blank" rel="noopener"><b>Пароль-Мастер</b><span>Генератор и проверка надёжности паролей</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener"><b>Все проекты</b><span>Хаб всех инструментов</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <div>Юникод-Доктор · скрытые символы, homoglyph и очистка текста. <a href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a> · <a href="https://github.com/staxbern/tools" target="_blank" rel="noopener">GitHub</a></div>
+  </footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var SPECIAL={
+ '200B':{cat:'invisible',cls:'warn',name:'ZERO WIDTH SPACE',label:'ZWSP'},
+ '200C':{cat:'invisible',cls:'warn',name:'ZERO WIDTH NON-JOINER',label:'ZWNJ'},
+ '200D':{cat:'invisible',cls:'warn',name:'ZERO WIDTH JOINER',label:'ZWJ'},
+ '2060':{cat:'invisible',cls:'warn',name:'WORD JOINER',label:'WJ'},
+ 'FEFF':{cat:'invisible',cls:'warn',name:'ZERO WIDTH NO-BREAK SPACE (BOM)',label:'BOM'},
+ '00AD':{cat:'invisible',cls:'warn',name:'SOFT HYPHEN',label:'SHY'},
+ '180E':{cat:'invisible',cls:'warn',name:'MONGOLIAN VOWEL SEPARATOR',label:'MVS'},
+ '202A':{cat:'danger',cls:'danger',name:'LEFT-TO-RIGHT EMBEDDING',label:'LRE'},
+ '202B':{cat:'danger',cls:'danger',name:'RIGHT-TO-LEFT EMBEDDING',label:'RLE'},
+ '202C':{cat:'danger',cls:'danger',name:'POP DIRECTIONAL FORMATTING',label:'PDF'},
+ '202D':{cat:'danger',cls:'danger',name:'LEFT-TO-RIGHT OVERRIDE',label:'LRO'},
+ '202E':{cat:'danger',cls:'danger',name:'RIGHT-TO-LEFT OVERRIDE',label:'RLO'},
+ '2066':{cat:'danger',cls:'danger',name:'LEFT-TO-RIGHT ISOLATE',label:'LRI'},
+ '2067':{cat:'danger',cls:'danger',name:'RIGHT-TO-LEFT ISOLATE',label:'RLI'},
+ '2068':{cat:'danger',cls:'danger',name:'FIRST STRONG ISOLATE',label:'FSI'},
+ '2069':{cat:'danger',cls:'danger',name:'POP DIRECTIONAL ISOLATE',label:'PDI'},
+ '00A0':{cat:'space',cls:'warn',name:'NO-BREAK SPACE',label:'NBSP'},
+ '2000':{cat:'space',cls:'warn',name:'EN QUAD',label:'EN QUAD'},
+ '2001':{cat:'space',cls:'warn',name:'EM QUAD',label:'EM QUAD'},
+ '2002':{cat:'space',cls:'warn',name:'EN SPACE',label:'EN SPACE'},
+ '2003':{cat:'space',cls:'warn',name:'EM SPACE',label:'EM SPACE'},
+ '2004':{cat:'space',cls:'warn',name:'THREE-PER-EM SPACE',label:'3/EM'},
+ '2005':{cat:'space',cls:'warn',name:'FOUR-PER-EM SPACE',label:'4/EM'},
+ '2006':{cat:'space',cls:'warn',name:'SIX-PER-EM SPACE',label:'6/EM'},
+ '2007':{cat:'space',cls:'warn',name:'FIGURE SPACE',label:'FIG'},
+ '2008':{cat:'space',cls:'warn',name:'PUNCTUATION SPACE',label:'PUNCT'},
+ '2009':{cat:'space',cls:'warn',name:'THIN SPACE',label:'THIN'},
+ '200A':{cat:'space',cls:'warn',name:'HAIR SPACE',label:'HAIR'},
+ '202F':{cat:'space',cls:'warn',name:'NARROW NO-BREAK SPACE',label:'NNBSP'},
+ '205F':{cat:'space',cls:'warn',name:'MEDIUM MATHEMATICAL SPACE',label:'MMSP'},
+ '3000':{cat:'space',cls:'warn',name:'IDEOGRAPHIC SPACE',label:'IDEO'},
+ '1680':{cat:'space',cls:'warn',name:'OGHAM SPACE MARK',label:'OGHAM'}
+};
+var HOMOGLYPHS={
+ '0430':['а','a'],'0435':['е','e'],'043E':['о','o'],'0440':['р','p'],'0441':['с','c'],'0443':['у','y'],'0445':['х','x'],'0456':['і','i'],'0455':['ѕ','s'],'0458':['ј','j'],
+ '0410':['А','A'],'0412':['В','B'],'0415':['Е','E'],'041A':['К','K'],'041C':['М','M'],'041D':['Н','H'],'041E':['О','O'],'0420':['Р','P'],'0421':['С','C'],'0422':['Т','T'],'0425':['Х','X']
+};
+function codeHex(ch){ var cp=ch.codePointAt(0).toString(16).toUpperCase(); while(cp.length<4) cp='0'+cp; return cp; }
+function visible(ch){
+ var cp=ch.codePointAt(0);
+ if(cp>=0x20&&cp<=0x7E) return ch;
+ if(ch==='\n') return '⏎\n';
+ if(ch==='\t') return '⇥\t';
+ if(cp<0x20||(cp>=0x7F&&cp<=0x9F)) return '[U+'+codeHex(ch)+']';
+ if(SPECIAL[codeHex(ch)]||HOMOGLYPHS[codeHex(ch)]) return ch+'[U+'+codeHex(ch)+']';
+ return ch;
+}
+function classify(ch,prev,next){
+ var cp=ch.codePointAt(0), hex=codeHex(ch);
+ if(SPECIAL[hex]) return SPECIAL[hex];
+ if(cp<0x20&&ch!=='\n'&&ch!=='\t'&&ch!=='\r') return {cat:'danger',cls:'danger',name:'CONTROL CHARACTER',label:'CTRL'};
+ if(cp>=0x7F&&cp<=0x9F) return {cat:'danger',cls:'danger',name:'C1 CONTROL CHARACTER',label:'C1'};
+ if(HOMOGLYPHS[hex]) return {cat:'homoglyph',cls:'homoglyph',name:'CYRILLIC LETTER LOOKALIKE',label:HOMOGLYPHS[hex][0]};
+ return null;
+}
+var SCRIPT_LATIN=/\p{Script=Latin}/u, SCRIPT_CYR=/\p{Script=Cyrillic}/u, SCRIPT_GREEK=/\p{Script=Greek}/u;
+function wordScripts(word){
+ var set={};
+ for(var ch of word){
+  if(SCRIPT_LATIN.test(ch)) set.lat=true;
+  else if(SCRIPT_CYR.test(ch)) set.cyr=true;
+  else if(SCRIPT_GREEK.test(ch)) set.greek=true;
+ }
+ return set;
+}
+function findMixed(text){
+ var tokens=text.match(/[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u052F\u1E00-\u1EFF-]+/g)||[];
+ var out=[], seen={};
+ tokens.forEach(function(t){
+  if(t.length<2) return;
+  var s=wordScripts(t), n=(s.lat?1:0)+(s.cyr?1:0)+(s.greek?1:0);
+  if(n>=2){
+   var kind=s.lat&&s.cyr?'латиница + кириллица':(s.lat?'латиница + греческий':'кириллица + греческий');
+   var key=t+'|'+kind; if(seen[key]) return; seen[key]=1;
+   out.push({word:t,kind:kind});
+  }
+ });
+ return out;
+}
+function mixedIndexSet(raw){
+ var set={}, re=/[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u052F\u1E00-\u1EFF-]+/g, m;
+ while((m=re.exec(raw))){
+  if(m[0].length<2) continue;
+  var sc=wordScripts(m[0]);
+  if((sc.lat?1:0)+(sc.cyr?1:0)+(sc.greek?1:0)>=2){ for(var k=m.index;k<m.index+m[0].length;k++) set[k]=true; }
+ }
+ return set;
+}
+function findPuny(text){
+ var m=text.match(/\b(?:[a-z0-9-]+\.)*xn--[a-z0-9-]+(?:\.[a-z0-9-]+)*/gi)||[];
+ var uniq=[]; m.forEach(function(x){ if(uniq.indexOf(x)<0) uniq.push(x); });
+ return uniq;
+}
+function analyzeText(raw){
+ var counts={}, order=[], mixed=mixedIndexSet(raw);
+ var arr=Array.from(raw);
+ for(var i=0;i<arr.length;i++){
+  var ch=arr[i], info=classify(ch,arr[i-1],arr[i+1]);
+  if(info){
+   if(info.cat==='homoglyph'&&!mixed[i]) continue;
+   var hex=codeHex(ch);
+   if(!counts[hex]){ counts[hex]={hex:hex,ch:ch,info:info,count:0}; order.push(hex); }
+   counts[hex].count++;
+  }
+ }
+ var found=order.map(function(h){return counts[h];});
+ return {found:found};
+}
+var state={clean:''};
+function buildPreview(raw){
+ var arr=Array.from(raw), mixed=mixedIndexSet(raw), out='';
+ for(var i=0;i<arr.length;i++){
+  var ch=arr[i], info=classify(ch,arr[i-1],arr[i+1]);
+  if(info&&info.cat==='homoglyph'&&!mixed[i]) info=null;
+  if(info){
+   var shown=visible(ch);
+   out+='<span class="hl '+info.cls+'" title="U+'+codeHex(ch)+' '+esc(info.name)+'">'+esc(shown)+'</span>';
+  } else {
+   out+=esc(ch);
+  }
+ }
+ return out;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function cleanText(raw){
+ var arr=Array.from(raw), out='';
+ for(var i=0;i<arr.length;i++){
+  var ch=arr[i], cp=ch.codePointAt(0), hex=codeHex(ch), info=SPECIAL[hex];
+  if(ch==='\n'||ch==='\t'){ out+=ch; continue; }
+  if(ch==='\r'){ continue; }
+  if((cp<0x20)||(cp>=0x7F&&cp<=0x9F)) continue;
+  if(info&&(info.cat==='invisible'||info.cat==='danger'||info.cat==='space')){ if(info.cat==='space') out+=' '; continue; }
+  out+=ch;
+ }
+ out=out.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n');
+ return out;
+}
+function run(){
+ var raw=$('input').value;
+ if(!raw){ $('result').classList.remove('show'); $('hint').textContent='Вставьте текст, домен или ссылку, чтобы проверить.'; $('hint').style.color='var(--bad)'; return; }
+ $('hint').textContent='Например: домен с кириллическими буквами или строку с невидимыми символами.'; $('hint').style.color='';
+ var res=analyzeText(raw);
+ var found=res.found, mixed=findMixed(raw), puny=findPuny(raw);
+ var counts={invisible:0,danger:0,space:0,homoglyph:0,total:0};
+ found.forEach(function(c){ counts[c.info.cat]+=c.count; counts.total+=c.count; });
+ var chars=Array.from(raw).length, words=(raw.trim()?raw.trim().split(/\s+/).length:0), bytes=new Blob([raw]).size;
+ // verdict
+ var v=$('verdict'), type='ok', title='Подозрительных символов не найдено', sub='Текст выглядит чистым: невидимых символов, bidi-управления и смешения алфавитов нет.';
+ if(counts.danger>0||mixed.length>0||puny.length>0){ type='bad'; title='Найдены опасные элементы'; sub='Есть то, что может скрывать содержимое или маскировать домен. Проверьте таблицу и подсветку.'; }
+ else if(counts.invisible>0||counts.space>0||counts.homoglyph>0){ type='warn'; title='Найдены подозрительные символы'; sub='Явной угрозы нет, но в тексте есть невидимые или необычные символы. Для чистого копирования используйте очищенный текст.'; }
+ v.className='verdict '+type; v.innerHTML='<b>'+title+'</b>'+sub;
+ $('metrics').innerHTML=
+  '<div class="metric"><div class="lbl">Символов</div><b>'+chars+'</b></div>'+
+  '<div class="metric"><div class="lbl">Слов</div><b>'+words+'</b></div>'+
+  '<div class="metric"><div class="lbl">Байт UTF-8</div><b>'+bytes+'</b></div>'+
+  '<div class="metric '+type+'"><div class="lbl">Подозрительных</div><b>'+(counts.total+mixed.length+puny.length)+'</b></div>';
+ $('preview').innerHTML=buildPreview(raw);
+ // table
+ if(found.length){
+  var rows='';
+  found.forEach(function(c){
+   var display=c.info.cat==='invisible'||c.info.cat==='danger'||c.info.cat==='space'?'[U+'+c.hex+']':esc(c.ch);
+   var catName={invisible:'невидимый',danger:'управляющий / bidi',space:'необычный пробел',homoglyph:'буква-двойник'}[c.info.cat];
+   rows+='<tr><td class="mono">'+display+'</td><td class="mono">U+'+c.hex+'</td><td>'+esc(c.info.name)+'</td><td>'+catName+'</td><td class="mono">'+c.count+'</td></tr>';
+  });
+  $('charsWrap').innerHTML='<div class="chars"><table><thead><tr><th>Символ</th><th>Код</th><th>Название</th><th>Тип</th><th>Кол-во</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+ } else {
+  $('charsWrap').innerHTML='<p class="hint" style="margin-bottom:14px">Подозрительных символов не найдено.</p>';
+ }
+ // mixed
+ var mixHtml='';
+ if(mixed.length){
+  mixHtml+='<div class="finding danger"><span class="fic">!</span><div><h3>Слова со смешением алфавитов: '+mixed.length+'</h3><p>Такие слова часто используют в фишинговых доменах и поддельных именах. Сравните буквы с оригиналом.</p></div></div>';
+  mixHtml+='<div class="mixwords">'+mixed.map(function(m){return '<span class="mixword" title="'+esc(m.kind)+'">'+esc(m.word)+'</span>';}).join('')+'</div>';
+ }
+ if(puny.length){
+  mixHtml+='<div class="finding warn"><span class="fic">!</span><div><h3>Найден punycode: '+puny.length+'</h3><p>Домены с <code>xn--</code>: '+puny.map(esc).join(', ')+'. За ними могут скрываться национальные символы. Проверьте, куда ведёт такой адрес.</p></div></div>';
+ }
+ if(!mixHtml) mixHtml='<p class="hint" style="margin:0 0 14px">Смешения алфавитов и punycode не найдено.</p>';
+ $('mixWrap').innerHTML=mixHtml;
+ // findings summary cards
+ var extra='';
+ if(counts.invisible) extra+='<div class="finding warn"><span class="fic">!</span><div><h3>Невидимые символы: '+counts.invisible+'</h3><p>Символы с нулевой шириной не видны на экране, но могут ломать поиск, копирование и разделять слова. В очищенном тексте они удалены.</p></div></div>';
+ if(counts.danger) extra+='<div class="finding danger"><span class="fic">!</span><div><h3>Управляющие и bidi-символы: '+counts.danger+'</h3><p>Меняют направление текста или управляют выводом. В обычном тексте и коде их быть не должно: проверьте, не скрывают ли они часть строки.</p></div></div>';
+ if(counts.space) extra+='<div class="finding warn"><span class="fic">!</span><div><h3>Необычные пробелы: '+counts.space+'</h3><p>Неразрывные и тонкие пробелы выглядят как обычные, но мешают поиску и фильтрам. В очищенном тексте заменены обычным пробелом.</p></div></div>';
+ if(counts.homoglyph&&!mixed.length) extra+='<div class="finding warn"><span class="fic">!</span><div><h3>Буквы-двойники: '+counts.homoglyph+'</h3><p>Кириллические буквы, похожие на латинские. В составе слова это повод проверить домен или имя внимательнее.</p></div></div>';
+ $('charsWrap').innerHTML=extra+$('charsWrap').innerHTML;
+ // clean
+ state.clean=cleanText(raw);
+ var cleanOut=$('cleanOut');
+ if(state.clean){ cleanOut.classList.remove('empty'); cleanOut.textContent=state.clean; }
+ else { cleanOut.classList.add('empty'); cleanOut.textContent='После очистки текст пуст.'; }
+ var removed=Math.max(0,chars-Array.from(state.clean).length);
+ $('cleanSub').textContent='Удалено символов: '+removed+', заменено пробелов: '+counts.space+'. Невидимые символы, bidi-управление и управляющие символы удалены, необычные пробелы заменены обычными.';
+ $('result').classList.add('show');
+}
+$('runBtn').addEventListener('click',run);
+$('copyClean').addEventListener('click',function(){
+ var btn=$('copyClean');
+ function done(ok){ btn.textContent=ok?'Скопировано':'Не удалось скопировать'; btn.classList.toggle('done',ok); setTimeout(function(){ btn.textContent='Скопировать очищенный текст'; btn.classList.remove('done'); },1700); }
+ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(state.clean).then(function(){done(true);}).catch(fallback); } else fallback();
+ function fallback(){ var ok=false; try{ var ta=document.createElement('textarea'); ta.value=state.clean; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); document.body.removeChild(ta); }catch(e){ ok=false; } done(ok); }
+});
+$('useClean').addEventListener('click',function(){ $('input').value=state.clean; run(); });
+$('samplePhish').addEventListener('click',function(){ $('input').value='\u0430pple.com и paypal-\u0435.ru: проверьте домены перед входом'; run(); });
+$('sampleHidden').addEventListener('click',function(){ $('input').value='Привет\u200Bмир! Это\u00A0текст с\u202E скрытым\u2060 управлением и мягким\u00AD переносом.'; run(); });
+$('sampleNormal').addEventListener('click',function(){ $('input').value='Обычный русский текст без скрытых символов. Domain: example.com, проверка пройдена.'; run(); });
+$('clearBtn').addEventListener('click',function(){ $('input').value=''; $('result').classList.remove('show'); $('hint').textContent='Например: домен с кириллическими буквами или строку с невидимыми символами.'; $('hint').style.color=''; });
+})();
+</script>
+</body>
+</html>

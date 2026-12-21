@@ -47,6 +47,7 @@
 | Трафик-Мастер | Калькулятор расхода интернет-трафика в месяц | https://staxbern.github.io/tools/traffic-master.html |
 | SEO-Доктор | Проверка метатегов, title, description и Open Graph по HTML | https://staxbern.github.io/tools/seo-doctor.html |
 | Отпечаток-Доктор | Проверка цифрового отпечатка браузера: canvas, WebGL, шрифты | https://staxbern.github.io/tools/fingerprint-doctor.html |
+| Юникод-Доктор | Скрытые символы, homoglyph, punycode и очистка текста | https://staxbern.github.io/tools/unicode-doctor.html |
 | VPN-Словарь | 46 терминов о VPN, сетях и блокировках с поиском | https://staxbern.github.io/vpn-dictionary/ |
 | Скорость-Доктор | Тест скорости до и после VPN, ping, download, upload | https://staxbern.github.io/speed-doctor/ |
 | Приватность-Доктор | Чек-лист из 25 шагов для защиты аккаунтов и сети | https://staxbern.github.io/privacy-doctor/ |
