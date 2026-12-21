@@ -27,6 +27,7 @@
 | Конфиг-Доктор | Разбор и проверка VPN-ссылок, поиск опасных настроек | https://staxbern.github.io/tools/config-doctor.html |
 | Симулятор белых списков | 5 сценариев сети и 9 протоколов, пошаговый разбор DPI | https://staxbern.github.io/tools/whitelist-simulator.html |
 | IPv6-Доктор | Проверка IPv6, WebRTC-кандидатов и утечек IPv6 | https://staxbern.github.io/tools/ipv6-doctor.html |
+| Сейф-Мастер | Шифрование конфигов и заметок паролем в браузере (AES-GCM) | https://staxbern.github.io/tools/vault-master.html |
 | VPN-Словарь | 46 терминов о VPN, сетях и блокировках с поиском | https://staxbern.github.io/vpn-dictionary/ |
 | Скорость-Доктор | Тест скорости до и после VPN, ping, download, upload | https://staxbern.github.io/speed-doctor/ |
 | Приватность-Доктор | Чек-лист из 25 шагов для защиты аккаунтов и сети | https://staxbern.github.io/privacy-doctor/ |
