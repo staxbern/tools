@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi-Доктор: уровень сигнала в dBm и каналы 2,4 и 5 ГГц</title>
+<meta name="description" content="Переведите уровень Wi-Fi в dBm в проценты качества и оценку для видео и звонков. Посмотрите, какие каналы 2,4 ГГц перекрываются, выберите 1, 6 или 11 и сверьтесь со списком каналов 5 ГГц и советами по роутеру.">
+<meta name="keywords" content="уровень сигнала wifi dbm, dbm в проценты, какой канал wifi выбрать, каналы 2.4 ггц, каналы 5 ггц, перекрытие каналов wifi, wi-fi сигнал слабый, как улучшить wi-fi, dfs каналы, канал 1 6 11">
+<meta property="og:title" content="Wi-Fi-Доктор: сигнал в dBm и каналы Wi-Fi">
+<meta property="og:description" content="Калькулятор dBm в качество сигнала, схема перекрытия каналов 2,4 ГГц и таблица каналов 5 ГГц.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://staxbern.github.io/tools/wifi-doctor.html">
+<link rel="canonical" href="https://staxbern.github.io/tools/wifi-doctor.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050b16'/%3E%3Cg fill='none' stroke='%2322d3ee' stroke-linecap='round'%3E%3Cpath d='M12 26c12-11 28-11 40 0' stroke-width='5'/%3E%3Cpath d='M20 35c7-6 17-6 24 0' stroke-width='5'/%3E%3Cpath d='M27 44c3-3 7-3 10 0' stroke-width='5'/%3E%3C/g%3E%3Ccircle cx='32' cy='51' r='4' fill='%23fb923c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b16;--bg2:#0b1426;--panel:#0f1c33;--panel2:#152645;--line:rgba(103,232,249,.16);--ink:#f0f9ff;--muted:#94a3b8;--dim:#64748b;--acc:#22d3ee;--cta:#fb923c;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--radius:16px;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(700px 320px at 85% -5%,rgba(34,211,238,.14),transparent 70%),radial-gradient(500px 300px at 0% 35%,rgba(251,146,60,.07),transparent 70%),var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit;cursor:pointer}::selection{background:var(--acc);color:#04212b}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(5,11,22,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:10px;padding:12px 0}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.02em}.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}.logo-mark svg{width:21px;height:21px}.logo em{font-style:normal;color:var(--acc)}
+.top .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;border:1px solid transparent;cursor:pointer;transition:transform .12s,background .2s,border-color .2s;text-align:center}.btn:hover{transform:translateY(-1px)}.btn-cta{background:var(--cta);color:#2b1000}.btn-cta:hover{background:#fdba74}.btn-acc{background:var(--acc);color:#04212b}.btn-acc:hover{background:#67e8f9}.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn-ghost:hover{border-color:var(--acc);color:var(--acc)}.btn-sm{padding:9px 13px;font-size:13px;border-radius:10px}.row{display:flex;flex-wrap:wrap;gap:8px}
+.hero{padding:34px 0 18px}.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 8px}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.06;letter-spacing:-.03em;margin:0 0 14px;font-weight:800;max-width:880px;text-wrap:balance}h1 em{font-style:normal;color:var(--acc)}
+.lead{color:#cbd5e1;font-size:clamp(1rem,1.6vw,1.12rem);margin:0;max-width:800px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;min-width:0}.card h2{font-size:1.15rem;margin:0 0 5px;letter-spacing:-.01em}.card .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}.grid2>*{min-width:0}.grid2 .card{margin-bottom:0}
+.dbmval{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 0 3px}.dbmval b{font-family:var(--mono);font-size:1.7rem;color:#fff;letter-spacing:-.03em}.dbmval span{font-size:12px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px;cursor:pointer;background:transparent}.scale{display:flex;justify-content:space-between;color:var(--dim);font-family:var(--mono);font-size:11px;margin-top:-4px}
+.quality{margin:14px 0 13px}.qtop{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:6px}.qtop b{font-size:2.5rem;line-height:1;font-weight:800;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}.qtop b small{font-size:1rem;color:var(--muted);font-weight:700;letter-spacing:0}.badge{font-family:var(--mono);font-size:11px;font-weight:700;border-radius:8px;padding:4px 9px;border:1px solid var(--line);white-space:nowrap}.badge.ok{color:var(--ok);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.08)}.badge.warn{color:#fde68a;border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.07)}.badge.bad{color:#fca5a5;border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.07)}
+.qbar{height:12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin-bottom:11px}.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bad),var(--warn),var(--ok));transition:width .2s ease;border-radius:999px}
+.verdict{padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-size:13px;color:#cbd5e1;line-height:1.55}.verdict b{display:block;color:#fff;margin-bottom:2px;font-size:14px}.verdict.ok{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.06)}.verdict.warn{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.06)}.verdict.bad{border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.06)}
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0}.lg{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 9px;min-width:0}.lg b{display:block;font-family:var(--mono);font-size:11px;color:#dbe3ee;margin-bottom:2px}.lg span{display:block;font-size:11px;color:var(--muted);line-height:1.4}
+.chgrid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;margin:12px 0 10px}.chbtn{position:relative;border:1px solid var(--line);background:var(--bg2);border-radius:9px;padding:8px 2px 6px;text-align:center;transition:border-color .15s,background .15s}.chbtn:hover{border-color:var(--acc)}.chbtn b{display:block;font-family:var(--mono);font-size:13px;color:#fff;line-height:1.2}.chbtn span{display:block;font-family:var(--mono);font-size:8.5px;color:var(--dim);margin-top:2px}.chbtn.sel{border-color:var(--acc);background:rgba(34,211,238,.16);box-shadow:0 0 0 2px rgba(34,211,238,.18)}.chbtn.overlap{background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.45)}.chbtn.overlap b{color:#fecdd3}.chbtn.overlap span{color:#fca5a5}.chbtn.sel.overlap{background:rgba(251,113,133,.2);border-color:var(--bad);box-shadow:0 0 0 2px rgba(251,113,133,.2)}.chbtn.sel.overlap b{color:#fff}.chbtn.best:not(.sel):not(.overlap){border-color:rgba(52,211,153,.4)}.chbtn.best b{color:var(--ok)}
+.chinfo{padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-size:13px;color:#cbd5e1;line-height:1.55}.chinfo b{color:#fff}.chinfo .ok{color:var(--ok);font-weight:700}.chinfo .bad{color:var(--bad);font-weight:700}
+.note{font-size:12px;color:var(--dim);line-height:1.55;margin:10px 0 0}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px}th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);font-weight:700}td{color:#dbe3ee}td.mono{font-family:var(--mono)}tr:last-child td{border-bottom:0}.tag{font-family:var(--mono);font-size:10px;font-weight:700;border-radius:6px;padding:1px 6px;border:1px solid var(--line);white-space:nowrap}.tag.dfs{color:#fde68a;border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.06)}.tag.no{color:var(--ok);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.06)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}.two>*{min-width:0}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}.tip{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.tip h3{font-size:14.5px;margin:0 0 6px}.tip p{margin:0;color:#b6c2d4;font-size:13.5px;line-height:1.55}
+.steps{counter-reset:st;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.steps li{counter-increment:st;position:relative;padding-left:36px;font-size:13.5px;color:#cbd5e1;line-height:1.6;min-width:0}.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:8px;background:var(--acc);color:#04212b;font-size:12px;font-weight:800;display:grid;place-items:center}.steps b{color:#fff}.steps code{font-family:var(--mono);font-size:11.5px;color:#a5f3fc;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;word-break:break-all}
+.faq details{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:0 15px;margin-bottom:8px}.faq details[open]{border-color:rgba(34,211,238,.35)}.faq summary{cursor:pointer;list-style:none;padding:13px 26px 13px 0;font-weight:700;font-size:14.5px;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--acc);font-size:20px}.faq details[open] summary::after{content:"−"}.faq .a{color:#cbd5e1;font-size:13.5px;padding:0 0 14px;line-height:1.6}.faq .a p{margin:0 0 8px}.faq .a p:last-child{margin:0}.faq .a code{font-family:var(--mono);font-size:11.5px;color:#a5f3fc;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 4px;word-break:break-all}
+.cta-box{padding:20px;border-radius:16px;border:1px solid rgba(251,146,60,.4);background:linear-gradient(150deg,#13233d,#0a1222);display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}.cta-box .txt{flex:1;min-width:250px}.cta-box b{display:block;font-size:1.15rem;margin-bottom:4px}.cta-box p{margin:0;color:#cbd5e1;font-size:13.5px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.glink{display:flex;flex-direction:column;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 14px;transition:border-color .15s}.glink:hover{border-color:var(--acc)}.glink b{font-size:14px}.glink span{color:var(--muted);font-size:12.5px}
+footer{margin-top:26px;border-top:1px solid var(--line);padding:20px 0 34px;color:var(--dim);font-size:12.5px;line-height:1.8}footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}footer a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){.grid2,.two{grid-template-columns:minmax(0,1fr)}.tips{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:repeat(2,minmax(0,1fr))}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.links{grid-template-columns:minmax(0,1fr)}.top .btn-ghost{display:none}.top .logo em{display:none}.hero{padding-top:24px}.card{padding:16px}.cta-box{padding:16px}.logo{font-size:16px}.chgrid{grid-template-columns:repeat(7,minmax(0,1fr))}.chbtn span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Wi-Fi-Доктор","url":"https://staxbern.github.io/tools/wifi-doctor.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ru-RU","description":"Калькулятор уровня Wi-Fi в dBm в проценты и качество, схема перекрытия каналов 2,4 ГГц, таблица каналов 5 ГГц и советы по роутеру.","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Какой уровень сигнала Wi-Fi считается хорошим?","acceptedAnswer":{"@type":"Answer","text":"Ориентир по dBm: от -50 и выше отличный сигнал, от -60 до -51 хороший, от -70 до -61 средний, от -80 до -71 слабый, ниже -80 очень слабый. Для видеозвонков и 4K желательно не хуже -65 dBm."}},
+{"@type":"Question","name":"Как перевести dBm в проценты?","acceptedAnswer":{"@type":"Answer","text":"Часто используют линейную шкалу: качество в процентах равно 2 умножить на (dBm + 100), ограниченное диапазоном 0-100. Тогда -100 dBm это 0%, -50 dBm это 100%. Это условная оценка: разные драйверы и приложения показывают проценты по-разному."}},
+{"@type":"Question","name":"Почему каналы 1, 6 и 11 считаются лучшими для 2,4 ГГц?","acceptedAnswer":{"@type":"Answer","text":"Ширина канала 2,4 ГГц около 20 МГц, а соседние каналы отличаются на 5 МГц, поэтому каналы перекрываются с соседними на несколько шагов. Каналы 1, 6 и 11 не перекрывают друг друга и позволяют разместить три сети без взаимных помех. В Европе и России часто доступны каналы 1-13."}},
+{"@type":"Question","name":"Что такое DFS-каналы в 5 ГГц?","acceptedAnswer":{"@type":"Answer","text":"Это каналы, которые в некоторых странах используются радарами (погода, авиация), и роутер перед работой на них проверяет эфир. В 5 ГГц к таким обычно относятся каналы 52-64 и 100-144. Набор и правила зависят от страны; каналы 36-48 и 149-165 чаще доступны без DFS."}},
+{"@type":"Question","name":"Почему Wi-Fi медленный, даже если сигнал хороший?","acceptedAnswer":{"@type":"Answer","text":"Причины бывают разные: загруженный канал от соседей, узкая полоса 20 МГц вместо 40/80, старый стандарт Wi-Fi, ограничение провайдера, далёкий роутер или помехи от микроволновки и металла. Проверьте скорость до и после VPN, уровень сигнала и загруженность каналов."}}
+]}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#22d3ee" stroke-linecap="round"><path d="M12 26c12-11 28-11 40 0" stroke-width="5"/><path d="M20 35c7-6 17-6 24 0" stroke-width="5"/><path d="M27 44c3-3 7-3 10 0" stroke-width="5"/></g><circle cx="32" cy="51" r="4" fill="#fb923c"/></svg></span><span>Wi-Fi<em>-Доктор</em></span></a>
+  <div class="spacer"></div>
+  <a class="btn btn-ghost btn-sm" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a>
+  <a class="btn btn-cta btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">3 дня бесплатно</a>
+</div></header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <p class="kicker">dBm в проценты · каналы 2,4 ГГц · каналы 5 ГГц · советы</p>
+    <h1>Wi-Fi: уровень сигнала и <em>каналы</em></h1>
+    <p class="lead">Посмотрите, что означает уровень сигнала в dBm и как он переводится в проценты и качество для видео и звонков. Проверьте, какие каналы 2,4 ГГц перекрываются, выберите свободный канал и сверьтесь со списком каналов 5 ГГц.</p>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>1. Уровень сигнала</h2>
+      <p class="sub">Уровень Wi-Fi обычно измеряется в dBm: чем ближе к нулю, тем сильнее сигнал. Подвиньте ползунок или введите значение.</p>
+      <div class="dbmval"><b id="dbmView">-65 dBm</b><span>от -100 до -30 dBm</span></div>
+      <input id="dbm" type="range" min="-100" max="-30" step="1" value="-65" aria-label="Уровень сигнала в dBm">
+      <div class="scale"><span>-100</span><span>-85</span><span>-70</span><span>-55</span><span>-30</span></div>
+      <div class="quality">
+        <div class="qtop"><b><span id="qNum">70</span><small>%</small></b><span class="badge warn" id="qBadge">Средний сигнал</span></div>
+        <div class="qbar" aria-hidden="true"><i id="qBar"></i></div>
+        <div class="verdict warn" id="qVerdict"></div>
+      </div>
+      <div class="legend">
+        <div class="lg"><b>-50 и выше</b><span>Отлично</span></div>
+        <div class="lg"><b>-60..-51</b><span>Хорошо</span></div>
+        <div class="lg"><b>-70..-61</b><span>Средне</span></div>
+        <div class="lg"><b>-80..-71</b><span>Слабо</span></div>
+      </div>
+      <p class="note">Проценты считаются по простой формуле: 2 * (dBm + 100), с ограничением 0-100. Разные драйверы и приложения могут показывать другие проценты. Значение в dBm можно увидеть в настройках роутера, в приложениях-анализаторах Wi-Fi или в параметрах подключения Windows.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Каналы 2,4 ГГц</h2>
+      <p class="sub">Нажмите на канал, чтобы увидеть, какие соседние каналы он перекрывает. Зелёным отмечены непересекающиеся каналы 1, 6 и 11.</p>
+      <div class="chgrid" id="chgrid" role="group" aria-label="Каналы 2,4 ГГц"></div>
+      <div class="chinfo" id="chinfo" role="status" aria-live="polite"></div>
+      <p class="note">Ширина канала 20 МГц занимает примерно пять каналов по 5 МГц, поэтому на практике без перекрытий работают только 1, 6 и 11. Если у соседей занят канал 6, ставьте 1 или 11. Канал 14 используется только в Японии и в расчёт не включён.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Каналы 5 ГГц</h2>
+    <p class="sub">В 5 ГГц каналы шире и почти не перекрываются, зато часть из них может быть занята радарами или запрещена в вашей стране.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Каналы</th><th>Частоты, МГц</th><th>DFS</th><th>Типичная ширина</th><th>Заметка</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">36, 40, 44, 48</td><td class="mono">5180-5240</td><td><span class="tag no">нет</span></td><td>20/40/80 МГц</td><td>Популярный диапазон, часто свободен</td></tr>
+          <tr><td class="mono">52, 56, 60, 64</td><td class="mono">5260-5320</td><td><span class="tag dfs">DFS</span></td><td>20/40/80 МГц</td><td>Роутер проверяет эфир перед стартом</td></tr>
+          <tr><td class="mono">100-144</td><td class="mono">5500-5720</td><td><span class="tag dfs">DFS</span></td><td>20/40/80 МГц</td><td>В части стран часть каналов закрыта</td></tr>
+          <tr><td class="mono">149, 153, 157, 161</td><td class="mono">5745-5805</td><td><span class="tag no">нет</span></td><td>20/40/80 МГц</td><td>Часто без DFS, но зависит от страны</td></tr>
+          <tr><td class="mono">165</td><td class="mono">5825</td><td><span class="tag no">нет</span></td><td>20 МГц</td><td>Обычно только 20 МГц</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Список и правила зависят от страны и прошивки: перед сменой канала проверьте, какие каналы разрешены в настройках вашего роутера. Каналы 120-128 в некоторых странах ограничены.</p>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h2>Как улучшить сигнал Wi-Fi</h2>
+      <ol class="steps">
+        <li><b>Поднимите роутер.</b> Пол, шкаф и стена за роутером ослабляют сигнал. Лучше поставить его повыше и ближе к центру квартиры.</li>
+        <li><b>Меньше металла и воды.</b> Микроволновка, аквариум, зеркала, бетонные стены и металлические двери сильно гасят 2,4 ГГц.</li>
+        <li><b>Выберите свободный канал.</b> Для 2,4 ГГц держитесь каналов 1, 6 или 11 и ставьте ширину 20 МГц, если эфир забит.</li>
+        <li><b>Разделите диапазоны.</b> Телефоны, ТВ и ноутбуки подключайте к 5 ГГц, умные устройства и далёкие комнаты оставьте на 2,4 ГГц.</li>
+        <li><b>Проверьте скорость кабелем.</b> Если по кабелю к роутеру скорость нормальная, а по Wi-Fi низкая, дело в беспроводной части, а не в провайдере.</li>
+      </ol>
+    </section>
+    <section class="card">
+      <h2>Безопасность Wi-Fi</h2>
+      <ol class="steps">
+        <li><b>Шифрование WPA2 или WPA3.</b> Не оставляйте WEP, WPS и открытую сеть. WPS лучше отключить.</li>
+        <li><b>Смените пароль админки роутера.</b> Заводской пароль знают все, у кого есть инструкция к модели.</li>
+        <li><b>Обновите прошивку.</b> В старых прошивках бывают дыры, через которые соседи или боты получают доступ к настройкам.</li>
+        <li><b>Гостевая сеть.</b> Подключайте гостей и умные устройства к отдельной сети, чтобы они не видели ваши компьютеры и NAS.</li>
+        <li><b>Не доверяйте открытым Wi-Fi.</b> В кафе и аэропортах трафик лучше защищать VPN: он шифрует соединение до сервера и скрывает содержимое от владельца сети.</li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="tips">
+    <div class="tip"><h3>dBm отрицательный</h3><p>Сигнал Wi-Fi очень слабый по мощности, поэтому его измеряют в отрицательных dBm. Каждые -3 dBm примерно означают уменьшение мощности вдвое: -60 заметно хуже, чем -57.</p></div>
+    <div class="tip"><h3>-65 dBm для видео</h3><p>Для 4K и видеозвонков желательно не хуже -65 dBm на 5 ГГц. Для мессенджеров и почты хватает -75 dBm, но скорость будет невысокой.</p></div>
+    <div class="tip"><h3>Канал 2,4 ГГц vs 5 ГГц</h3><p>2,4 ГГц лучше проходит через стены, но там лишь три непересекающихся канала. 5 ГГц быстрее и чище, но хуже проходит через препятствия.</p></div>
+  </section>
+
+  <section class="faq">
+    <h2 style="font-size:1.2rem;margin:0 0 10px">Частые вопросы о Wi-Fi</h2>
+    <details><summary>Какой уровень сигнала Wi-Fi считается хорошим?</summary><div class="a"><p>Ориентир по dBm: от -50 и выше отличный сигнал, от -60 до -51 хороший, от -70 до -61 средний, от -80 до -71 слабый, ниже -80 очень слабый. Для видеозвонков и 4K желательно не хуже -65 dBm.</p></div></details>
+    <details><summary>Как перевести dBm в проценты?</summary><div class="a"><p>Часто используют линейную шкалу: качество в процентах равно 2 умножить на (dBm + 100), ограниченное диапазоном 0-100. Тогда -100 dBm это 0%, -50 dBm это 100%. Это условная оценка: разные драйверы и приложения показывают проценты по-разному.</p></div></details>
+    <details><summary>Почему каналы 1, 6 и 11 считаются лучшими для 2,4 ГГц?</summary><div class="a"><p>Ширина канала 2,4 ГГц около 20 МГц, а соседние каналы отличаются на 5 МГц, поэтому каналы перекрываются с соседними на несколько шагов. Каналы 1, 6 и 11 не перекрывают друг друга и позволяют разместить три сети без взаимных помех. В Европе и России часто доступны каналы 1-13.</p></div></details>
+    <details><summary>Что такое DFS-каналы в 5 ГГц?</summary><div class="a"><p>Это каналы, которые в некоторых странах используются радарами (погода, авиация), и роутер перед работой на них проверяет эфир. В 5 ГГц к таким обычно относятся каналы 52-64 и 100-144. Набор и правила зависят от страны; каналы 36-48 и 149-165 чаще доступны без DFS.</p></div></details>
+    <details><summary>Почему Wi-Fi медленный, даже если сигнал хороший?</summary><div class="a"><p>Причины бывают разные: загруженный канал от соседей, узкая полоса 20 МГц вместо 40/80, старый стандарт Wi-Fi, ограничение провайдера, далёкий роутер или помехи от микроволновки и металла. Проверьте скорость до и после VPN, уровень сигнала и загруженность каналов.</p></div></details>
+  </section>
+
+  <div class="cta-box">
+    <div class="txt">
+      <b>Wi-Fi в кафе ненадёжен и небезопасен?</b>
+      <p>Trust VPN: 40+ серверов в 9 странах, протоколы VLESS Reality, gRPC и Hysteria2, бесплатный тест на 3 дня. Шифрует трафик в публичных сетях и обходит блокировки.</p>
+    </div>
+    <div class="row">
+      <a class="btn btn-cta" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">Открыть @trust_vpn_robot</a>
+      <a class="btn btn-ghost" href="https://staxbern.github.io/speed-doctor/" target="_blank" rel="noopener">Скорость-Доктор</a>
+      <a class="btn btn-ghost" href="https://staxbern.github.io/udp-doctor/" target="_blank" rel="noopener">UDP-Доктор</a>
+    </div>
+  </div>
+
+  <section>
+    <h2 style="font-size:1.2rem;margin:0 0 10px">Связанные инструменты</h2>
+    <div class="links">
+      <a class="glink" href="https://staxbern.github.io/speed-doctor/" target="_blank" rel="noopener"><b>Скорость-Доктор</b><span>Проверка скорости до и после VPN</span></a>
+      <a class="glink" href="https://staxbern.github.io/udp-doctor/" target="_blank" rel="noopener"><b>UDP-Доктор</b><span>Проверка UDP и QUIC, выбор протокола</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/mtu-doctor.html" target="_blank" rel="noopener"><b>MTU-Доктор</b><span>Калькулятор MTU и MSS для VPN и PPPoE</span></a>
+      <a class="glink" href="https://staxbern.github.io/ip-doctor/" target="_blank" rel="noopener"><b>IP-Доктор</b><span>IP, WebRTC-утечки и параметры браузера</span></a>
+      <a class="glink" href="https://staxbern.github.io/privacy-doctor/" target="_blank" rel="noopener"><b>Приватность-Доктор</b><span>Чек-лист из 25 шагов для защиты аккаунтов</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener"><b>Все проекты</b><span>Хаб всех инструментов</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <div>Wi-Fi-Доктор · уровень сигнала в dBm, каналы 2,4 и 5 ГГц. <a href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a> · <a href="https://github.com/staxbern/tools" target="_blank" rel="noopener">GitHub</a></div>
+  </footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var BEST={1:1,6:1,11:1};
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+function classify(dbm){
+ if(dbm>=-50) return {cls:'ok',label:'Отличный сигнал',title:'Отличный сигнал',text:'Можно смотреть 4K, играть и проводить видеозвонки. Сигнал уверенный, потери пакетов маловероятны.'};
+ if(dbm>=-60) return {cls:'ok',label:'Хороший сигнал',title:'Хороший сигнал',text:'Видео, звонки и игры работают стабильно. Для 4K и больших загрузок лучше подойти ближе к роутеру.'};
+ if(dbm>=-70) return {cls:'warn',label:'Средний сигнал',title:'Средний сигнал',text:'Браузер, почта и видео 1080p обычно работают. Видеозвонки и 4K могут буферизоваться, скорость заметно ниже максимума.'};
+ if(dbm>=-80) return {cls:'bad',label:'Слабый сигнал',title:'Слабый сигнал',text:'Связь может прерываться, видео тормозит. Помогут канал 1, 6 или 11, 2,4 ГГц для дальности или репитер и mesh-система.'};
+ return {cls:'bad',label:'Очень слабый сигнал',title:'Очень слабый сигнал',text:'Сигнал на грани потери. Устройство может отключаться от сети. Сократите расстояние до роутера или добавьте вторую точку доступа.'};
+}
+function updateSignal(){
+ var dbm=parseInt($('dbm').value,10);
+ $('dbmView').textContent=dbm+' dBm';
+ var q=clamp(Math.round(2*(dbm+100)),0,100);
+ $('qNum').textContent=String(q);
+ $('qBar').style.width=q+'%';
+ var c=classify(dbm), badge=$('qBadge'), v=$('qVerdict');
+ badge.className='badge '+c.cls; badge.textContent=c.label;
+ v.className='verdict '+c.cls; v.innerHTML='<b>'+c.title+'</b>'+c.text;
+}
+function selectChannel(ch){
+ var html='';
+ for(var c=1;c<=13;c++){
+  var freq=2412+(c-1)*5;
+  var cls='chbtn'+(c===ch?' sel':'')+(Math.abs(c-ch)<=4?' overlap':'')+(BEST[c]?' best':'');
+  html+='<button type="button" class="'+cls+'" data-ch="'+c+'" aria-pressed="'+(c===ch)+'"><b>'+c+'</b><span>'+freq+'</span></button>';
+ }
+ $('chgrid').innerHTML=html;
+ var ov=[];
+ for(var k=Math.max(1,ch-4);k<=Math.min(13,ch+4);k++) if(k!==ch) ov.push(k);
+ var best=!!BEST[ch];
+ var txt='<b>Канал '+ch+' ('+(2412+(ch-1)*5)+' МГц).</b> ';
+ if(best){
+  txt+='<span class="ok">Непересекающийся канал.</span> Не перекрывается с двумя другими базовыми каналами из 1, 6 и 11. ';
+  if(ov.length) txt+='При ширине 20 МГц он частично занимает соседние каналы: '+ov.join(', ')+'. ';
+ } else {
+  txt+='<span class="bad">Пересекается с каналами '+ov.join(', ')+'.</span> Это создаёт помехи соседям и вам. ';
+  var near=ch<=3?1:(ch<=8?6:11);
+  txt+='Ближайший непересекающийся вариант: <b>канал '+near+'</b>. ';
+ }
+ txt+='Непересекающиеся каналы для 2,4 ГГц: 1, 6 и 11.';
+ $('chinfo').innerHTML=txt;
+}
+$('chgrid').addEventListener('click',function(e){ var b=e.target.closest('button[data-ch]'); if(b) selectChannel(parseInt(b.getAttribute('data-ch'),10)); });
+$('dbm').addEventListener('input',updateSignal);
+updateSignal(); selectChannel(6);
+})();
+</script>
+</body>
+</html>
