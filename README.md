@@ -19,6 +19,7 @@
 | Пароль-Мастер | Генератор паролей и проверка стойкости | https://staxbern.github.io/password-master/ |
 | Trust VPN Гид | 20 статей о белых списках, устройствах, играх и обходе блокировок | https://staxbern.github.io/trust-vpn-guide/ |
 | Trust VPN · Мини-приложение | Проверка сети, подключение, IP/WebRTC и тарифы в Telegram | https://staxbern.github.io/trust-vpn-miniapp/ |
+| Trust VPN · Помощник | Диагностика подключения, база знаний и инструкции | https://staxbern.github.io/trust-vpn-help/ |
 | mt-proxy.world | Бесплатные MTProto-прокси для Telegram | https://mt-proxy.world/ |
 
 ## Как устроено
