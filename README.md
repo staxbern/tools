@@ -25,7 +25,7 @@
 | mt-proxy.world | Бесплатные MTProto-прокси для Telegram | https://mt-proxy.world/ |
 | MTProto-Мастер | Генератор секрета, ссылки и конфигов MTProto-прокси (mtg) | https://staxbern.github.io/mtproto-master/ |
 | Конфиг-Доктор | Разбор и проверка VPN-ссылок, поиск опасных настроек | https://staxbern.github.io/config-doctor/ |
-| Симулятор белых списков | 5 сценариев сети и 9 протоколов, пошаговый разбор DPI | https://staxbern.github.io/tools/whitelist-simulator.html |
+| Симулятор белых списков | 5 сценариев сети и 9 протоколов, пошаговый разбор DPI | https://staxbern.github.io/whitelist-simulator/ |
 | IPv6-Доктор | Проверка IPv6, WebRTC-кандидатов и утечек IPv6 | https://staxbern.github.io/tools/ipv6-doctor.html |
 | Сейф-Мастер | Шифрование конфигов и заметок паролем в браузере (AES-GCM) | https://staxbern.github.io/tools/vault-master.html |
 | Заявка-Мастер | Конструктор обращения в поддержку Trust VPN | https://staxbern.github.io/tools/support-master.html |
@@ -36,6 +36,7 @@
 | Выбор-Гид | VPN, прокси, MTProto или Tor: подбор по задаче и сравнение | https://staxbern.github.io/tools/choice-guide.html |
 | Страны-Гид Trust VPN | 9 стран серверов и подбор локации под задачу | https://staxbern.github.io/tools/countries-guide.html |
 | Клиент-Гид | Какое приложение выбрать для ключа Trust VPN по платформе | https://staxbern.github.io/client-guide/ |
+| TOTP-Мастер | Генератор 2FA-кодов из Base32-секрета (RFC 6238) | https://staxbern.github.io/totp-master/ |
 | VPN-Словарь | 46 терминов о VPN, сетях и блокировках с поиском | https://staxbern.github.io/vpn-dictionary/ |
 | Скорость-Доктор | Тест скорости до и после VPN, ping, download, upload | https://staxbern.github.io/speed-doctor/ |
 | Приватность-Доктор | Чек-лист из 25 шагов для защиты аккаунтов и сети | https://staxbern.github.io/privacy-doctor/ |
