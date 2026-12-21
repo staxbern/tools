@@ -34,7 +34,7 @@
 - [Почта-Доктор](https://staxbern.github.io/mail-doctor/): проверка MX, SPF, DMARC и DKIM домена через Cloudflare DoH.
 - [Фишинг-Доктор](https://staxbern.github.io/phishing-doctor/): тест из 10 ситуаций на распознавание фишинга и разбор признаков.
 - [DNSSEC-Доктор](https://staxbern.github.io/dnssec-doctor/): проверка DNSSEC, DNSKEY и DS домена через Cloudflare и Google DoH.
-- [MTU-Доктор](https://staxbern.github.io/tools/mtu-doctor.html): калькулятор MTU и MSS для Ethernet, PPPoE, WireGuard и своего туннеля.
+- [MTU-Доктор](https://staxbern.github.io/mtu-doctor/): калькулятор MTU и MSS для Ethernet, PPPoE, WireGuard и своего туннеля.
 - [Telegram-Доктор](https://staxbern.github.io/tools/telegram-doctor.html): чек-лист из 12 шагов по безопасности и приватности Telegram.
 - [Порт-Гид](https://staxbern.github.io/tools/port-guide.html): справочник портов VPN и популярных сервисов с поиском и категориями.
 - [Подсеть-Мастер](https://staxbern.github.io/tools/subnet-master.html): калькулятор IPv4-подсетей, CIDR, масок и разбиения на подсети.
