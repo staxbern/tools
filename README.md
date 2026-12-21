@@ -26,6 +26,7 @@
 | MTProto-Мастер | Генератор секрета, ссылки и конфигов MTProto-прокси (mtg) | https://staxbern.github.io/mtproto-master/ |
 | VPN-Словарь | 46 терминов о VPN, сетях и блокировках с поиском | https://staxbern.github.io/vpn-dictionary/ |
 | Скорость-Доктор | Тест скорости до и после VPN, ping, download, upload | https://staxbern.github.io/speed-doctor/ |
+| Приватность-Доктор | Чек-лист из 25 шагов для защиты аккаунтов и сети | https://staxbern.github.io/privacy-doctor/ |
 | Trust VPN · Калькулятор тарифа | Подбор тарифа по числу устройств и расчёт цены | https://staxbern.github.io/trust-vpn-calculator/ |
 
 ## Как устроено
