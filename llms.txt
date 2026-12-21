@@ -37,7 +37,7 @@
 - [MTU-Доктор](https://staxbern.github.io/mtu-doctor/): калькулятор MTU и MSS для Ethernet, PPPoE, WireGuard и своего туннеля.
 - [Telegram-Доктор](https://staxbern.github.io/telegram-doctor/): чек-лист из 12 шагов по безопасности и приватности Telegram.
 - [Порт-Гид](https://staxbern.github.io/port-guide/): справочник портов VPN и популярных сервисов с поиском и категориями.
-- [Подсеть-Мастер](https://staxbern.github.io/tools/subnet-master.html): калькулятор IPv4-подсетей, CIDR, масок и разбиения на подсети.
+- [Подсеть-Мастер](https://staxbern.github.io/subnet-master/): калькулятор IPv4-подсетей, CIDR, масок и разбиения на подсети.
 - [Трафик-Мастер](https://staxbern.github.io/tools/traffic-master.html): калькулятор расхода интернет-трафика за день, месяц и год и проверка тарифа.
 - [SEO-Доктор](https://staxbern.github.io/tools/seo-doctor.html): проверка метатегов, title, description, Open Graph и предпросмотр сниппета по HTML страницы.
 - [Отпечаток-Доктор](https://staxbern.github.io/tools/fingerprint-doctor.html): проверка цифрового отпечатка браузера, хеш, энтропия и советы по приватности.
