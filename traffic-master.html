@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Трафик-Мастер: калькулятор расхода интернет-трафика в месяц</title>
+<meta name="description" content="Посчитайте, сколько гигабайт интернета нужно в месяц: видео 1080p и 4K, видеозвонки, музыка, соцсети, онлайн-игры и браузер. Ползунки часов в день, итог за день, месяц и год, разбивка по занятиям и проверка, хватит ли тарифа.">
+<meta name="keywords" content="калькулятор трафика, сколько гигабайт нужно в месяц, расход интернет-трафика, сколько трафика ест видео, сколько трафика нужно для ютуба, калькулятор мобильного интернета, трафик в месяц посчитать, сколько гигабайт тарифа хватит">
+<meta property="og:title" content="Трафик-Мастер: сколько гигабайт интернета нужно в месяц">
+<meta property="og:description" content="Ползунки активности: видео, звонки, музыка, соцсети, игры, браузер. Итог за день, месяц и год, разбивка по занятиям и проверка тарифа.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://staxbern.github.io/tools/traffic-master.html">
+<link rel="canonical" href="https://staxbern.github.io/tools/traffic-master.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050b16'/%3E%3Cpath d='M32 12l18 12v16L32 52 14 40V24z' fill='none' stroke='%2322d3ee' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M32 12v40M14 24l18 12 18-12' fill='none' stroke='%2322d3ee' stroke-width='3' opacity='.55'/%3E%3Ccircle cx='42' cy='42' r='6' fill='%23fb923c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b16;--bg2:#0b1426;--panel:#0f1c33;--panel2:#152645;--line:rgba(103,232,249,.16);--ink:#f0f9ff;--muted:#94a3b8;--dim:#64748b;--acc:#22d3ee;--cta:#fb923c;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--radius:16px;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(700px 320px at 85% -5%,rgba(34,211,238,.14),transparent 70%),radial-gradient(500px 300px at 0% 35%,rgba(251,146,60,.07),transparent 70%),var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;cursor:pointer}::selection{background:var(--acc);color:#04212b}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(5,11,22,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:10px;padding:12px 0}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.02em}.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}.logo-mark svg{width:21px;height:21px}.logo em{font-style:normal;color:var(--acc)}
+.top .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;border:1px solid transparent;cursor:pointer;transition:transform .12s,background .2s,border-color .2s;text-align:center}.btn:hover{transform:translateY(-1px)}.btn-cta{background:var(--cta);color:#2b1000}.btn-cta:hover{background:#fdba74}.btn-acc{background:var(--acc);color:#04212b}.btn-acc:hover{background:#67e8f9}.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn-ghost:hover{border-color:var(--acc);color:var(--acc)}.btn-sm{padding:9px 13px;font-size:13px;border-radius:10px}.row{display:flex;flex-wrap:wrap;gap:8px}
+.hero{padding:34px 0 18px}.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 8px}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.06;letter-spacing:-.03em;margin:0 0 14px;font-weight:800;max-width:880px;text-wrap:balance}h1 em{font-style:normal;color:var(--acc)}
+.lead{color:#cbd5e1;font-size:clamp(1rem,1.6vw,1.12rem);margin:0;max-width:800px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;min-width:0}.card h2{font-size:1.15rem;margin:0 0 5px;letter-spacing:-.01em}.card .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:start;margin-bottom:16px}.grid2>*{min-width:0}.grid2 .card{margin-bottom:0}
+.act{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-bottom:9px}.act:last-child{margin-bottom:0}.act-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}.act-name{font-size:13.5px;font-weight:700;color:#e2e8f0}.act-name small{display:block;font-weight:500;font-size:11px;color:var(--dim);margin-top:1px}.act-val{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--acc);white-space:nowrap}.act-val b{font-size:14px;color:#fff}
+input[type=range]{width:100%;accent-color:var(--acc);height:24px;cursor:pointer;background:transparent;display:block}
+.presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.preset{border:1px solid var(--line);background:var(--bg2);border-radius:9px;padding:7px 11px;font-size:12.5px;font-weight:700;color:var(--muted);transition:border-color .15s,color .15s}.preset:hover{border-color:var(--acc);color:var(--acc)}
+.total{background:linear-gradient(160deg,#142946,#0a1427);border:1px solid rgba(34,211,238,.35);border-radius:15px;padding:16px;margin-bottom:12px}.total .lbl{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px}.total .big{font-size:2.7rem;font-weight:800;letter-spacing:-.04em;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}.total .big small{font-size:1.05rem;color:var(--muted);font-weight:700;letter-spacing:0;margin-left:3px}
+.total .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.fact{background:rgba(5,11,22,.45);border:1px solid var(--line);border-radius:10px;padding:9px 10px}.fact .k{font-size:11px;color:var(--muted);margin-bottom:2px}.fact b{font-family:var(--mono);font-size:1rem;color:#fff}
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);margin:10px 0 12px}.bar i{display:block;height:100%;width:0;transition:width .2s ease}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:6px}.legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#cbd5e1;min-width:0}.legend .dot{width:9px;height:9px;border-radius:3px;flex:none}.legend .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.legend .gb{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}.legend .pc{font-family:var(--mono);font-size:11.5px;color:#dbe3ee;width:42px;text-align:right;white-space:nowrap}
+.plan{margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}.plan label{display:block;font-size:12.5px;font-weight:700;color:#dbe3ee;margin-bottom:5px}.planrow{display:flex;gap:9px;align-items:center}.input{width:110px;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:15px;font-family:var(--mono);font-weight:700;outline:none;color:var(--ink)}.input:focus{border-color:var(--acc)}.planrow span{font-size:12.5px;color:var(--muted)}
+.planres{margin-top:10px;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg2);font-size:13px;color:#cbd5e1;line-height:1.55}.planres b{color:#fff}.planres.ok{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.07)}.planres.warn{border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.07)}.planres.bad{border-color:rgba(251,113,133,.45);background:rgba(251,113,133,.07)}
+.hint{color:var(--dim);font-size:12px;margin:5px 0 0;line-height:1.5}
+.steps{counter-reset:st;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:11px}.steps li{counter-increment:st;position:relative;padding-left:36px;font-size:13.5px;color:#cbd5e1;line-height:1.6;min-width:0}.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:8px;background:var(--acc);color:#04212b;font-size:12px;font-weight:800;display:grid;place-items:center}.steps b{color:#fff}.steps code{font-family:var(--mono);font-size:11.5px;color:#a5f3fc;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg2);margin-top:4px}table{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);font-weight:700}td{color:#dbe3ee}td:nth-child(2),td:nth-child(3){font-family:var(--mono);color:#bae6fd}tr:last-child td{border-bottom:0}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}.tip{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.tip h3{font-size:14.5px;margin:0 0 6px}.tip p{margin:0;color:#b6c2d4;font-size:13.5px;line-height:1.55}
+.faq details{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:0 15px;margin-bottom:8px}.faq details[open]{border-color:rgba(34,211,238,.35)}.faq summary{cursor:pointer;list-style:none;padding:13px 26px 13px 0;font-weight:700;font-size:14.5px;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--acc);font-size:20px}.faq details[open] summary::after{content:"−"}.faq .a{color:#cbd5e1;font-size:13.5px;padding:0 0 14px;line-height:1.6}.faq .a p{margin:0 0 8px}.faq .a p:last-child{margin:0}
+.cta-box{padding:20px;border-radius:16px;border:1px solid rgba(251,146,60,.4);background:linear-gradient(150deg,#13233d,#0a1222);display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}.cta-box .txt{flex:1;min-width:250px}.cta-box b{display:block;font-size:1.15rem;margin-bottom:4px}.cta-box p{margin:0;color:#cbd5e1;font-size:13.5px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.glink{display:flex;flex-direction:column;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 14px;transition:border-color .15s}.glink:hover{border-color:var(--acc)}.glink b{font-size:14px}.glink span{color:var(--muted);font-size:12.5px}
+footer{margin-top:26px;border-top:1px solid var(--line);padding:20px 0 34px;color:var(--dim);font-size:12.5px;line-height:1.8}footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}footer a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}.tips{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.links{grid-template-columns:minmax(0,1fr)}.top .btn-ghost{display:none}.top .logo em{display:none}.hero{padding-top:24px}.card{padding:16px}.cta-box{padding:16px}.logo{font-size:16px}.total .big{font-size:2.2rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Трафик-Мастер","url":"https://staxbern.github.io/tools/traffic-master.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ru-RU","description":"Калькулятор расхода интернет-трафика: видео 1080p и 4K, видеозвонки, музыка, соцсети, онлайн-игры и браузер. Итог за день, месяц и год, разбивка по занятиям и проверка, хватит ли тарифа.","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Сколько гигабайт трафика нужно в месяц?","acceptedAnswer":{"@type":"Answer","text":"Зависит от видео: час 1080p расходует примерно 1,5 ГБ, час 4K около 7 ГБ. Если смотреть 1,5 часа 1080p в день, это около 68 ГБ в месяц только на видео. Браузер, музыка, мессенджеры и игры добавляют обычно единицы гигабайт. Посчитайте точнее ползунками в Трафик-Мастере."}},
+{"@type":"Question","name":"Сколько трафика расходует YouTube и видео 1080p?","acceptedAnswer":{"@type":"Answer","text":"Ориентир: 480p около 0,5 ГБ в час, 720p около 0,9 ГБ в час, 1080p около 1,5 ГБ в час, 4K около 7 ГБ в час. Реальный расход зависит от битрейта ролика, кодека и настроек качества."}},
+{"@type":"Question","name":"Сколько трафика едят онлайн-игры и видеозвонки?","acceptedAnswer":{"@type":"Answer","text":"Сама онлайн-игра расходует немного, обычно 30-100 МБ в час, но обновления могут скачиваться гигабайтами. Видеозвонок в HD расходует примерно 0,5-0,7 ГБ в час на одного участника."}},
+{"@type":"Question","name":"Увеличивает ли VPN расход трафика?","acceptedAnswer":{"@type":"Answer","text":"Шифрование и инкапсуляция добавляют небольшие накладные расходы, обычно несколько процентов, поэтому на фоне видео это незаметно. VPN не увеличивает сам видеопоток, если только не меняет качество или регион сервиса."}},
+{"@type":"Question","name":"Как сэкономить трафик, если тариф маленький?","acceptedAnswer":{"@type":"Answer","text":"Снизьте качество видео до 720p или 480p, отключите автовоспроизведение и загрузку обложек в высоком качестве, скачивайте обновления игр по Wi-Fi, используйте аудиорежим и не держите видеозвонок включённым фоном."}}
+]}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12l18 12v16L32 52 14 40V24z" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linejoin="round"/><path d="M32 12v40M14 24l18 12 18-12" fill="none" stroke="#22d3ee" stroke-width="3" opacity=".55"/><circle cx="42" cy="42" r="6" fill="#fb923c"/></svg></span><span>Трафик<em>-Мастер</em></span></a>
+  <div class="spacer"></div>
+  <a class="btn btn-ghost btn-sm" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a>
+  <a class="btn btn-cta btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">3 дня бесплатно</a>
+</div></header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <p class="kicker">Видео · звонки · музыка · соцсети · игры · браузер</p>
+    <h1>Сколько гигабайт нужно <em>в месяц</em>?</h1>
+    <p class="lead">Сколько трафика съедает час видео в 1080p или 4K, видеозвонки и онлайн-игры? Подвиньте ползунки под свой день и узнайте расход за день, месяц и год, разбивку по занятиям и хватит ли вашего тарифа.</p>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>1. Ваш день в интернете</h2>
+      <p class="sub">Сколько часов в день вы проводите за каждым занятием. Значения приблизительные, ориентир для среднего качества.</p>
+      <div id="acts"></div>
+      <div class="presets" aria-label="Готовые сценарии">
+        <button type="button" class="preset" data-preset="light">Минимум</button>
+        <button type="button" class="preset" data-preset="normal">Обычный день</button>
+        <button type="button" class="preset" data-preset="video">Видео-день</button>
+        <button type="button" class="preset" data-preset="gamer">Игры и созвоны</button>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h2>2. Результат</h2>
+      <p class="sub">Расчёт по вашим ползункам. Трафик VPN почти не отличается от обычного: шифрование добавляет лишь несколько процентов.</p>
+      <div class="total">
+        <div class="lbl">За месяц (30 дней)</div>
+        <div class="big"><span id="monthVal">0</span><small>ГБ</small></div>
+        <div class="facts">
+          <div class="fact"><div class="k">За день</div><b id="dayVal">0 ГБ</b></div>
+          <div class="fact"><div class="k">За год</div><b id="yearVal">0 ГБ</b></div>
+        </div>
+      </div>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <ul class="legend" id="legend"></ul>
+      <div class="plan">
+        <label for="plan">Сколько гигабайт в вашем тарифе</label>
+        <div class="planrow"><input class="input" id="plan" type="text" inputmode="decimal" value="30" autocomplete="off" spellcheck="false"><span>ГБ в месяц</span></div>
+        <div class="planres" id="planRes" role="status" aria-live="polite"></div>
+      </div>
+      <p class="hint">Оценка ориентировочная: реальный расход зависит от битрейта, качества, рекламы, обновлений и приложений. Трафик на сайтах и в приложениях считается без учёта раздачи Wi-Fi другим устройствам.</p>
+    </aside>
+  </div>
+
+  <section class="card">
+    <h2>Ориентиры по трафику</h2>
+    <p class="sub">Средние значения, которые используются в калькуляторе. Реальный расход может отличаться в несколько раз.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Занятие</th><th>Трафик в час</th><th>За 10 часов</th></tr></thead>
+        <tbody>
+          <tr><td>Видео 4K</td><td>около 7 ГБ</td><td>около 70 ГБ</td></tr>
+          <tr><td>Видео 1080p</td><td>около 1,5 ГБ</td><td>около 15 ГБ</td></tr>
+          <tr><td>Видеозвонки HD</td><td>около 0,6 ГБ</td><td>около 6 ГБ</td></tr>
+          <tr><td>Соцсети и ленты</td><td>около 0,4 ГБ</td><td>около 4 ГБ</td></tr>
+          <tr><td>Музыка стримингом</td><td>около 0,1 ГБ</td><td>около 1 ГБ</td></tr>
+          <tr><td>Онлайн-игры</td><td>около 0,06 ГБ</td><td>около 0,6 ГБ</td></tr>
+          <tr><td>Браузер и почта</td><td>около 0,05 ГБ</td><td>около 0,5 ГБ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Обновления игр, операционной системы, облачные фото и резервные копии считаются отдельно: они могут легко добавить десятки гигабайт в месяц.</p>
+  </section>
+
+  <section class="tips">
+    <div class="tip"><h3>Видео решает всё</h3><p>Один час 4K примерно равен пяти часам 1080p или почти 140 часам браузинга. Если тариф маленький, снизьте качество в настройках приложения до 720p или 480p.</p></div>
+    <div class="tip"><h3>VPN почти не добавляет</h3><p>Шифрование и заголовки протоколов дают небольшие накладные расходы, обычно несколько процентов. Гораздо сильнее трафик зависит от качества видео и фоновых обновлений.</p></div>
+    <div class="tip"><h3>Считайте месяц честно</h3><p>30 дней в калькуляторе: если по выходным смотрите больше, заложите запас 10-20%. А если трафик внезапно вырос, проверьте, не обновлялись ли игры и приложения.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Как сэкономить трафик</h2>
+    <ol class="steps">
+      <li><b>Снизьте качество видео.</b> 720p расходует примерно вдвое меньше 1080p, а 480p ещё меньше. На телефоне разница часто незаметна.</li>
+      <li><b>Отключите автовоспроизведение</b> в соцсетях и лентах: короткие ролики пролистываются, но трафик расходуют как обычное видео.</li>
+      <li><b>Обновления только по Wi-Fi.</b> Игры, приложения и система могут скачать несколько гигабайт без предупреждения.</li>
+      <li><b>Музыка и подкасты.</b> Стриминг аудио дешёвый по трафику, но часов прослушивания много: 4 часа в день это около 12 ГБ в месяц.</li>
+      <li><b>Проверьте фоновые приложения.</b> Облачные фото, резервные копии и автосинхронизация видео расходуют трафик, даже когда вы телефон не трогаете.</li>
+    </ol>
+  </section>
+
+  <section class="faq">
+    <h2 style="font-size:1.2rem;margin:0 0 10px">Частые вопросы о расходе трафика</h2>
+    <details><summary>Сколько гигабайт трафика нужно в месяц?</summary><div class="a"><p>Зависит от видео: час 1080p расходует примерно 1,5 ГБ, час 4K около 7 ГБ. Если смотреть 1,5 часа 1080p в день, это около 68 ГБ в месяц только на видео. Браузер, музыка, мессенджеры и игры добавляют обычно единицы гигабайт. Посчитайте точнее ползунками в Трафик-Мастере.</p></div></details>
+    <details><summary>Сколько трафика расходует YouTube и видео 1080p?</summary><div class="a"><p>Ориентир: 480p около 0,5 ГБ в час, 720p около 0,9 ГБ в час, 1080p около 1,5 ГБ в час, 4K около 7 ГБ в час. Реальный расход зависит от битрейта ролика, кодека и настроек качества.</p></div></details>
+    <details><summary>Сколько трафика едят онлайн-игры и видеозвонки?</summary><div class="a"><p>Сама онлайн-игра расходует немного, обычно 30-100 МБ в час, но обновления могут скачиваться гигабайтами. Видеозвонок в HD расходует примерно 0,5-0,7 ГБ в час на одного участника.</p></div></details>
+    <details><summary>Увеличивает ли VPN расход трафика?</summary><div class="a"><p>Шифрование и инкапсуляция добавляют небольшие накладные расходы, обычно несколько процентов, поэтому на фоне видео это незаметно. VPN не увеличивает сам видеопоток, если только не меняет качество или регион сервиса.</p></div></details>
+    <details><summary>Как сэкономить трафик, если тариф маленький?</summary><div class="a"><p>Снизьте качество видео до 720p или 480p, отключите автовоспроизведение и загрузку обложек в высоком качестве, скачивайте обновления игр по Wi-Fi, используйте аудиорежим и не держите видеозвонок включённым фоном.</p></div></details>
+  </section>
+
+  <div class="cta-box">
+    <div class="txt">
+      <b>Нужен VPN без лишнего расхода трафика?</b>
+      <p>Trust VPN: 40+ серверов в 9 странах, протоколы VLESS Reality, gRPC и Hysteria2, бесплатный тест на 3 дня. Шифрование почти не влияет на трафик, а скорость зависит от выбранного протокола.</p>
+    </div>
+    <div class="row">
+      <a class="btn btn-cta" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">Открыть @trust_vpn_robot</a>
+      <a class="btn btn-ghost" href="https://staxbern.github.io/speed-doctor/" target="_blank" rel="noopener">Скорость-Доктор</a>
+      <a class="btn btn-ghost" href="https://staxbern.github.io/udp-doctor/" target="_blank" rel="noopener">UDP-Доктор</a>
+    </div>
+  </div>
+
+  <section>
+    <h2 style="font-size:1.2rem;margin:0 0 10px">Связанные инструменты</h2>
+    <div class="links">
+      <a class="glink" href="https://staxbern.github.io/speed-doctor/" target="_blank" rel="noopener"><b>Скорость-Доктор</b><span>Проверка скорости до и после VPN</span></a>
+      <a class="glink" href="https://staxbern.github.io/trust-vpn-calculator/" target="_blank" rel="noopener"><b>Калькулятор Trust VPN</b><span>Стоимость подписки и экономия</span></a>
+      <a class="glink" href="https://staxbern.github.io/udp-doctor/" target="_blank" rel="noopener"><b>UDP-Доктор</b><span>Проверка UDP и QUIC, выбор протокола</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/mtu-doctor.html" target="_blank" rel="noopener"><b>MTU-Доктор</b><span>Калькулятор MTU и MSS для VPN и PPPoE</span></a>
+      <a class="glink" href="https://staxbern.github.io/trust-vpn-help/" target="_blank" rel="noopener"><b>Trust VPN · Помощник</b><span>Диагностика подключения и база решений</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener"><b>Все проекты</b><span>Хаб всех инструментов</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <div>Трафик-Мастер · калькулятор расхода интернет-трафика. <a href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a> · <a href="https://github.com/staxbern/tools" target="_blank" rel="noopener">GitHub</a></div>
+  </footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var ACTS=[
+ {id:'v4k',name:'Видео 4K',note:'около 7 ГБ в час',rate:7,color:'#fb7185',def:0},
+ {id:'v1080',name:'Видео 1080p',note:'около 1,5 ГБ в час',rate:1.5,color:'#fb923c',def:1.5},
+ {id:'call',name:'Видеозвонки',note:'около 0,6 ГБ в час',rate:0.6,color:'#fbbf24',def:0.5},
+ {id:'social',name:'Соцсети и ленты',note:'около 0,4 ГБ в час',rate:0.4,color:'#a78bfa',def:1.5},
+ {id:'music',name:'Музыка стримингом',note:'около 0,1 ГБ в час',rate:0.1,color:'#34d399',def:1},
+ {id:'games',name:'Онлайн-игры',note:'около 0,06 ГБ в час',rate:0.06,color:'#22d3ee',def:0.5},
+ {id:'web',name:'Браузер и почта',note:'около 0,05 ГБ в час',rate:0.05,color:'#94a3b8',def:2}
+];
+var PRESETS={
+ light:{v4k:0,v1080:0.5,call:0,social:0.5,music:0.5,games:0,web:1},
+ normal:{v4k:0,v1080:1.5,call:0.5,social:1.5,music:1,games:0.5,web:2},
+ video:{v4k:1.5,v1080:3,call:0,social:1,music:1,games:0,web:1},
+ gamer:{v4k:0,v1080:0.5,call:2,social:1,music:2,games:3,web:1}
+};
+var state={};
+ACTS.forEach(function(a){ state[a.id]=a.def; });
+function fmt(n){
+ if(n>=100) return String(Math.round(n));
+ if(n>=10) return String(Math.round(n*10)/10).replace('.',',');
+ return String(Math.round(n*100)/100).replace('.',',');
+}
+function build(){
+ var box=$('acts'), html='';
+ ACTS.forEach(function(a){
+  html+='<div class="act"><div class="act-top"><span class="act-name">'+a.name+'<small>'+a.note+'</small></span><span class="act-val" id="val-'+a.id+'"><b>'+state[a.id]+'</b> ч/день</span></div>'+
+   '<input type="range" id="rng-'+a.id+'" min="0" max="12" step="0.5" value="'+state[a.id]+'" aria-label="'+a.name+', часов в день"></div>';
+ });
+ box.innerHTML=html;
+ ACTS.forEach(function(a){
+  $('rng-'+a.id).addEventListener('input',function(){ state[a.id]=parseFloat(this.value)||0; update(); });
+ });
+}
+function update(){
+ var totalDay=0, rows=[];
+ ACTS.forEach(function(a){
+  var hours=state[a.id]||0, gb=hours*a.rate;
+  totalDay+=gb; rows.push({a:a,hours:hours,gb:gb});
+  $('val-'+a.id).innerHTML='<b>'+String(hours).replace('.',',')+'</b> ч/день';
+ });
+ var month=totalDay*30, year=totalDay*365;
+ $('monthVal').textContent=fmt(month);
+ $('dayVal').textContent=fmt(totalDay)+' ГБ';
+ $('yearVal').textContent=fmt(year)+' ГБ';
+ var bar=$('bar'), legend=$('legend'), barHtml='', legHtml='';
+ rows.slice().sort(function(x,y){return y.gb-x.gb;}).forEach(function(r){
+  var pct=totalDay>0?(r.gb/totalDay*100):0;
+  if(pct>0) barHtml+='<i style="width:'+pct.toFixed(2)+'%;background:'+r.a.color+'" title="'+r.a.name+'"></i>';
+  legHtml+='<li><span class="dot" style="background:'+r.a.color+'"></span><span class="nm">'+r.a.name+'</span><span class="gb">'+fmt(r.gb*30)+' ГБ</span><span class="pc">'+(totalDay>0?Math.round(pct)+'%':'0%')+'</span></li>';
+ });
+ bar.innerHTML=barHtml; legend.innerHTML=legHtml;
+ var raw=$('plan').value.trim().replace(',','.'), plan=parseFloat(raw), res=$('planRes');
+ if(!raw||!isFinite(plan)||plan<=0){ res.className='planres bad'; res.innerHTML='Введите число гигабайт больше нуля, например 30.'; return; }
+ var diff=plan-month;
+ if(month<=0){ res.className='planres'; res.innerHTML='Подвиньте ползунки, чтобы посчитать расход.'; return; }
+ if(diff>=0){
+  var sparePct=plan>0?Math.round(diff/plan*100):0;
+  res.className='planres ok';
+  res.innerHTML='<b>Тарифа хватит.</b> Останется около <b>'+fmt(diff)+' ГБ</b> ('+sparePct+'% от тарифа). '+(sparePct<10?'Запас небольшой: обновления и реклама могут его съесть.':'Можно не экономить на качестве.')+'';
+ } else {
+  res.className='planres bad';
+  res.innerHTML='<b>Не хватит примерно '+fmt(-diff)+' ГБ.</b> Снизьте качество видео или выберите тариф больше. Нехватка '+(Math.abs(diff)/Math.max(month,0.01)*100).toFixed(0)+'% от расчёта.';
+ }
+}
+document.querySelectorAll('.preset').forEach(function(b){
+ b.addEventListener('click',function(){
+  var p=PRESETS[b.getAttribute('data-preset')];
+  ACTS.forEach(function(a){ state[a.id]=p[a.id]; $('rng-'+a.id).value=String(p[a.id]); });
+  update();
+ });
+});
+$('plan').addEventListener('input',update);
+build(); update();
+})();
+</script>
+</body>
+</html>
