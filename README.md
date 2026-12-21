@@ -18,6 +18,7 @@
 | IP-Доктор | Проверка IP, утечки WebRTC и браузера | https://staxbern.github.io/ip-doctor/ |
 | Пароль-Мастер | Генератор паролей и проверка стойкости | https://staxbern.github.io/password-master/ |
 | Trust VPN Гид | Статьи о белых списках и обходе блокировок | https://staxbern.github.io/trust-vpn-guide/ |
+| Trust VPN · Мини-приложение | Проверка сети, подключение, IP/WebRTC и тарифы в Telegram | https://staxbern.github.io/trust-vpn-miniapp/ |
 | mt-proxy.world | Бесплатные MTProto-прокси для Telegram | https://mt-proxy.world/ |
 
 ## Как устроено

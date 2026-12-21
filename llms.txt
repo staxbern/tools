@@ -12,5 +12,6 @@
 - [IP-Доктор](https://staxbern.github.io/ip-doctor/): проверка IP, утечки WebRTC и параметров браузера.
 - [Пароль-Мастер](https://staxbern.github.io/password-master/): генератор паролей и проверка стойкости.
 - [Trust VPN Гид](https://staxbern.github.io/trust-vpn-guide/): статьи о белых списках, VLESS Reality и Hysteria2.
+- [Trust VPN · Мини-приложение](https://staxbern.github.io/trust-vpn-miniapp/): проверка сети, подбор протокола, инструкции, IP и WebRTC, тарифы.
 - [mt-proxy.world](https://mt-proxy.world/): бесплатные MTProto-прокси для Telegram.
 - [Trust VPN](https://t.me/trust_vpn_robot?start=seo): готовый VPN, 3 дня бесплатно.
