@@ -34,6 +34,7 @@
 | Утечка-Доктор | Проверка пароля по базе Pwned Passwords (k-anonymity) | https://staxbern.github.io/tools/leak-doctor.html |
 | Часы-Доктор | Проверка точности времени для VPN и TLS | https://staxbern.github.io/tools/clock-doctor.html |
 | Выбор-Гид | VPN, прокси, MTProto или Tor: подбор по задаче и сравнение | https://staxbern.github.io/tools/choice-guide.html |
+| Страны-Гид Trust VPN | 9 стран серверов и подбор локации под задачу | https://staxbern.github.io/tools/countries-guide.html |
 | VPN-Словарь | 46 терминов о VPN, сетях и блокировках с поиском | https://staxbern.github.io/vpn-dictionary/ |
 | Скорость-Доктор | Тест скорости до и после VPN, ping, download, upload | https://staxbern.github.io/speed-doctor/ |
 | Приватность-Доктор | Чек-лист из 25 шагов для защиты аккаунтов и сети | https://staxbern.github.io/privacy-doctor/ |
