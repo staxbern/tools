@@ -50,6 +50,7 @@
 | Юникод-Доктор | Скрытые символы, homoglyph, punycode и очистка текста | https://staxbern.github.io/tools/unicode-doctor.html |
 | Wi-Fi-Доктор | dBm в проценты, каналы 2,4 и 5 ГГц, советы по Wi-Fi | https://staxbern.github.io/tools/wifi-doctor.html |
 | Cookie-Доктор | Разбор Set-Cookie и Cookie: флаги, срок, безопасность | https://staxbern.github.io/tools/cookie-doctor.html |
+| Бэкап-Доктор | Калькулятор объёма резервных копий по правилу 3-2-1 | https://staxbern.github.io/tools/backup-doctor.html |
 | VPN-Словарь | 46 терминов о VPN, сетях и блокировках с поиском | https://staxbern.github.io/vpn-dictionary/ |
 | Скорость-Доктор | Тест скорости до и после VPN, ping, download, upload | https://staxbern.github.io/speed-doctor/ |
 | Приватность-Доктор | Чек-лист из 25 шагов для защиты аккаунтов и сети | https://staxbern.github.io/privacy-doctor/ |
