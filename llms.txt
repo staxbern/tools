@@ -9,6 +9,7 @@
 - [Hysteria2-Мастер](https://staxbern.github.io/hysteria2-master/): генератор конфигов Hysteria2, 5 гайдов.
 - [VPN-Панель](https://staxbern.github.io/vpn-panel/): веб-панель управления AmneziaWG / WireGuard сервером (Python, open source).
 - [DPI-Тест](https://staxbern.github.io/dpi-test/): проверка доступности популярных сервисов в вашей сети.
+- [UDP-Доктор](https://staxbern.github.io/udp-doctor/): проверка UDP и QUIC через STUN, выбор протокола для вашей сети.
 - [IP-Доктор](https://staxbern.github.io/ip-doctor/): проверка IP, утечки WebRTC и параметров браузера.
 - [Пароль-Мастер](https://staxbern.github.io/password-master/): генератор паролей и проверка стойкости.
 - [Trust VPN Гид](https://staxbern.github.io/trust-vpn-guide/): статьи о белых списках, VLESS Reality и Hysteria2.
