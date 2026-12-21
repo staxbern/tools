@@ -29,7 +29,7 @@
 | IPv6-Доктор | Проверка IPv6, WebRTC-кандидатов и утечек IPv6 | https://staxbern.github.io/ipv6-doctor/ |
 | Сейф-Мастер | Шифрование конфигов и заметок паролем в браузере (AES-GCM) | https://staxbern.github.io/vault-master/ |
 | Заявка-Мастер | Конструктор обращения в поддержку Trust VPN | https://staxbern.github.io/support-master/ |
-| Протокол-Квиз | Квиз из 5 вопросов: VLESS Reality, gRPC или Hysteria2 | https://staxbern.github.io/tools/protocol-quiz.html |
+| Протокол-Квиз | Квиз из 5 вопросов: VLESS Reality, gRPC или Hysteria2 | https://staxbern.github.io/protocol-quiz/ |
 | VPS-Мастер | Генератор базового скрипта настройки VPS для VPN | https://staxbern.github.io/tools/vps-master.html |
 | Утечка-Доктор | Проверка пароля по базе Pwned Passwords (k-anonymity) | https://staxbern.github.io/tools/leak-doctor.html |
 | Часы-Доктор | Проверка точности времени для VPN и TLS | https://staxbern.github.io/tools/clock-doctor.html |

@@ -23,7 +23,7 @@
 - [IPv6-Доктор](https://staxbern.github.io/ipv6-doctor/): проверка IPv6, гео, WebRTC-кандидатов и утечек IPv6.
 - [Сейф-Мастер](https://staxbern.github.io/vault-master/): шифрование VPN-конфигов и заметок паролем в браузере (PBKDF2-SHA256 + AES-256-GCM).
 - [Заявка-Мастер](https://staxbern.github.io/support-master/): конструктор обращения в поддержку Trust VPN с копированием и скачиванием .txt.
-- [Протокол-Квиз](https://staxbern.github.io/tools/protocol-quiz.html): квиз из 5 вопросов и рекомендация протокола VLESS Reality, gRPC или Hysteria2.
+- [Протокол-Квиз](https://staxbern.github.io/protocol-quiz/): квиз из 5 вопросов и рекомендация протокола VLESS Reality, gRPC или Hysteria2.
 - [VPS-Мастер](https://staxbern.github.io/tools/vps-master.html): генератор bash-скрипта для VPS: обновления, ufw, BBR, fail2ban, Docker, SSH.
 - [Утечка-Доктор](https://staxbern.github.io/tools/leak-doctor.html): проверка пароля по Pwned Passwords через k-anonymity и локальная оценка стойкости.
 - [Часы-Доктор](https://staxbern.github.io/tools/clock-doctor.html): проверка точности времени по UTC, расхождение с серверами и инструкции по синхронизации.
