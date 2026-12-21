@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конфиг-Доктор: разбор и проверка VPN-ссылок (VLESS Reality, Hysteria2, Trojan, Shadowsocks, MTProto)</title>
+<meta name="description" content="Вставьте VPN-ссылку и узнайте, что внутри: сервер, порт, протокол, транспорт, SNI, Reality pbk, FakeTLS-домен и опасные настройки вроде allowInsecure=1. Разбор идёт локально в браузере, секреты скрыты по умолчанию.">
+<meta name="keywords" content="проверить vpn ссылку, vless reality ссылка, hysteria2 ссылка, разбор vless, trojan ссылка, shadowsocks ссылка, mtproto proxy ссылка, fake tls секрет, allowinsecure проверить">
+<meta property="og:title" content="Конфиг-Доктор: проверка VPN-ссылки до подключения">
+<meta property="og:description" content="VLESS Reality, Hysteria2, Trojan, Shadowsocks и MTProto: детали ссылки, предупреждения об опасных настройках и советы. Локально в браузере.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://staxbern.github.io/tools/config-doctor.html">
+<link rel="canonical" href="https://staxbern.github.io/tools/config-doctor.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050b16'/%3E%3Cpath d='M20 10h24l8 10v34H12V20l8-10Z' fill='none' stroke='%2322d3ee' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M24 31l5 5 11-12' fill='none' stroke='%23fb923c' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b16;--bg2:#0b1426;--panel:#0f1c33;--panel2:#152645;--line:rgba(103,232,249,.16);--ink:#f0f9ff;--muted:#94a3b8;--dim:#64748b;--acc:#22d3ee;--cta:#fb923c;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--radius:16px;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(700px 320px at 85% -5%,rgba(34,211,238,.14),transparent 70%),radial-gradient(500px 300px at 0% 35%,rgba(251,146,60,.07),transparent 70%),var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,textarea,input{font:inherit;color:inherit;cursor:pointer}::selection{background:var(--acc);color:#04212b}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(5,11,22,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:10px;padding:12px 0}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.02em}.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}.logo-mark svg{width:21px;height:21px}.logo em{font-style:normal;color:var(--acc)}
+.top .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;border:1px solid transparent;cursor:pointer;transition:transform .12s,background .2s,border-color .2s;text-align:center}.btn:hover{transform:translateY(-1px)}.btn-cta{background:var(--cta);color:#2b1000}.btn-cta:hover{background:#fdba74}.btn-acc{background:var(--acc);color:#04212b}.btn-acc:hover{background:#67e8f9}.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn-ghost:hover{border-color:var(--acc);color:var(--acc)}.btn-sm{padding:9px 13px;font-size:13px;border-radius:10px}.btn.done{border-color:rgba(52,211,153,.55);color:var(--ok)}.row{display:flex;flex-wrap:wrap;gap:8px}
+.hero{padding:34px 0 18px}.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 8px}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.06;letter-spacing:-.03em;margin:0 0 14px;font-weight:800;max-width:860px;text-wrap:balance}h1 em{font-style:normal;color:var(--acc)}
+.lead{color:#cbd5e1;font-size:clamp(1rem,1.6vw,1.12rem);margin:0;max-width:760px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;min-width:0}.card h2{font-size:1.15rem;margin:0 0 5px;letter-spacing:-.01em}.card .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+textarea.input{width:100%;min-height:118px;resize:vertical;background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:13px 14px;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#dbe3ee;outline:none;cursor:text;display:block;word-break:break-all}.input:focus{border-color:var(--acc)}.input.err{border-color:var(--bad)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.samples{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sample{background:none;border:1px dashed var(--line);border-radius:8px;padding:5px 9px;font-size:12px;font-weight:600;color:var(--muted);transition:border-color .15s,color .15s}.sample:hover{border-color:var(--acc);color:var(--acc)}
+.stale{display:none;margin:0 0 12px;padding:10px 12px;border-radius:11px;border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.07);color:#fde68a;font-size:13px}.stale.show{display:block}
+.placeholder{border:1px dashed var(--line);border-radius:14px;padding:28px 18px;text-align:center;color:var(--muted);font-size:14px;background:var(--bg2)}
+.verdict-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}.verdict-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0}.verdict-title .proto{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;border-radius:9px;padding:4px 9px;letter-spacing:.01em;white-space:nowrap}.badge.ok{background:rgba(52,211,153,.12);color:var(--ok);border:1px solid rgba(52,211,153,.4)}.badge.warn{background:rgba(251,191,36,.1);color:var(--warn);border:1px solid rgba(251,191,36,.35)}.badge.bad{background:rgba(251,113,133,.1);color:var(--bad);border:1px solid rgba(251,113,133,.4)}
+.addr{font-family:var(--mono);font-size:12.5px;color:var(--muted);word-break:break-all;margin:0 0 12px}.addr b{color:#dbe3ee}
+.detail-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.toggle{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);cursor:pointer;user-select:none}.toggle input{accent-color:var(--acc);width:16px;height:16px;cursor:pointer}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:13px;margin-bottom:14px}.dtable{width:100%;border-collapse:collapse;min-width:420px;font-size:13.5px}.dtable th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-family:var(--mono);padding:9px 12px;background:var(--bg2);border-bottom:1px solid var(--line);white-space:nowrap}.dtable td{padding:9px 12px;border-bottom:1px solid rgba(148,163,184,.1);vertical-align:top}.dtable tr:last-child td{border-bottom:0}.dtable td:first-child{color:var(--muted);white-space:nowrap;width:36%}.dtable td:last-child{color:#e2e8f0;font-family:var(--mono);font-size:12.5px;word-break:break-all}.dtable .sec-tag{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--warn);border:1px solid rgba(251,191,36,.3);border-radius:6px;padding:1px 5px;margin-left:6px;white-space:nowrap}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:7px}.chk{display:flex;gap:9px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:13.5px;color:#dbe3ee;line-height:1.5}.chk .tag{font-family:var(--mono);font-size:10px;font-weight:700;border-radius:7px;padding:2px 6px;white-space:nowrap;flex:none;margin-top:2px}.chk.bad{border-color:rgba(251,113,133,.35)}.chk.bad .tag{color:var(--bad);border:1px solid rgba(251,113,133,.4);background:rgba(251,113,133,.08)}.chk.warn{border-color:rgba(251,191,36,.3)}.chk.warn .tag{color:var(--warn);border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.07)}.chk.info .tag{color:var(--acc);border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.07)}.chk.ok .tag{color:var(--ok);border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.07)}.chk a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}
+.result-actions{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.note{font-size:12.5px;color:var(--dim);margin:10px 0 0;line-height:1.55}.note code{font-family:var(--mono);font-size:11.5px;color:#a5f3fc}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 16px}.tips .item{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.tips h3{font-size:15px;margin:0 0 6px}.tips p{margin:0;color:#b6c2d4;font-size:13.5px}
+.cta-box{padding:20px;border-radius:16px;border:1px solid rgba(251,146,60,.4);background:linear-gradient(150deg,#13233d,#0a1222);display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}.cta-box .txt{flex:1;min-width:250px}.cta-box b{display:block;font-size:1.15rem;margin-bottom:4px}.cta-box p{margin:0;color:#cbd5e1;font-size:13.5px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.glink{display:flex;flex-direction:column;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 14px;transition:border-color .15s}.glink:hover{border-color:var(--acc)}.glink b{font-size:14px}.glink span{color:var(--muted);font-size:12.5px}
+footer{margin-top:26px;border-top:1px solid var(--line);padding:20px 0 34px;color:var(--dim);font-size:12.5px;line-height:1.8}footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}footer a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){.tips{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.links{grid-template-columns:minmax(0,1fr)}.top .btn-ghost{display:none}.top .logo em{display:none}.hero{padding-top:24px}.card{padding:16px}.cta-box{padding:16px}.logo{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Конфиг-Доктор","url":"https://staxbern.github.io/tools/config-doctor.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ru-RU","description":"Разбор VPN-ссылок VLESS Reality, Hysteria2, Trojan, Shadowsocks и MTProto: параметры подключения, маскировка, предупреждения об опасных настройках. Разбор локально в браузере.","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Безопасно ли вставлять VPN-ссылку в Конфиг-Доктор?","acceptedAnswer":{"@type":"Answer","text":"Да, разбор идёт полностью в вашем браузере: ссылка никуда не отправляется и не сохраняется на сервере. Секреты (UUID, пароль, секрет MTProto) по умолчанию скрыты. Но не публикуйте ссылку в открытых чатах: любой, у кого она есть, может подключиться."}},
+{"@type":"Question","name":"Что такое allowInsecure=1 и почему это опасно?","acceptedAnswer":{"@type":"Answer","text":"Этот параметр отключает проверку TLS-сертификата сервера. Соединение становится уязвимым к перехвату и подмене, поэтому Конфиг-Доктор помечает такие ссылки как опасные."}},
+{"@type":"Question","name":"Какие протоколы понимает Конфиг-Доктор?","acceptedAnswer":{"@type":"Answer","text":"VLESS (включая Reality и TLS), Hysteria2 (hy2://), Trojan, Shadowsocks (ss://) и MTProto-прокси по ссылке t.me/proxy или tg://proxy с секретом FakeTLS или простым секретом."}},
+{"@type":"Question","name":"Что делать, если ссылка выглядит нормально, но не подключается?","acceptedAnswer":{"@type":"Answer","text":"Проверьте сеть: UDP-Доктор покажет, проходит ли UDP для Hysteria2, а DPI-Тест покажет доступность сервисов. На мобильном интернете и в белых списках выбирайте VLESS Reality или gRPC на TCP 443. Также проверьте системное время и импорт ключа."}},
+{"@type":"Question","name":"Почему секрет в ссылке скрыт?","acceptedAnswer":{"@type":"Answer","text":"UUID, пароль и секрет MTProto дают доступ к вашему подключению. Конфиг-Доктор маскирует их по умолчанию, чтобы случайный скриншот или трансляция экрана не раскрыли ключ. Показать полностью можно переключателем «Показать секреты»."}}]}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10h24l8 10v34H12V20l8-10Z" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linejoin="round"/><path d="M24 31l5 5 11-12" fill="none" stroke="#fb923c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Конфиг<em>-Доктор</em></span></a>
+  <div class="spacer"></div>
+  <a class="btn btn-ghost btn-sm" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a>
+  <a class="btn btn-cta btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">3 дня бесплатно</a>
+</div></header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <p class="kicker">VLESS Reality · Hysteria2 · Trojan · Shadowsocks · MTProto · локально</p>
+    <h1>Проверьте <em>VPN-ссылку</em> до подключения</h1>
+    <p class="lead">Вставьте ссылку из бота, подписки или от знакомого: Конфиг-Доктор разберёт сервер, порт, транспорт, SNI, Reality pbk и FakeTLS-домен, а затем покажет опасные настройки вроде <code style="font-family:var(--mono);font-size:12px;color:#a5f3fc">allowInsecure=1</code>. Разбор идёт только в вашем браузере.</p>
+  </section>
+
+  <section class="card">
+    <h2>Вставьте ссылку</h2>
+    <p class="sub">Поддерживаются <code style="font-family:var(--mono);font-size:12px">vless://</code>, <code style="font-family:var(--mono);font-size:12px">hysteria2://</code> и <code style="font-family:var(--mono);font-size:12px">hy2://</code>, <code style="font-family:var(--mono);font-size:12px">trojan://</code>, <code style="font-family:var(--mono);font-size:12px">ss://</code>, а также <code style="font-family:var(--mono);font-size:12px">t.me/proxy</code> и <code style="font-family:var(--mono);font-size:12px">tg://proxy</code>.</p>
+    <label for="linkInput" style="position:absolute;left:-9999px">VPN-ссылка для разбора</label>
+    <textarea class="input" id="linkInput" placeholder="vless://uuid@server:443?type=tcp&security=reality&sni=...&#Имя" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    <div class="actions">
+      <button type="button" class="btn btn-acc" id="parseBtn">Разобрать ссылку</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="clearInput">Очистить</button>
+    </div>
+    <div class="samples">
+      <span style="font-size:12px;color:var(--dim);align-self:center">Примеры:</span>
+      <button type="button" class="sample" data-sample="vless">VLESS Reality</button>
+      <button type="button" class="sample" data-sample="hy2">Hysteria2</button>
+      <button type="button" class="sample" data-sample="trojan">Trojan</button>
+      <button type="button" class="sample" data-sample="ss">Shadowsocks</button>
+      <button type="button" class="sample" data-sample="mtproto">MTProto FakeTLS</button>
+    </div>
+    <p class="note">Ссылка содержит секрет (UUID, пароль или секрет прокси) и даёт доступ к подключению. Конфиг-Доктор не отправляет её на сервер и не сохраняет в localStorage. Не публикуйте рабочую ссылку в открытых чатах.</p>
+  </section>
+
+  <section class="card" id="resultCard" aria-live="polite">
+    <div class="stale" id="staleNote">Текст изменился. Нажмите «Разобрать ссылку», чтобы обновить результат.</div>
+    <div id="resultBody"><div class="placeholder">Вставьте ссылку и нажмите «Разобрать ссылку». Здесь появятся параметры подключения, предупреждения и советы.</div></div>
+  </section>
+
+  <section class="tips">
+    <div class="item"><h3>Маскировка и TLS</h3><p>При белых списках важны VLESS Reality или TLS на 443-м порту. Конфиг-Доктор проверит, указаны ли security, SNI и public key, и предупредит, если ссылка идёт без TLS.</p></div>
+    <div class="item"><h3>Опасные настройки</h3><p>allowInsecure=1 и insecure=1 отключают проверку сертификата: трафик можно перехватить. Устаревшие методы Shadowsocks и простой секрет MTProto без FakeTLS тоже попадут в предупреждения.</p></div>
+    <div class="item"><h3>Сеть и протокол</h3><p>Hysteria2 зависит от UDP, Reality и gRPC работают через TCP 443. Проверьте сеть в UDP-Докторе и DPI-Тесте, а Hysteria2-Мастер и Reality-Мастер помогут с собственным сервером.</p></div>
+  </section>
+
+  <div class="cta-box">
+    <div class="txt">
+      <b>Не хотите разбираться с чужими ссылками?</b>
+      <p>В Trust VPN ключ выдаёт бот: VLESS Reality, gRPC и Hysteria2, 40+ серверов в 9 странах, бесплатный тест на 3 дня. Если что-то не подключается, Помощник подскажет причину.</p>
+    </div>
+    <div class="row">
+      <a class="btn btn-cta" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">Открыть @trust_vpn_robot</a>
+      <a class="btn btn-ghost" href="https://staxbern.github.io/trust-vpn-help/" target="_blank" rel="noopener">Помощник</a>
+      <a class="btn btn-ghost" href="https://staxbern.github.io/udp-doctor/" target="_blank" rel="noopener">UDP-Доктор</a>
+    </div>
+  </div>
+
+  <section>
+    <h2 style="font-size:1.2rem;margin:0 0 10px">Связанные инструменты</h2>
+    <div class="links">
+      <a class="glink" href="https://staxbern.github.io/reality-master/" target="_blank" rel="noopener"><b>Reality-Мастер</b><span>Генератор конфигов VLESS Reality</span></a>
+      <a class="glink" href="https://staxbern.github.io/hysteria2-master/" target="_blank" rel="noopener"><b>Hysteria2-Мастер</b><span>Генератор конфигов Hysteria2</span></a>
+      <a class="glink" href="https://staxbern.github.io/mtproto-master/" target="_blank" rel="noopener"><b>MTProto-Мастер</b><span>Генератор секрета и ссылки Telegram-прокси</span></a>
+      <a class="glink" href="https://staxbern.github.io/udp-doctor/" target="_blank" rel="noopener"><b>UDP-Доктор</b><span>Проверка UDP и QUIC, выбор протокола</span></a>
+      <a class="glink" href="https://staxbern.github.io/dpi-test/" target="_blank" rel="noopener"><b>DPI-Тест</b><span>Доступность 15 сервисов в вашей сети</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener"><b>Все проекты</b><span>Хаб всех инструментов</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <div>Конфиг-Доктор · разбор и проверка VPN-ссылок. <a href="https://staxbern.github.io/trust-vpn-guide/" target="_blank" rel="noopener">Trust VPN Гид</a> · <a href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a> · <a href="https://github.com/staxbern/tools" target="_blank" rel="noopener">GitHub</a></div>
+  </footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var input=$('linkInput'), resultBody=$('resultBody'), stale=$('staleNote');
+var lastParsed=null, lastError=null, showSecrets=false;
+var BOT='https://t.me/trust_vpn_robot?start=seo';
+var SAMPLES={
+ vless:'vless://11111111-2222-3333-4444-555555555555@203.0.113.10:443?type=tcp&security=reality&sni=www.cloudflare.com&fp=chrome&pbk=abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG&sid=ab12cd34&flow=xtls-rprx-vision#Example-Reality',
+ hy2:'hy2://demo-password@203.0.113.10:443?sni=example.com&insecure=0#Example-Hysteria2',
+ trojan:'trojan://demo-password@203.0.113.10:443?sni=example.com&type=tcp&security=tls#Example-Trojan',
+ ss:'ss://'+btoa('aes-256-gcm:demo-password')+'@203.0.113.10:8388#Example-Shadowsocks',
+ mtproto:'https://t.me/proxy?server=203.0.113.10&port=443&secret=ee0123456789abcdef0123456789abcdef676f6f676c652e636f6d'
+};
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function safeDecode(s){ try{ return decodeURIComponent(s); }catch(e){ return String(s||''); } }
+function mask(s){
+ s=String(s||'');
+ if(s.length<=8) return s.slice(0,2)+'…'+s.slice(-2);
+ return s.slice(0,4)+'…'+s.slice(-4);
+}
+function parsePort(p){
+ var s=String(p==null?'':p);
+ if(!/^\d{1,5}$/.test(s)) return null;
+ var n=+s; return (n>=1&&n<=65535)?n:null;
+}
+function cleanHost(h){ return String(h||'').replace(/^\[|\]$/g,''); }
+function decodeB64(s){
+ s=String(s||'').replace(/-/g,'+').replace(/_/g,'/').replace(/\s+/g,'');
+ while(s.length%4) s+='=';
+ var bin=atob(s), bytes=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+ try{ return new TextDecoder().decode(bytes); }catch(e){ return bin; }
+}
+function isTrue(v){ v=String(v||'').toLowerCase(); return v==='1'||v==='true'||v==='yes'; }
+function hexToStr(hex){
+ if(!/^[0-9a-f]+$/i.test(hex)||hex.length%2) return null;
+ var bytes=new Uint8Array(hex.length/2);
+ for(var i=0;i<bytes.length;i++) bytes[i]=parseInt(hex.substr(i*2,2),16);
+ try{ return new TextDecoder().decode(bytes); }catch(e){ return null; }
+}
+function domainOk(d){ return /^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(d); }
+
+function addWarn(list,level,text){ list.push({level:level,text:text}); }
+
+// ---------- VLESS ----------
+function parseVless(raw,url){
+ var warnings=[];
+ var host=cleanHost(url.hostname), port=parsePort(url.port);
+ if(!host) return {ok:false,error:'В ссылке VLESS не указан сервер.'};
+ if(!port) return {ok:false,error:'В ссылке VLESS не указан или некорректен порт.'};
+ var uuid=safeDecode(url.username);
+ if(!uuid) return {ok:false,error:'В ссылке VLESS не указан UUID (часть до @).'};
+ var p=url.searchParams;
+ var sec=(p.get('security')||'none').toLowerCase();
+ var type=(p.get('type')||'tcp').toLowerCase();
+ var sni=p.get('sni')||p.get('host')||'';
+ var pbk=p.get('pbk')||'';
+ var sid=p.get('sid')||'';
+ var flow=p.get('flow')||'';
+ var fp=p.get('fp')||'';
+ var path=p.get('path')||'';
+ var svc=p.get('serviceName')||'';
+ var insecure=isTrue(p.get('allowInsecure'))||isTrue(p.get('insecure'));
+ var label=sec==='reality'?'VLESS Reality':(sec==='tls'?'VLESS TLS':(sec==='none'?'VLESS без TLS':'VLESS ('+sec+')'));
+ var rows=[
+  {label:'Протокол',value:label},
+  {label:'Сервер',value:host},
+  {label:'Порт',value:String(port)},
+  {label:'Транспорт',value:type+(path?' · path '+path:'')+(svc?' · serviceName '+svc:'')},
+  {label:'Security',value:sec},
+  {label:'SNI / маскировка',value:sni||'не указан'},
+  {label:'Flow',value:flow||'не указан'},
+  {label:'Отпечаток TLS (fp)',value:fp||'не указан'},
+  {label:'Public key (pbk)',value:pbk||'не указан'},
+  {label:'Short ID (sid)',value:sid||'не указан'},
+  {label:'UUID',value:uuid,secret:true}
+ ];
+ if(sec==='reality'){
+  if(!sni) addWarn(warnings,'warn','Reality включён, но не указан SNI (sni): неясно, под какой сайт маскируется соединение.');
+  if(!pbk) addWarn(warnings,'bad','Reality включён, но не указан public key (pbk): соединение не установится без ключа сервера.');
+  else if(pbk.length!==43) addWarn(warnings,'warn','Public key (pbk) нестандартной длины: обычно это 43 символа base64url. Проверьте, не обрезалась ли ссылка.');
+  if(!sid) addWarn(warnings,'info','Short ID (sid) не указан. Для Reality он обычно нужен, уточните параметр у провайдера.');
+  if(sni&&pbk&&pbk.length===43) addWarn(warnings,'ok','Reality включён: указаны SNI и public key, трафик маскируется под TLS к реальному сайту.');
+ } else if(sec==='tls'){
+  if(!sni) addWarn(warnings,'warn','TLS включён, но SNI не указан: без домена маскировки соединение может выделяться.');
+  else addWarn(warnings,'ok','TLS включён, SNI: '+sni+'.');
+ } else {
+  addWarn(warnings,'warn','Security='+sec+': VLESS без TLS или Reality. DPI может распознать протокол, в белых списках такая ссылка часто не работает.');
+ }
+ if(type==='ws'&&sec!=='tls'&&sec!=='reality') addWarn(warnings,'warn','WebSocket без TLS выглядит для DPI подозрительно: используйте Reality или TLS.');
+ if(insecure) addWarn(warnings,'bad','Отключена проверка сертификата (allowInsecure/insecure=1): соединение уязвимо к перехвату и подмене.');
+ if(port!==443) addWarn(warnings,'info','Порт '+port+' отличается от 443. В белых списках обычно доступен только TCP 443; если не подключается, проверьте порт.');
+ if(flow) addWarn(warnings,'info','Flow='+flow+': нужен клиент с поддержкой XTLS Vision (Xray, sing-box, v2rayN, Streisand).');
+ if(type==='grpc') addWarn(warnings,'info','Транспорт gRPC: нужен клиент с поддержкой gRPC и параметр serviceName, если он задан.');
+ if(type==='ws') addWarn(warnings,'info','Транспорт WebSocket: проверьте, что path и host совпадают с настройками сервера.');
+ return {ok:true,protocol:'vless',title:label,host:host,port:port,name:safeDecode(url.hash.slice(1)),rows:rows,warnings:warnings};
+}
+
+// ---------- Hysteria2 ----------
+function parseHy2(raw,url){
+ var warnings=[];
+ var host=cleanHost(url.hostname), port=parsePort(url.port);
+ if(!host) return {ok:false,error:'В ссылке Hysteria2 не указан сервер.'};
+ if(!port) return {ok:false,error:'В ссылке Hysteria2 не указан или некорректен порт.'};
+ var pass=safeDecode(url.username);
+ if(url.password) pass+=':'+safeDecode(url.password);
+ if(!pass) return {ok:false,error:'В ссылке Hysteria2 не указан пароль (часть до @).'};
+ var p=url.searchParams;
+ var sni=p.get('sni')||'';
+ var insecure=isTrue(p.get('insecure'));
+ var obfs=p.get('obfs')||'';
+ var obfsPass=p.get('obfs-password')||'';
+ var mport=p.get('mport')||'';
+ var rows=[
+  {label:'Протокол',value:'Hysteria2 (QUIC / UDP)'},
+  {label:'Сервер',value:host},
+  {label:'Порт',value:String(port)},
+  {label:'Пароль',value:pass,secret:true},
+  {label:'SNI',value:sni||'не указан'},
+  {label:'Obfs',value:obfs?obfs+(obfsPass?' (пароль задан)':''):'не используется'},
+  {label:'Порты (mport)',value:mport||'не указаны'}
+ ];
+ addWarn(warnings,'info','Hysteria2 работает через QUIC/UDP: если сеть режет UDP, подключение не заработает. Проверьте сеть в UDP-Докторе.');
+ if(insecure) addWarn(warnings,'bad','insecure=1: проверка сертификата отключена, соединение уязвимо к перехвату.');
+ if(!sni) addWarn(warnings,'info','SNI не указан: клиент может подставить адрес сервера. Для маскировки лучше указать домен.');
+ else addWarn(warnings,'ok','Указан SNI: '+sni+'.');
+ if(obfs) addWarn(warnings,'info','Включена обфускация obfs='+obfs+(obfsPass?': пароль обфускации задан.':'.'));
+ if(mport) addWarn(warnings,'info','Указаны порты mport='+mport+': клиент может переключаться между ними.');
+ if(port!==443) addWarn(warnings,'info','Порт '+port+' отличается от 443. В некоторых сетях UDP 443 открыт, а другие порты закрыты.');
+ return {ok:true,protocol:'hy2',title:'Hysteria2',host:host,port:port,name:safeDecode(url.hash.slice(1)),rows:rows,warnings:warnings};
+}
+
+// ---------- Trojan ----------
+function parseTrojan(raw,url){
+ var warnings=[];
+ var host=cleanHost(url.hostname), port=parsePort(url.port);
+ if(!host) return {ok:false,error:'В ссылке Trojan не указан сервер.'};
+ if(!port) return {ok:false,error:'В ссылке Trojan не указан или некорректен порт.'};
+ var pass=safeDecode(url.username);
+ if(url.password) pass+=':'+safeDecode(url.password);
+ if(!pass) return {ok:false,error:'В ссылке Trojan не указан пароль (часть до @).'};
+ var p=url.searchParams;
+ var sec=(p.get('security')||'tls').toLowerCase();
+ var type=(p.get('type')||'tcp').toLowerCase();
+ var sni=p.get('sni')||p.get('peer')||'';
+ var insecure=isTrue(p.get('allowInsecure'))||isTrue(p.get('insecure'));
+ var fp=p.get('fp')||'';
+ var rows=[
+  {label:'Протокол',value:'Trojan'+(sec==='tls'?' (TLS)':'')},
+  {label:'Сервер',value:host},
+  {label:'Порт',value:String(port)},
+  {label:'Пароль',value:pass,secret:true},
+  {label:'Security',value:sec},
+  {label:'SNI',value:sni||'не указан'},
+  {label:'Транспорт',value:type},
+  {label:'Отпечаток TLS (fp)',value:fp||'не указан'}
+ ];
+ if(sec==='none'||sec==='') addWarn(warnings,'warn','TLS отключён (security=none): Trojan без TLS не маскируется под HTTPS.');
+ else { addWarn(warnings,'ok','TLS включён: ссылка маскируется под HTTPS.'); }
+ if(sec!=='none'&&!sni) addWarn(warnings,'warn','SNI не указан: без домена маскировки TLS-соединение может выделяться.');
+ if(insecure) addWarn(warnings,'bad','Отключена проверка сертификата (allowInsecure/insecure=1): соединение уязвимо к перехвату.');
+ if(port!==443) addWarn(warnings,'info','Порт '+port+' отличается от 443. В белых списках обычно доступен только TCP 443.');
+ if(type==='ws'||type==='grpc') addWarn(warnings,'info','Транспорт '+type+': проверьте, что path/serviceName совпадают с настройками сервера.');
+ return {ok:true,protocol:'trojan',title:'Trojan',host:host,port:port,name:safeDecode(url.hash.slice(1)),rows:rows,warnings:warnings};
+}
+
+// ---------- Shadowsocks ----------
+var SS_WEAK=['rc4','rc4-md5','table','des-cbc','bf-cfb','cast5-cfb','aes-128-cfb','aes-192-cfb','aes-256-cfb','chacha20','salsa20','camellia-128-cfb','camellia-192-cfb','camellia-256-cfb'];
+var SS_STRONG=['aes-128-gcm','aes-192-gcm','aes-256-gcm','chacha20-ietf-poly1305','xchacha20-ietf-poly1305','2022-blake3-aes-128-gcm','2022-blake3-aes-256-gcm','2022-blake3-chacha20-poly1305'];
+function parseSS(raw){
+ var warnings=[];
+ var s=raw.slice(5); // после ss://
+ var hashIdx=s.indexOf('#'), name='';
+ if(hashIdx>=0){ name=safeDecode(s.slice(hashIdx+1)); s=s.slice(0,hashIdx); }
+ var qIdx=s.indexOf('?'), query='';
+ if(qIdx>=0){ query=s.slice(qIdx+1); s=s.slice(0,qIdx); }
+ if(s.indexOf('@')<0){
+  try{ s=decodeB64(s); }catch(e){ return {ok:false,error:'Не удалось декодировать Shadowsocks-ссылку: проверьте, что она скопирована целиком.'}; }
+ }
+ var at=s.lastIndexOf('@');
+ if(at<0) return {ok:false,error:'В ссылке Shadowsocks не найден разделитель @ между методом/паролем и сервером.'};
+ var userinfo=s.slice(0,at), hostport=s.slice(at+1);
+ try{ userinfo=safeDecode(userinfo); }catch(e){}
+ var dec=userinfo;
+ if(userinfo.indexOf(':')<0){
+  try{ dec=decodeB64(userinfo); }catch(e){ return {ok:false,error:'Не удалось декодировать логин Shadowsocks (method:password).'}; }
+ }
+ var c=dec.indexOf(':');
+ if(c<0) return {ok:false,error:'В логине Shadowsocks нет разделителя method:password.'};
+ var method=dec.slice(0,c).trim().toLowerCase(), pass=dec.slice(c+1);
+ if(!method||!pass) return {ok:false,error:'В ссылке Shadowsocks не указан метод или пароль.'};
+ var m=hostport.match(/^\[([^\]]+)\]:(\d+)$/)||hostport.match(/^([^:]+):(\d+)$/);
+ if(!m) return {ok:false,error:'Не удалось разобрать сервер и порт Shadowsocks.'};
+ var host=cleanHost(m[1]), port=parsePort(m[2]);
+ if(!port) return {ok:false,error:'Некорректный порт Shadowsocks.'};
+ var params={};
+ if(query){ query.split('&').forEach(function(kv){ var eq=kv.indexOf('='); var k=eq>=0?kv.slice(0,eq):kv, v=eq>=0?kv.slice(eq+1):''; try{ params[decodeURIComponent(k)]=decodeURIComponent(v.replace(/\+/g,' ')); }catch(e){ params[k]=v; } }); }
+ var plugin=params.plugin||'';
+ var rows=[
+  {label:'Протокол',value:'Shadowsocks'},
+  {label:'Сервер',value:host},
+  {label:'Порт',value:String(port)},
+  {label:'Метод',value:method},
+  {label:'Пароль',value:pass,secret:true},
+  {label:'Плагин',value:plugin||'не указан'}
+ ];
+ if(SS_WEAK.indexOf(method)>=0) addWarn(warnings,'bad','Метод '+method+' устарел и не обеспечивает надёжное шифрование. Используйте AEAD или 2022-blake3.');
+ else if(SS_STRONG.indexOf(method)>=0) addWarn(warnings,'ok','Метод '+method+' современный: поддерживает AEAD или 2022-blake3.');
+ else addWarn(warnings,'warn','Метод '+method+' не из списка проверенных. Убедитесь, что ваш клиент его поддерживает и что метод не устарел.');
+ addWarn(warnings,'info','Shadowsocks не маскируется под TLS: в белых списках он может быть заметен для DPI. Для таких сетей надёжнее VLESS Reality на TCP 443.');
+ if(plugin) addWarn(warnings,'info','Указан плагин '+plugin+': он должен быть установлен в клиенте с теми же параметрами.');
+ if(port!==443) addWarn(warnings,'info','Порт '+port+' отличается от 443. В белых списках обычно доступен только TCP 443.');
+ return {ok:true,protocol:'ss',title:'Shadowsocks',host:host,port:port,name:name,rows:rows,warnings:warnings};
+}
+
+// ---------- MTProto ----------
+function parseMtproto(raw,url){
+ var warnings=[];
+ var p=url.searchParams;
+ var server=cleanHost(p.get('server')), port=parsePort(p.get('port'));
+ var secret=(p.get('secret')||'').trim().toLowerCase();
+ if(!server) return {ok:false,error:'В ссылке прокси не указан сервер (server).'};
+ if(!port) return {ok:false,error:'В ссылке прокси не указан или некорректен порт.'};
+ if(!secret) return {ok:false,error:'В ссылке прокси не указан секрет (secret).'};
+ var isFake=false, domain='';
+ var rows=[
+  {label:'Протокол',value:'MTProto-прокси'},
+  {label:'Сервер',value:server},
+  {label:'Порт',value:String(port)}
+ ];
+ if(!/^[0-9a-f]+$/.test(secret)){
+  addWarn(warnings,'bad','Секрет должен быть hex-строкой (только 0-9 и a-f). Проверьте, что ссылка скопирована целиком.');
+ } else if(secret.indexOf('ee')===0){
+  isFake=true;
+  if(secret.length<34){ addWarn(warnings,'bad','FakeTLS-секрет слишком короткий: после ee должно идти 16 байт (32 hex) и hex домена.'); }
+  else{
+   var domHex=secret.slice(34);
+   if(!domHex){ addWarn(warnings,'warn','В FakeTLS-секрете не указан домен маскировки: он должен идти после ee и 32 hex.'); }
+   else{
+    domain=hexToStr(domHex)||'';
+    if(domain&&domainOk(domain)){ rows.push({label:'Домен маскировки',value:domain}); addWarn(warnings,'ok','FakeTLS включён: прокси маскируется под TLS к домену '+domain+'.'); }
+    else{ rows.push({label:'Домен маскировки',value:hexToStr(domHex)||'не декодируется'}); addWarn(warnings,'warn','Не удалось декодировать домен из FakeTLS-секрета. Возможно, ссылка повреждена.'); }
+   }
+  }
+  rows[0].value='MTProto-прокси (FakeTLS)';
+ } else if(secret.indexOf('dd')===0||secret.length===32){
+  addWarn(warnings,'warn','Простой секрет без FakeTLS: трафик прокси заметнее для DPI. Для маскировки используйте FakeTLS-секрет (ee + 16 байт + домен в hex).');
+  rows[0].value='MTProto-прокси (простой секрет)';
+ } else{
+  addWarn(warnings,'warn','Необычный формат секрета: ожидается 32 hex-символа (простой секрет) или ee + 16 байт + hex домена (FakeTLS).');
+ }
+ rows.push({label:'Секрет',value:secret,secret:true});
+ if(port!==443) addWarn(warnings,'info','Порт '+port+' отличается от 443. В некоторых сетях Telegram-прокси лучше работает на 443.');
+ return {ok:true,protocol:'mtproto',title:rows[0].value,host:server,port:port,name:'',rows:rows,warnings:warnings};
+}
+
+// ---------- общий парсер ----------
+function parseLink(raw){
+ var s=String(raw||'').trim();
+ if(!s) return {ok:false,error:'Вставьте VPN-ссылку: vless://, hysteria2://, hy2://, trojan://, ss:// или t.me/proxy.'};
+ if(/\s/.test(s)) return {ok:false,error:'Ссылка содержит пробелы или переносы строк. Скопируйте её целиком одной строкой.'};
+ var lower=s.toLowerCase();
+ if(lower.indexOf('vless://')===0){
+  var u1; try{ u1=new URL(s); }catch(e){ return {ok:false,error:'Не удалось разобрать ссылку VLESS: проверьте формат URL.'}; }
+  return parseVless(s,u1);
+ }
+ if(lower.indexOf('hysteria2://')===0||lower.indexOf('hy2://')===0){
+  var u2; try{ u2=new URL(s); }catch(e){ return {ok:false,error:'Не удалось разобрать ссылку Hysteria2: проверьте формат URL.'}; }
+  return parseHy2(s,u2);
+ }
+ if(lower.indexOf('trojan://')===0){
+  var u3; try{ u3=new URL(s); }catch(e){ return {ok:false,error:'Не удалось разобрать ссылку Trojan: проверьте формат URL.'}; }
+  return parseTrojan(s,u3);
+ }
+ if(lower.indexOf('ss://')===0) return parseSS(s);
+ if(lower.indexOf('https://t.me/proxy')===0||lower.indexOf('http://t.me/proxy')===0||lower.indexOf('https://telegram.me/proxy')===0||lower.indexOf('tg://proxy')===0){
+  var u4; try{ u4=new URL(s); }catch(e){ return {ok:false,error:'Не удалось разобрать ссылку прокси: проверьте параметры server, port и secret.'}; }
+  return parseMtproto(s,u4);
+ }
+ return {ok:false,error:'Формат ссылки не распознан. Поддерживаются vless://, hysteria2://, hy2://, trojan://, ss://, t.me/proxy и tg://proxy.'};
+}
+
+// ---------- отрисовка ----------
+function verdictFor(warnings){
+ var bad=0,warn=0;
+ warnings.forEach(function(w){ if(w.level==='bad') bad++; else if(w.level==='warn') warn++; });
+ if(bad>0) return {cls:'bad',title:'Есть опасные настройки',text:'Исправьте опасные пункты ниже, прежде чем пользоваться ссылкой.'};
+ if(warn>0) return {cls:'warn',title:'Есть замечания',text:'Ссылка разобрана, но на некоторые параметры стоит обратить внимание.'};
+ return {cls:'ok',title:'Выглядит нормально',text:'Опасных настроек не найдено. Проверьте сеть и подключайтесь.'};
+}
+function renderPlaceholder(){ resultBody.innerHTML='<div class="placeholder">Вставьте ссылку и нажмите «Разобрать ссылку». Здесь появятся параметры подключения, предупреждения и советы.</div>'; }
+function renderResult(parsed,show){
+ lastParsed=parsed; lastError=null;
+ var v=verdictFor(parsed.warnings);
+ var rows=parsed.rows.map(function(r){
+  var val=r.secret&&!show?mask(r.value):r.value;
+  return '<tr><td>'+esc(r.label)+(r.secret?'<span class="sec-tag">секрет</span>':'')+'</td><td>'+esc(val)+'</td></tr>';
+ }).join('');
+ var labelMap={bad:'Опасно',warn:'Замечание',info:'Совет',ok:'ОК'};
+ var chks=parsed.warnings.map(function(w){
+  return '<li class="chk '+w.level+'"><span class="tag">'+labelMap[w.level]+'</span><span>'+esc(w.text)+'</span></li>';
+ }).join('');
+ resultBody.innerHTML='<div class="verdict-head"><h2 class="verdict-title"><span class="proto">'+esc(parsed.title)+'</span><span class="badge '+v.cls+'">'+v.title+'</span></h2></div>'
+  +'<p class="addr"><b>'+esc(parsed.host)+'</b>:'+parsed.port+(parsed.name?' · '+esc(parsed.name):'')+'</p>'
+  +'<p class="note" style="margin:0 0 12px">'+esc(v.text)+'</p>'
+  +'<div class="detail-tools"><span style="font-size:12.5px;color:var(--muted)">Параметры подключения</span>'
+  +'<label class="toggle"><input type="checkbox" id="showSecrets"'+(show?' checked':'')+'>Показать секреты</label></div>'
+  +'<div class="table-wrap"><table class="dtable"><thead><tr><th>Параметр</th><th>Значение</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+  +'<ul class="checks">'+chks+'</ul>'
+  +'<div class="result-actions"><button type="button" class="btn btn-ghost btn-sm" id="copySummary">Скопировать сводку без секретов</button>'
+  +(parsed.protocol==='vless'?'<a class="btn btn-ghost btn-sm" href="https://staxbern.github.io/reality-master/" target="_blank" rel="noopener">Reality-Мастер</a>':'')
+  +(parsed.protocol==='hy2'?'<a class="btn btn-ghost btn-sm" href="https://staxbern.github.io/hysteria2-master/" target="_blank" rel="noopener">Hysteria2-Мастер</a><a class="btn btn-ghost btn-sm" href="https://staxbern.github.io/udp-doctor/" target="_blank" rel="noopener">Проверить UDP</a>':'')
+  +(parsed.protocol==='mtproto'?'<a class="btn btn-ghost btn-sm" href="https://staxbern.github.io/mtproto-master/" target="_blank" rel="noopener">MTProto-Мастер</a>':'')
+  +'</div>';
+ var toggle=$('showSecrets');
+ if(toggle){ toggle.addEventListener('change',function(){ showSecrets=toggle.checked; renderResult(lastParsed,showSecrets); }); }
+ var copy=$('copySummary');
+ if(copy){ copy.addEventListener('click',function(){
+  var lines=['Конфиг-Доктор: '+parsed.title+': '+v.title, parsed.host+':'+parsed.port, ''];
+  parsed.rows.forEach(function(r){ if(!r.secret) lines.push(r.label+': '+r.value); });
+  lines.push(''); lines.push('Проверки:');
+  parsed.warnings.forEach(function(w){ lines.push('- ['+labelMap[w.level]+'] '+w.text); });
+  lines.push(''); lines.push('Проверено в Конфиг-Докторе: https://staxbern.github.io/tools/config-doctor.html');
+  copyToClipboard(lines.join('\n'),copy);
+ }); }
+}
+function copyToClipboard(text,btn){
+ function done(ok){ var orig=btn.getAttribute('data-label')||btn.textContent; btn.setAttribute('data-label',orig); btn.textContent=ok?'Скопировано':'Не удалось'; btn.classList.toggle('done',ok); setTimeout(function(){ btn.textContent=orig; btn.classList.remove('done'); },1700); }
+ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){done(true);}).catch(fallback); } else fallback();
+ function fallback(){ var ok=false; try{ var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); document.body.removeChild(ta); }catch(e){ ok=false; } done(ok); }
+}
+function renderError(msg){
+ lastParsed=null; lastError=msg;
+ resultBody.innerHTML='<div class="verdict-head"><h2 class="verdict-title"><span class="proto">Не удалось разобрать</span><span class="badge bad">Ошибка</span></h2></div>'
+  +'<ul class="checks"><li class="chk bad"><span class="tag">Ошибка</span><span>'+esc(msg)+'</span></li></ul>'
+  +'<p class="note" style="margin-top:12px">Проверьте, что ссылка скопирована целиком, начинается с поддерживаемой схемы и не содержит пробелов. Секреты в ссылке не отправляются на сервер.</p>';
+}
+
+// ---------- обработчики ----------
+function doParse(){
+ input.classList.remove('err');
+ stale.classList.remove('show');
+ var parsed=parseLink(input.value);
+ if(!parsed.ok){ input.classList.add('err'); renderError(parsed.error); }
+ else { input.classList.remove('err'); renderResult(parsed,showSecrets); }
+}
+$('parseBtn').addEventListener('click',doParse);
+$('linkInput').addEventListener('keydown',function(e){ if((e.ctrlKey||e.metaKey)&&e.key==='Enter') doParse(); });
+$('linkInput').addEventListener('input',function(){
+ if(lastParsed||lastError){ stale.classList.add('show'); }
+ input.classList.remove('err');
+});
+$('clearInput').addEventListener('click',function(){
+ input.value=''; input.classList.remove('err'); stale.classList.remove('show'); lastParsed=null; lastError=null; renderPlaceholder(); input.focus();
+});
+document.querySelectorAll('.sample').forEach(function(b){
+ b.addEventListener('click',function(){
+  var key=b.getAttribute('data-sample');
+  input.value=SAMPLES[key]||'';
+  stale.classList.remove('show');
+  doParse();
+ });
+});
+renderPlaceholder();
+})();
+</script>
+</body>
+</html>

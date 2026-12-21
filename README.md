@@ -24,6 +24,7 @@
 | Trust VPN · Помощник | Диагностика подключения, база знаний и инструкции | https://staxbern.github.io/trust-vpn-help/ |
 | mt-proxy.world | Бесплатные MTProto-прокси для Telegram | https://mt-proxy.world/ |
 | MTProto-Мастер | Генератор секрета, ссылки и конфигов MTProto-прокси (mtg) | https://staxbern.github.io/mtproto-master/ |
+| Конфиг-Доктор | Разбор и проверка VPN-ссылок, поиск опасных настроек | https://staxbern.github.io/tools/config-doctor.html |
 | VPN-Словарь | 46 терминов о VPN, сетях и блокировках с поиском | https://staxbern.github.io/vpn-dictionary/ |
 | Скорость-Доктор | Тест скорости до и после VPN, ping, download, upload | https://staxbern.github.io/speed-doctor/ |
 | Приватность-Доктор | Чек-лист из 25 шагов для защиты аккаунтов и сети | https://staxbern.github.io/privacy-doctor/ |

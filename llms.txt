@@ -18,6 +18,7 @@
 - [Trust VPN · Помощник](https://staxbern.github.io/trust-vpn-help/): диагностика подключения, база знаний и инструкции для устройств.
 - [mt-proxy.world](https://mt-proxy.world/): бесплатные MTProto-прокси для Telegram.
 - [MTProto-Мастер](https://staxbern.github.io/mtproto-master/): генератор FakeTLS-секрета, ссылки t.me/proxy и команд запуска mtg.
+- [Конфиг-Доктор](https://staxbern.github.io/tools/config-doctor.html): разбор и проверка VPN-ссылок VLESS Reality, Hysteria2, Trojan, Shadowsocks и MTProto.
 - [VPN-Словарь](https://staxbern.github.io/vpn-dictionary/): 46 терминов о VPN, сетях и обходе блокировок простыми словами.
 - [Trust VPN · Калькулятор тарифа](https://staxbern.github.io/trust-vpn-calculator/): подбор тарифа по числу устройств, цена за место и за 12 месяцев.
 - [Скорость-Доктор](https://staxbern.github.io/speed-doctor/): тест скорости интернета до и после VPN, сравнение замеров.
