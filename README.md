@@ -31,7 +31,7 @@
 | Заявка-Мастер | Конструктор обращения в поддержку Trust VPN | https://staxbern.github.io/support-master/ |
 | Протокол-Квиз | Квиз из 5 вопросов: VLESS Reality, gRPC или Hysteria2 | https://staxbern.github.io/protocol-quiz/ |
 | VPS-Мастер | Генератор базового скрипта настройки VPS для VPN | https://staxbern.github.io/vps-master/ |
-| Утечка-Доктор | Проверка пароля по базе Pwned Passwords (k-anonymity) | https://staxbern.github.io/tools/leak-doctor.html |
+| Утечка-Доктор | Проверка пароля по базе Pwned Passwords (k-anonymity) | https://staxbern.github.io/leak-doctor/ |
 | Часы-Доктор | Проверка точности времени для VPN и TLS | https://staxbern.github.io/tools/clock-doctor.html |
 | Выбор-Гид | VPN, прокси, MTProto или Tor: подбор по задаче и сравнение | https://staxbern.github.io/tools/choice-guide.html |
 | Страны-Гид Trust VPN | 9 стран серверов и подбор локации под задачу | https://staxbern.github.io/tools/countries-guide.html |
