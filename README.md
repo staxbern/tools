@@ -45,6 +45,7 @@
 | Порт-Гид | Справочник 28 портов VPN и сервисов с поиском | https://staxbern.github.io/tools/port-guide.html |
 | Подсеть-Мастер | Калькулятор IPv4-подсетей, CIDR и масок | https://staxbern.github.io/tools/subnet-master.html |
 | Трафик-Мастер | Калькулятор расхода интернет-трафика в месяц | https://staxbern.github.io/tools/traffic-master.html |
+| SEO-Доктор | Проверка метатегов, title, description и Open Graph по HTML | https://staxbern.github.io/tools/seo-doctor.html |
 | VPN-Словарь | 46 терминов о VPN, сетях и блокировках с поиском | https://staxbern.github.io/vpn-dictionary/ |
 | Скорость-Доктор | Тест скорости до и после VPN, ping, download, upload | https://staxbern.github.io/speed-doctor/ |
 | Приватность-Доктор | Чек-лист из 25 шагов для защиты аккаунтов и сети | https://staxbern.github.io/privacy-doctor/ |
