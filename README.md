@@ -41,7 +41,7 @@
 | Фишинг-Доктор | Тест из 10 ситуаций на распознавание фишинга | https://staxbern.github.io/phishing-doctor/ |
 | DNSSEC-Доктор | Проверка DNSSEC, DNSKEY и DS домена через DoH | https://staxbern.github.io/dnssec-doctor/ |
 | MTU-Доктор | Калькулятор MTU и MSS для VPN, PPPoE и WireGuard | https://staxbern.github.io/mtu-doctor/ |
-| Telegram-Доктор | Чек-лист из 12 шагов по безопасности и приватности Telegram | https://staxbern.github.io/tools/telegram-doctor.html |
+| Telegram-Доктор | Чек-лист из 12 шагов по безопасности и приватности Telegram | https://staxbern.github.io/telegram-doctor/ |
 | Порт-Гид | Справочник 28 портов VPN и сервисов с поиском | https://staxbern.github.io/tools/port-guide.html |
 | Подсеть-Мастер | Калькулятор IPv4-подсетей, CIDR и масок | https://staxbern.github.io/tools/subnet-master.html |
 | Трафик-Мастер | Калькулятор расхода интернет-трафика в месяц | https://staxbern.github.io/tools/traffic-master.html |
