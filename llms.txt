@@ -1,0 +1,16 @@
+# Инструменты Эльдархана
+
+> Все проекты в одном месте: VPN-генераторы, панель управления, тесты сети, пароли и гайды.
+
+## Проекты
+
+- [WG-Мастер](https://staxbern.github.io/wg-master/): генератор конфигов AmneziaWG и WireGuard, 18 гайдов.
+- [Reality-Мастер](https://staxbern.github.io/reality-master/): генератор конфигов VLESS Reality (Xray), 7 гайдов.
+- [Hysteria2-Мастер](https://staxbern.github.io/hysteria2-master/): генератор конфигов Hysteria2, 5 гайдов.
+- [VPN-Панель](https://staxbern.github.io/vpn-panel/): веб-панель управления AmneziaWG / WireGuard сервером (Python, open source).
+- [DPI-Тест](https://staxbern.github.io/dpi-test/): проверка доступности популярных сервисов в вашей сети.
+- [IP-Доктор](https://staxbern.github.io/ip-doctor/): проверка IP, утечки WebRTC и параметров браузера.
+- [Пароль-Мастер](https://staxbern.github.io/password-master/): генератор паролей и проверка стойкости.
+- [Trust VPN Гид](https://staxbern.github.io/trust-vpn-guide/): статьи о белых списках, VLESS Reality и Hysteria2.
+- [mt-proxy.world](https://mt-proxy.world/): бесплатные MTProto-прокси для Telegram.
+- [Trust VPN](https://t.me/trust_vpn_robot?start=seo): готовый VPN, 3 дня бесплатно.

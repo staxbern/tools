@@ -1,0 +1,29 @@
+# Инструменты Эльдархана: хаб всех проектов
+
+**Открыть: [staxbern.github.io/tools](https://staxbern.github.io/tools/)**
+
+Единая страница со всеми проектами: фильтры по категориям, описания, ссылки на сайты и GitHub.
+
+> **Реклама.** [Trust VPN](https://t.me/trust_vpn_robot?start=seo): 40+ серверов в 9 странах, VLESS Reality, gRPC и Hysteria2, 3 дня бесплатно.
+
+## Проекты в хабе
+
+| Проект | Что делает | Ссылка |
+|---|---|---|
+| WG-Мастер | Генератор конфигов AmneziaWG и WireGuard, 18 гайдов | https://staxbern.github.io/wg-master/ |
+| Reality-Мастер | Генератор конфигов VLESS Reality (Xray), 7 гайдов | https://staxbern.github.io/reality-master/ |
+| Hysteria2-Мастер | Генератор конфигов Hysteria2, 5 гайдов | https://staxbern.github.io/hysteria2-master/ |
+| VPN-Панель | Веб-панель управления AmneziaWG / WireGuard сервером | https://staxbern.github.io/vpn-panel/ |
+| DPI-Тест | Проверка доступности популярных сервисов | https://staxbern.github.io/dpi-test/ |
+| IP-Доктор | Проверка IP, утечки WebRTC и браузера | https://staxbern.github.io/ip-doctor/ |
+| Пароль-Мастер | Генератор паролей и проверка стойкости | https://staxbern.github.io/password-master/ |
+| Trust VPN Гид | Статьи о белых списках и обходе блокировок | https://staxbern.github.io/trust-vpn-guide/ |
+| mt-proxy.world | Бесплатные MTProto-прокси для Telegram | https://mt-proxy.world/ |
+
+## Как устроено
+
+Один статический `index.html` (CSS и JS внутри), без бэкенда. Фильтр по категориям: VPN и обход, Проверка сети, Безопасность, Гайды.
+
+## Лицензия
+
+MIT.
