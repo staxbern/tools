@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPS-Мастер: базовый скрипт настройки VPS для VPN и прокси (Ubuntu, Debian)</title>
+<meta name="description" content="Соберите bash-скрипт для свежего VPS: обновления, синхронизация времени, фаервол ufw, BBR, fail2ban, Docker и опциональное отключение пароля SSH. Скрипт не выполняется на сайте: скопируйте, проверьте и запустите на своём сервере.">
+<meta name="keywords" content="настройка vps для vpn, скрипт настройки vps, ufw, bbr, fail2ban, docker на vps, защита ssh, подготовка сервера для vless, vps ubuntu debian, базовый скрипт сервера">
+<meta property="og:title" content="VPS-Мастер: базовый скрипт для VPS под VPN и прокси">
+<meta property="og:description" content="Обновления, ufw, BBR, fail2ban, Docker и SSH: соберите скрипт под свой сервер и скачайте .sh.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://staxbern.github.io/tools/vps-master.html">
+<link rel="canonical" href="https://staxbern.github.io/tools/vps-master.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050b16'/%3E%3Crect x='12' y='14' width='40' height='14' rx='4' fill='none' stroke='%2322d3ee' stroke-width='5'/%3E%3Crect x='12' y='36' width='40' height='14' rx='4' fill='none' stroke='%2322d3ee' stroke-width='5'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%23fb923c'/%3E%3Ccircle cx='21' cy='43' r='3' fill='%23fb923c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b16;--bg2:#0b1426;--panel:#0f1c33;--panel2:#152645;--line:rgba(103,232,249,.16);--ink:#f0f9ff;--muted:#94a3b8;--dim:#64748b;--acc:#22d3ee;--cta:#fb923c;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--radius:16px;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(700px 320px at 85% -5%,rgba(34,211,238,.14),transparent 70%),radial-gradient(500px 300px at 0% 35%,rgba(251,146,60,.08),transparent 70%),var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit;cursor:pointer}::selection{background:var(--acc);color:#04212b}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(5,11,22,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:10px;padding:12px 0}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.02em}.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}.logo-mark svg{width:21px;height:21px}.logo em{font-style:normal;color:var(--acc)}
+.top .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;border:1px solid transparent;cursor:pointer;transition:transform .12s,background .2s,border-color .2s;text-align:center}.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.btn-cta{background:var(--cta);color:#2b1000}.btn-cta:hover{background:#fdba74}.btn-acc{background:var(--acc);color:#04212b}.btn-acc:hover{background:#67e8f9}.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn-ghost:hover{border-color:var(--acc);color:var(--acc)}.btn-sm{padding:9px 13px;font-size:13px;border-radius:10px}.btn.done{border-color:rgba(52,211,153,.55);color:var(--ok)}.row{display:flex;flex-wrap:wrap;gap:8px}
+.hero{padding:34px 0 18px}.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 8px}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.06;letter-spacing:-.03em;margin:0 0 14px;font-weight:800;max-width:860px;text-wrap:balance}h1 em{font-style:normal;color:var(--acc)}
+.lead{color:#cbd5e1;font-size:clamp(1rem,1.6vw,1.12rem);margin:0;max-width:780px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;min-width:0}.card h2{font-size:1.15rem;margin:0 0 5px;letter-spacing:-.01em}.card .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:16px;align-items:start;margin-bottom:16px}.grid2>*{min-width:0}
+.field{margin-bottom:12px}.field label.lbl{display:block;font-size:13px;font-weight:700;color:#dbe3ee;margin-bottom:5px}.input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;outline:none;color:var(--ink);display:block}.input:focus{border-color:var(--acc)}.input.err{border-color:var(--bad)}
+.hint{color:var(--dim);font-size:12px;margin:5px 0 0;line-height:1.5}.hint.bad{color:var(--bad)}
+.opts{display:grid;gap:7px;margin-bottom:4px}.opt{display:flex;align-items:flex-start;gap:9px;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;cursor:pointer;transition:border-color .15s;line-height:1.45}.opt:hover{border-color:var(--acc)}.opt input{accent-color:var(--acc);width:17px;height:17px;flex:none;margin-top:2px;cursor:pointer}.opt b{display:block;font-size:13.5px;color:#e2e8f0;font-weight:700}.opt span{display:block;font-size:12px;color:var(--muted)}.opt.warnopt{border-color:rgba(251,191,36,.25)}.opt.warnopt:has(input:checked){border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.05)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 13px}.preset{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700;color:var(--muted);transition:border-color .15s,color .15s}.preset:hover{border-color:var(--acc);color:var(--acc)}
+.warnbox{display:none;margin:10px 0 0;padding:11px 13px;border-radius:12px;border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.07);color:#fde68a;font-size:12.5px;line-height:1.55}.warnbox.show{display:block}
+.codecard{background:linear-gradient(160deg,#142946,#0a1427);border:1px solid rgba(34,211,238,.35);border-radius:15px;padding:17px;position:sticky;top:74px}.code-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}.code-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);font-weight:700}.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;border-radius:8px;padding:4px 8px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);font-family:var(--mono);white-space:nowrap}.badge.ok{color:var(--ok);border-color:rgba(52,211,153,.35)}
+pre.script{margin:0 0 11px;background:#071120;border:1px solid var(--line);border-radius:12px;padding:13px;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:#bae6fd;white-space:pre;overflow:auto;max-height:430px;tab-size:2}
+.code-acts{display:flex;flex-wrap:wrap;gap:8px}.code-acts .btn{flex:1;min-width:140px}
+.code-note{margin:10px 0 0;font-size:12px;color:var(--dim);line-height:1.55}.code-note code{font-family:var(--mono);font-size:11.5px;color:#a5f3fc}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 16px}.tips .item{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.tips h3{font-size:15px;margin:0 0 6px}.tips p{margin:0;color:#b6c2d4;font-size:13.5px}.tips a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:9px}.steps li{counter-increment:st;position:relative;padding-left:38px;font-size:13.5px;color:#cbd5e1;line-height:1.55;min-width:0}.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:8px;background:var(--acc);color:#04212b;font-size:12px;font-weight:800;display:grid;place-items:center}.steps{counter-reset:st}.steps a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}
+.cta-box{padding:20px;border-radius:16px;border:1px solid rgba(251,146,60,.4);background:linear-gradient(150deg,#13233d,#0a1222);display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}.cta-box .txt{flex:1;min-width:250px}.cta-box b{display:block;font-size:1.15rem;margin-bottom:4px}.cta-box p{margin:0;color:#cbd5e1;font-size:13.5px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.glink{display:flex;flex-direction:column;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 14px;transition:border-color .15s}.glink:hover{border-color:var(--acc)}.glink b{font-size:14px}.glink span{color:var(--muted);font-size:12.5px}
+footer{margin-top:26px;border-top:1px solid var(--line);padding:20px 0 34px;color:var(--dim);font-size:12.5px;line-height:1.8}footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}footer a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.codecard{position:static}.tips{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.links{grid-template-columns:minmax(0,1fr)}.top .btn-ghost{display:none}.top .logo em{display:none}.hero{padding-top:24px}.card{padding:16px}.codecard{padding:15px}.cta-box{padding:16px}.logo{font-size:16px}pre.script{font-size:11px}.code-acts .btn{min-width:0;flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"VPS-Мастер","url":"https://staxbern.github.io/tools/vps-master.html","applicationCategory":"DeveloperApplication","operatingSystem":"Ubuntu, Debian","inLanguage":"ru-RU","description":"Генератор базового bash-скрипта для VPS: обновления, ufw, BBR, fail2ban, Docker и опциональное отключение пароля SSH. Скрипт не выполняется на сайте.","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Для каких систем подходит скрипт VPS-Мастера?","acceptedAnswer":{"@type":"Answer","text":"Скрипт рассчитан на Ubuntu 22.04, Ubuntu 24.04 и Debian 12 с пакетным менеджером apt, systemd и ufw. На других системах команды могут отличаться."}},
+{"@type":"Question","name":"Можно ли отключить пароль SSH одним нажатием?","acceptedAnswer":{"@type":"Answer","text":"Скрипт может добавить правило PasswordAuthentication no, но только если вы выбрали этот пункт. Включайте его лишь после того, как проверили вход по SSH-ключу в новой сессии: иначе можно потерять доступ к серверу."}},
+{"@type":"Question","name":"Что делает BBR?","acceptedAnswer":{"@type":"Answer","text":"BBR это алгоритм контроля перегрузки TCP. Он помогает лучше использовать канал при потерях пакетов и часто повышает скорость на нестабильных сетях. Включается через sysctl и работает на уровне ядра Linux."}},
+{"@type":"Question","name":"Выполняется ли скрипт на сайте?","acceptedAnswer":{"@type":"Answer","text":"Нет. VPS-Мастер только собирает текст bash-скрипта в браузере. Вы копируете или скачиваете файл, проверяете его и запускаете на своём сервере сами."}}]}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="14" width="40" height="14" rx="4" fill="none" stroke="#22d3ee" stroke-width="5"/><rect x="12" y="36" width="40" height="14" rx="4" fill="none" stroke="#22d3ee" stroke-width="5"/><circle cx="21" cy="21" r="3" fill="#fb923c"/><circle cx="21" cy="43" r="3" fill="#fb923c"/></svg></span><span>VPS<em>-Мастер</em></span></a>
+  <div class="spacer"></div>
+  <a class="btn btn-ghost btn-sm" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a>
+  <a class="btn btn-cta btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">3 дня бесплатно</a>
+</div></header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <p class="kicker">Ubuntu 22.04 / 24.04 · Debian 12 · ufw · BBR · fail2ban · Docker</p>
+    <h1>Подготовьте <em>VPS</em> для VPN и прокси</h1>
+    <p class="lead">Соберите базовый bash-скрипт для свежего сервера: обновления, синхронизация времени, фаервол ufw, BBR, fail2ban, Docker и при желании отключение пароля SSH. Скрипт ничего не выполняет на сайте: скопируйте или скачайте его, проверьте и запустите на своём VPS.</p>
+  </section>
+
+  <div class="grid2">
+    <section class="card" style="margin-bottom:0">
+      <h2>Параметры сервера</h2>
+      <p class="sub">Отметьте, что нужно именно вам. Настройки меняют готовый скрипт справа.</p>
+      <div class="presets" id="presets" role="group" aria-label="Пресеты">
+        <button type="button" class="preset" data-preset="base">Только база</button>
+        <button type="button" class="preset" data-preset="vpn">Для VPN</button>
+        <button type="button" class="preset" data-preset="mtproto">Для MTProto</button>
+      </div>
+      <div class="field">
+        <label class="lbl" for="sshPort">Порт SSH</label>
+        <input class="input" id="sshPort" type="text" inputmode="numeric" value="22" autocomplete="off" spellcheck="false">
+        <p class="hint" id="sshHint">Скрипт откроет этот порт в ufw, но не меняет sshd. Порт по умолчанию: 22.</p>
+      </div>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" id="optHttps" checked><span><b>Открыть TCP 443</b><span>VLESS Reality, gRPC, Trojan, MTProto FakeTLS</span></span></label>
+        <label class="opt"><input type="checkbox" id="optUdp" checked><span><b>Открыть UDP 443</b><span>Hysteria2, QUIC и HTTP/3</span></span></label>
+        <label class="opt"><input type="checkbox" id="optBbr" checked><span><b>Включить BBR</b><span>Алгоритм TCP для стабильной скорости на потерях</span></span></label>
+        <label class="opt"><input type="checkbox" id="optFail2ban" checked><span><b>Установить fail2ban</b><span>Защита SSH от перебора паролей</span></span></label>
+        <label class="opt"><input type="checkbox" id="optDocker" checked><span><b>Установить Docker</b><span>Нужен для MTProto-Мастера и контейнеров</span></span></label>
+        <label class="opt warnopt"><input type="checkbox" id="optSsh"><span><b>Отключить вход по паролю SSH</b><span>Только если вход по SSH-ключу уже проверен в новой сессии</span></span></label>
+      </div>
+      <div class="warnbox" id="sshWarn"><b>Осторожно:</b> сначала проверьте вход по SSH-ключу в отдельной новой сессии. Если отключить пароль без рабочего ключа, можно потерять доступ к серверу. В скрипте также останется вход по ключу для root (PermitRootLogin prohibit-password).</div>
+      <p class="hint" style="margin-top:12px">Поддерживаются Ubuntu 22.04, Ubuntu 24.04 и Debian 12. На других системах проверьте команды вручную. Скрипт запускается от root или через sudo.</p>
+    </section>
+
+    <aside class="codecard">
+      <div class="code-top"><span class="code-kicker">Готовый скрипт</span><span class="badge ok" id="stepBadge">6 шагов</span></div>
+      <pre class="script" id="scriptPreview" tabindex="0"></pre>
+      <div class="code-acts">
+        <button type="button" class="btn btn-acc" id="copyBtn">Скопировать скрипт</button>
+        <button type="button" class="btn btn-ghost" id="downloadBtn">Скачать .sh</button>
+      </div>
+      <p class="code-note">Запуск на сервере: <code>sudo bash vps-setup.sh</code>. Сначала прочитайте скрипт глазами: он меняет правила ufw, sysctl и устанавливает пакеты. После запуска проверьте <code>ufw status verbose</code> и откройте новую SSH-сессию, не закрывая текущую.</p>
+    </aside>
+  </div>
+
+  <section class="card">
+    <h2>Что делать после запуска</h2>
+    <ol class="steps">
+      <li>Откройте новую SSH-сессию и убедитесь, что вход работает. Только после этого закрывайте текущую сессию.</li>
+      <li>Поднимите нужный сервис: <a href="https://staxbern.github.io/reality-master/" target="_blank" rel="noopener">Reality-Мастер</a>, <a href="https://staxbern.github.io/hysteria2-master/" target="_blank" rel="noopener">Hysteria2-Мастер</a>, <a href="https://staxbern.github.io/mtproto-master/" target="_blank" rel="noopener">MTProto-Мастер</a> или <a href="https://staxbern.github.io/wg-master/" target="_blank" rel="noopener">WG-Мастер</a>.</li>
+      <li>Проверьте, что нужные порты слушают сервер: <code style="font-family:var(--mono);font-size:12px;color:#a5f3fc">ss -tulpn</code>, а правила фаервола открыты только для необходимого.</li>
+      <li>Проверьте конфигурацию клиентом и не публикуйте секреты и ссылки-ключи в открытых чатах. Если что-то не подключается, пройдите <a href="https://staxbern.github.io/tools/config-doctor.html" target="_blank" rel="noopener">Конфиг-Доктор</a> и <a href="https://staxbern.github.io/udp-doctor/" target="_blank" rel="noopener">UDP-Доктор</a>.</li>
+    </ol>
+  </section>
+
+  <section class="tips">
+    <div class="item"><h3>Свой VPS или готовый VPN?</h3><p>Свой сервер даёт контроль, но требует обслуживания и защиты. Если нужен готовый вариант, посмотрите <a href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">Trust VPN</a>: 40+ серверов в 9 странах и бесплатный тест на 3 дня.</p></div>
+    <div class="item"><h3>Фаервол не должен закрыть SSH</h3><p>Скрипт сначала разрешает выбранный порт SSH и только потом включает ufw. Если вы уже сменили порт в sshd, укажите новый порт в поле выше.</p></div>
+    <div class="item"><h3>Проверьте настройки генераторов</h3><p>Reality и gRPC работают по TCP 443, Hysteria2 по UDP 443, MTProto FakeTLS по TCP 443. Открывайте только те порты, которые реально используете.</p></div>
+  </section>
+
+  <div class="cta-box">
+    <div class="txt">
+      <b>Не хотите администрировать сервер?</b>
+      <p>Trust VPN уже готов: VLESS Reality, gRPC и Hysteria2, 40+ серверов в 9 странах, бесплатный тест на 3 дня. Если не подключается, Помощник и Заявка-Мастер помогут разобраться.</p>
+    </div>
+    <div class="row">
+      <a class="btn btn-cta" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">Открыть @trust_vpn_robot</a>
+      <a class="btn btn-ghost" href="https://staxbern.github.io/trust-vpn-help/" target="_blank" rel="noopener">Помощник</a>
+      <a class="btn btn-ghost" href="https://staxbern.github.io/tools/support-master.html" target="_blank" rel="noopener">Заявка-Мастер</a>
+    </div>
+  </div>
+
+  <section>
+    <h2 style="font-size:1.2rem;margin:0 0 10px">Связанные инструменты</h2>
+    <div class="links">
+      <a class="glink" href="https://staxbern.github.io/reality-master/" target="_blank" rel="noopener"><b>Reality-Мастер</b><span>Генератор конфигов VLESS Reality</span></a>
+      <a class="glink" href="https://staxbern.github.io/hysteria2-master/" target="_blank" rel="noopener"><b>Hysteria2-Мастер</b><span>Генератор конфигов Hysteria2</span></a>
+      <a class="glink" href="https://staxbern.github.io/mtproto-master/" target="_blank" rel="noopener"><b>MTProto-Мастер</b><span>Секрет, ссылка и команды для mtg</span></a>
+      <a class="glink" href="https://staxbern.github.io/wg-master/" target="_blank" rel="noopener"><b>WG-Мастер</b><span>Генератор конфигов AmneziaWG и WireGuard</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/config-doctor.html" target="_blank" rel="noopener"><b>Конфиг-Доктор</b><span>Разбор VPN-ссылок и опасных настроек</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener"><b>Все проекты</b><span>Хаб всех инструментов</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <div>VPS-Мастер · базовый скрипт настройки сервера для VPN и прокси. <a href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a> · <a href="https://github.com/staxbern/tools" target="_blank" rel="noopener">GitHub</a></div>
+  </footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var currentScript='';
+function opt(id){ return $(id).checked; }
+
+function readPort(){
+ var s=String($('sshPort').value||'').trim();
+ if(!/^\d{1,5}$/.test(s)) return null;
+ var n=+s; return (n>=1&&n<=65535)?n:null;
+}
+
+function buildScript(){
+ var port=readPort();
+ if(!port) return null;
+ var steps=[];
+ var base=['apt-get update','apt-get -y upgrade','apt-get -y install curl ca-certificates ufw','timedatectl set-ntp true'];
+ steps.push({title:'Обновление пакетов и синхронизация времени',body:base.join('\n')});
+ var fw=['ufw allow '+port+'/tcp'];
+ if(opt('optHttps')) fw.push('ufw allow 443/tcp');
+ if(opt('optUdp')) fw.push('ufw allow 443/udp');
+ fw.push('ufw --force enable','ufw status verbose');
+ steps.push({title:'Фаервол ufw',body:fw.join('\n')});
+ if(opt('optBbr')){
+  steps.push({title:'BBR для TCP',body:"cat > /etc/sysctl.d/99-bbr.conf <<'EOF'\nnet.core.default_qdisc=fq\nnet.ipv4.tcp_congestion_control=bbr\nEOF\nsysctl --system"});
+ }
+ if(opt('optFail2ban')){
+  steps.push({title:'fail2ban для SSH',body:"apt-get -y install fail2ban\ncat > /etc/fail2ban/jail.d/sshd.local <<'EOF'\n[sshd]\nenabled = true\nport = "+port+"\nmaxretry = 5\nbantime = 1h\nEOF\nsystemctl enable --now fail2ban\nsystemctl restart fail2ban"});
+ }
+ if(opt('optDocker')){
+  steps.push({title:'Docker',body:"if ! command -v docker >/dev/null 2>&1; then\n  curl -fsSL https://get.docker.com | sh\nfi\nsystemctl enable --now docker"});
+ }
+ if(opt('optSsh')){
+  steps.push({title:'Отключение пароля SSH (только при рабочем ключе!)',body:"cat > /etc/ssh/sshd_config.d/99-vps-master.conf <<'EOF'\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPubkeyAuthentication yes\nPermitRootLogin prohibit-password\nEOF\nsshd -t\nsystemctl reload ssh"});
+ }
+ var total=steps.length;
+ var lines=[
+  '#!/usr/bin/env bash',
+  '# VPS-Мастер: базовый скрипт для Ubuntu 22.04/24.04 и Debian 12.',
+  '# Проверьте скрипт перед запуском: sudo bash vps-setup.sh',
+  'set -euo pipefail',
+  '',
+  'if [ "$(id -u)" -ne 0 ]; then',
+  '  echo "Запустите скрипт от root или через sudo: sudo bash vps-setup.sh"',
+  '  exit 1',
+  'fi',
+  'export DEBIAN_FRONTEND=noninteractive',
+  ''
+ ];
+ steps.forEach(function(st,i){
+  lines.push('echo "['+(i+1)+'/'+total+'] '+st.title+'"');
+  lines.push(st.body);
+  lines.push('');
+ });
+ lines.push('echo "Готово. Проверьте: ufw status verbose, systemctl status fail2ban, docker --version"');
+ if(!opt('optSsh')){
+  lines.push('# Пароль SSH не отключался. Включайте отключение только после проверки входа по ключу.');
+ }
+ return lines.join('\n')+'\n';
+}
+
+function update(){
+ var port=readPort();
+ var hint=$('sshHint'), inp=$('sshPort');
+ if(!port){
+  inp.classList.add('err'); hint.className='hint bad'; hint.textContent='Порт SSH должен быть числом от 1 до 65535. Например, 22 или 2222.';
+  $('scriptPreview').textContent='Проверьте порт SSH: нужно число от 1 до 65535.';
+  $('copyBtn').disabled=true; $('downloadBtn').disabled=true; $('stepBadge').textContent='ошибка';
+  return;
+ }
+ inp.classList.remove('err'); hint.className='hint'; hint.textContent='Скрипт откроет этот порт в ufw, но не меняет sshd. Порт по умолчанию: 22.';
+ $('sshWarn').classList.toggle('show',opt('optSsh'));
+ var script=buildScript();
+ currentScript=script;
+ $('scriptPreview').textContent=script;
+ $('copyBtn').disabled=false; $('downloadBtn').disabled=false;
+ var steps=(script.match(/^echo "\[\d+\/\d+\]/gm)||[]).length;
+ $('stepBadge').textContent=steps+' '+plural(steps,'шаг','шага','шагов');
+}
+function plural(n,one,few,many){ var m10=n%10,m100=n%100; if(m10===1&&m100!==11) return one; if(m10>=2&&m10<=4&&(m100<12||m100>14)) return few; return many; }
+
+var PRESETS={
+ base:{https:false,udp:false,bbr:false,fail2ban:false,docker:false,ssh:false},
+ vpn:{https:true,udp:true,bbr:true,fail2ban:true,docker:true,ssh:false},
+ mtproto:{https:true,udp:false,bbr:true,fail2ban:true,docker:true,ssh:false}
+};
+function applyPreset(name){
+ var p=PRESETS[name]; if(!p) return;
+ $('optHttps').checked=p.https; $('optUdp').checked=p.udp; $('optBbr').checked=p.bbr; $('optFail2ban').checked=p.fail2ban; $('optDocker').checked=p.docker; $('optSsh').checked=p.ssh;
+ update();
+}
+$('presets').addEventListener('click',function(ev){ var b=ev.target.closest('.preset'); if(b) applyPreset(b.getAttribute('data-preset')); });
+['sshPort','optHttps','optUdp','optBbr','optFail2ban','optDocker','optSsh'].forEach(function(id){
+ $(id).addEventListener('input',update);
+ $(id).addEventListener('change',update);
+});
+
+function copyText(text,btn,orig){
+ function done(ok){ btn.textContent=ok?'Скопировано':'Не удалось'; btn.classList.toggle('done',ok); setTimeout(function(){ btn.textContent=orig; btn.classList.remove('done'); },1700); }
+ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){done(true);}).catch(fallback); } else fallback();
+ function fallback(){ var ok=false; try{ var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); document.body.removeChild(ta); }catch(e){ ok=false; } done(ok); }
+}
+$('copyBtn').addEventListener('click',function(){ if(!currentScript) return; copyText(currentScript,$('copyBtn'),'Скопировать скрипт'); });
+$('downloadBtn').addEventListener('click',function(){
+ if(!currentScript) return;
+ var port=readPort()||22;
+ var blob=new Blob([currentScript],{type:'text/x-shellscript;charset=utf-8'});
+ var url=URL.createObjectURL(blob), a=document.createElement('a');
+ a.href=url; a.download='vps-setup-'+port+'.sh'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+ setTimeout(function(){ URL.revokeObjectURL(url); },1500);
+});
+update();
+})();
+</script>
+</body>
+</html>
