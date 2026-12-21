@@ -23,6 +23,7 @@
 | Trust VPN · Мини-приложение | Проверка сети, подключение, IP/WebRTC и тарифы в Telegram | https://staxbern.github.io/trust-vpn-miniapp/ |
 | Trust VPN · Помощник | Диагностика подключения, база знаний и инструкции | https://staxbern.github.io/trust-vpn-help/ |
 | mt-proxy.world | Бесплатные MTProto-прокси для Telegram | https://mt-proxy.world/ |
+| MTProto-Мастер | Генератор секрета, ссылки и конфигов MTProto-прокси (mtg) | https://staxbern.github.io/mtproto-master/ |
 
 ## Как устроено
 

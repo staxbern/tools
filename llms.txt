@@ -17,4 +17,5 @@
 - [Trust VPN · Мини-приложение](https://staxbern.github.io/trust-vpn-miniapp/): проверка сети, подбор протокола, инструкции, IP и WebRTC, тарифы.
 - [Trust VPN · Помощник](https://staxbern.github.io/trust-vpn-help/): диагностика подключения, база знаний и инструкции для устройств.
 - [mt-proxy.world](https://mt-proxy.world/): бесплатные MTProto-прокси для Telegram.
+- [MTProto-Мастер](https://staxbern.github.io/mtproto-master/): генератор FakeTLS-секрета, ссылки t.me/proxy и команд запуска mtg.
 - [Trust VPN](https://t.me/trust_vpn_robot?start=seo): готовый VPN, 3 дня бесплатно.
