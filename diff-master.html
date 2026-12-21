@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дифф-Мастер: сравнение двух текстов и поиск различий</title>
+<meta name="description" content="Сравните два текста по строкам онлайн: добавленные строки подсвечиваются зелёным, удалённые красным, неизменённые серым. Игнорирование регистра и пробелов, статистика различий, копирование diff.">
+<meta name="keywords" content="сравнить два текста, diff онлайн, сравнение текстов построчно, найти различия в тексте, сравнить файлы онлайн, diff текста, сравнение списков, сравнить конфиги, текстовый diff">
+<meta property="og:title" content="Дифф-Мастер: сравнение двух текстов по строкам">
+<meta property="og:description" content="Вставьте два текста и получите различия: добавленные, удалённые и неизменённые строки, статистику и копирование diff.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://staxbern.github.io/tools/diff-master.html">
+<link rel="canonical" href="https://staxbern.github.io/tools/diff-master.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050b16'/%3E%3Crect x='10' y='16' width='14' height='32' rx='4' fill='%23fb7185'/%3E%3Crect x='40' y='16' width='14' height='32' rx='4' fill='%2334d399'/%3E%3Cpath d='M28 26h8M28 34h8M28 42h8' stroke='%2322d3ee' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b16;--bg2:#0b1426;--panel:#0f1c33;--panel2:#152645;--line:rgba(103,232,249,.16);--ink:#f0f9ff;--muted:#94a3b8;--dim:#64748b;--acc:#22d3ee;--cta:#fb923c;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--radius:16px;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(700px 320px at 85% -5%,rgba(34,211,238,.14),transparent 70%),radial-gradient(500px 300px at 0% 35%,rgba(251,146,60,.07),transparent 70%),var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit;cursor:pointer}::selection{background:var(--acc);color:#04212b}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(5,11,22,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:10px;padding:12px 0}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.02em}.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}.logo-mark svg{width:21px;height:21px}.logo em{font-style:normal;color:var(--acc)}
+.top .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;border:1px solid transparent;cursor:pointer;transition:transform .12s,background .2s,border-color .2s;text-align:center}.btn:hover{transform:translateY(-1px)}.btn-cta{background:var(--cta);color:#2b1000}.btn-cta:hover{background:#fdba74}.btn-acc{background:var(--acc);color:#04212b}.btn-acc:hover{background:#67e8f9}.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn-ghost:hover{border-color:var(--acc);color:var(--acc)}.btn-sm{padding:9px 13px;font-size:13px;border-radius:10px}.btn.done{border-color:rgba(52,211,153,.55);color:var(--ok)}.row{display:flex;flex-wrap:wrap;gap:8px}
+.hero{padding:34px 0 18px}.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 8px}
+h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.06;letter-spacing:-.03em;margin:0 0 14px;font-weight:800;max-width:880px;text-wrap:balance}h1 em{font-style:normal;color:var(--acc)}
+.lead{color:#cbd5e1;font-size:clamp(1rem,1.6vw,1.12rem);margin:0;max-width:820px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;min-width:0}.card h2{font-size:1.15rem;margin:0 0 5px;letter-spacing:-.01em}.card .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}.inputs>*{min-width:0}
+.field label.lbl{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:#dbe3ee;margin-bottom:5px}.field label.lbl small{font-family:var(--mono);font-size:10.5px;color:var(--dim);font-weight:500}
+textarea.input{width:100%;min-height:190px;resize:vertical;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-family:var(--mono);font-size:12.5px;line-height:1.55;outline:none;color:#e2e8f0;display:block;cursor:text;white-space:pre;overflow:auto}textarea.input:focus{border-color:var(--acc)}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:12px}.opt{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#cbd5e1;cursor:pointer}.opt input{width:17px;height:17px;accent-color:var(--acc);cursor:pointer}
+.hint{color:var(--dim);font-size:12px;margin:5px 0 0;line-height:1.5}
+.result{display:none}.result.show{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}.st{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}.st .k{font-size:11px;color:var(--muted);margin-bottom:2px;font-weight:600}.st b{font-family:var(--mono);font-size:1.2rem;color:#fff;letter-spacing:-.02em}.st.add b{color:var(--ok)}.st.del b{color:var(--bad)}.st.same b{color:var(--acc)}
+.simbar{height:9px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin-bottom:12px}.simbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width .3s ease;border-radius:999px}
+.diff{border:1px solid var(--line);border-radius:13px;background:var(--bg2);overflow:auto;max-height:560px;font-family:var(--mono);font-size:12.5px;line-height:1.55}
+.drow{display:grid;grid-template-columns:44px 44px 26px minmax(0,1fr);min-width:0;border-bottom:1px solid rgba(103,232,249,.07)}.drow:last-child{border-bottom:0}.drow .ln{text-align:right;padding:2px 7px;color:var(--dim);background:rgba(5,11,22,.35);user-select:none;font-size:11px;border-right:1px solid rgba(103,232,249,.07)}.drow .sg{text-align:center;font-weight:700;padding:2px 0;user-select:none}.drow .tx{padding:2px 10px;white-space:pre-wrap;word-break:break-word;color:#dbe3ee;min-width:0}
+.drow.add{background:rgba(52,211,153,.09)}.drow.add .sg{color:var(--ok)}.drow.add .tx{color:#bbf7d0}.drow.del{background:rgba(251,113,133,.09)}.drow.del .sg{color:var(--bad)}.drow.del .tx{color:#fecdd3}.drow.same .sg{color:var(--dim)}
+.drow.blocksep .tx{color:var(--dim);font-size:11px;padding-top:5px;padding-bottom:5px}
+.empty{display:none;padding:16px;border:1px dashed var(--line);border-radius:13px;color:var(--muted);font-size:13.5px;text-align:center;background:var(--panel)}.empty.show{display:block}
+.steps{counter-reset:st;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:11px}.steps li{counter-increment:st;position:relative;padding-left:36px;font-size:13.5px;color:#cbd5e1;line-height:1.6;min-width:0}.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:8px;background:var(--acc);color:#04212b;font-size:12px;font-weight:800;display:grid;place-items:center}.steps b{color:#fff}.steps code{font-family:var(--mono);font-size:11.5px;color:#a5f3fc;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;word-break:break-all}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}.tip{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.tip h3{font-size:14.5px;margin:0 0 6px}.tip p{margin:0;color:#b6c2d4;font-size:13.5px;line-height:1.55}
+.faq details{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:0 15px;margin-bottom:8px}.faq details[open]{border-color:rgba(34,211,238,.35)}.faq summary{cursor:pointer;list-style:none;padding:13px 26px 13px 0;font-weight:700;font-size:14.5px;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--acc);font-size:20px}.faq details[open] summary::after{content:"−"}.faq .a{color:#cbd5e1;font-size:13.5px;padding:0 0 14px;line-height:1.6}.faq .a p{margin:0 0 8px}.faq .a p:last-child{margin:0}.faq .a code{font-family:var(--mono);font-size:11.5px;color:#a5f3fc;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 4px;word-break:break-all}
+.cta-box{padding:20px;border-radius:16px;border:1px solid rgba(251,146,60,.4);background:linear-gradient(150deg,#13233d,#0a1222);display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}.cta-box .txt{flex:1;min-width:250px}.cta-box b{display:block;font-size:1.15rem;margin-bottom:4px}.cta-box p{margin:0;color:#cbd5e1;font-size:13.5px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.glink{display:flex;flex-direction:column;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 14px;transition:border-color .15s}.glink:hover{border-color:var(--acc)}.glink b{font-size:14px}.glink span{color:var(--muted);font-size:12.5px}
+footer{margin-top:26px;border-top:1px solid var(--line);padding:20px 0 34px;color:var(--dim);font-size:12.5px;line-height:1.8}footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}footer a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){.inputs{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tips{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.links{grid-template-columns:minmax(0,1fr)}.top .btn-ghost{display:none}.top .logo em{display:none}.hero{padding-top:24px}.card{padding:16px}.cta-box{padding:16px}.logo{font-size:16px}.drow{grid-template-columns:34px 34px 20px minmax(0,1fr)}.drow .ln{font-size:10px;padding:2px 4px}.drow .tx{padding:2px 6px;font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Дифф-Мастер","url":"https://staxbern.github.io/tools/diff-master.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"ru-RU","description":"Сравнение двух текстов по строкам: добавленные, удалённые и неизменённые строки, статистика различий, игнорирование регистра и пробелов, копирование diff.","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Как сравнить два текста по строкам?","acceptedAnswer":{"@type":"Answer","text":"Вставьте первый текст в поле «Было», второй в поле «Стало» и нажмите «Сравнить». Дифф-Мастер найдёт общие строки и покажет добавленные зелёным, удалённые красным, а неизменённые серым. Различия внутри строки не выделяются посимвольно, сравнение идёт по строкам."}},
+{"@type":"Question","name":"Что такое diff и алгоритм LCS?","acceptedAnswer":{"@type":"Answer","text":"Diff это список изменений между двумя версиями текста. В основе лежит поиск наибольшей общей подпоследовательности строк (LCS): строки, которые есть в обеих версиях, остаются неизменёнными, а остальные помечаются как удалённые или добавленные. Такой алгоритм используется в git и системах контроля версий."}},
+{"@type":"Question","name":"Чем отличаются режимы игнорирования регистра и пробелов?","acceptedAnswer":{"@type":"Answer","text":"При игнорировании регистра строки «Привет» и «привет» считаются одинаковыми. При игнорировании пробелов лишние пробелы по краям и повторяющиеся пробелы внутри строки не влияют на сравнение, но в результате показывается исходный текст."}},
+{"@type":"Question","name":"Можно ли сравнивать конфиги и списки?","acceptedAnswer":{"@type":"Answer","text":"Да, Дифф-Мастер подходит для конфигов, списков, таблиц и кода. Для JSON с разным форматированием включите игнорирование пробелов, но помните, что порядок строк и отличия в кавычках всё равно будут считаться различиями."}},
+{"@type":"Question","name":"Отправляются ли тексты на сервер?","acceptedAnswer":{"@type":"Answer","text":"Нет. Сравнение выполняется целиком в браузере, тексты никуда не передаются. Но не вставляйте в чужие онлайн-инструменты реальные пароли, ключи и конфиденциальные документы."}}
+]}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="16" width="14" height="32" rx="4" fill="#fb7185"/><rect x="40" y="16" width="14" height="32" rx="4" fill="#34d399"/><path d="M28 26h8M28 34h8M28 42h8" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/></svg></span><span>Дифф<em>-Мастер</em></span></a>
+  <div class="spacer"></div>
+  <a class="btn btn-ghost btn-sm" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a>
+  <a class="btn btn-cta btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">3 дня бесплатно</a>
+</div></header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <p class="kicker">Построчное сравнение · LCS · подсветка · статистика · игнор регистра</p>
+    <h1>Найдите различия в <em>двух текстах</em></h1>
+    <p class="lead">Вставьте старую и новую версию текста, списка или конфига. Дифф-Мастер сравнит их по строкам и покажет, что добавлено, что удалено и что осталось без изменений. Всё работает в браузере, тексты никуда не отправляются.</p>
+  </section>
+
+  <section class="card">
+    <h2>1. Два текста</h2>
+    <p class="sub">Тексты сравниваются построчно. Пустые строки тоже участвуют в сравнении.</p>
+    <div class="inputs">
+      <div class="field">
+        <label class="lbl" for="left">Было <small id="leftCount">0 строк</small></label>
+        <textarea class="input" id="left" spellcheck="false" autocomplete="off" placeholder="Вставьте исходный текст..."></textarea>
+      </div>
+      <div class="field">
+        <label class="lbl" for="right">Стало <small id="rightCount">0 строк</small></label>
+        <textarea class="input" id="right" spellcheck="false" autocomplete="off" placeholder="Вставьте новый текст..."></textarea>
+      </div>
+    </div>
+    <div class="opts">
+      <label class="opt" for="icase"><input type="checkbox" id="icase"> Игнорировать регистр</label>
+      <label class="opt" for="ispace"><input type="checkbox" id="ispace"> Игнорировать лишние пробелы</label>
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-acc" id="runBtn">Сравнить</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="swapBtn">Поменять местами</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="sampleBtn">Пример</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="clearBtn">Очистить</button>
+    </div>
+    <p class="hint" id="hint">Максимум 1200 строк в каждом тексте. Сравнение идёт по строкам, символы внутри строки не выделяются.</p>
+  </section>
+
+  <section class="result" id="result" aria-live="polite">
+    <section class="card">
+      <h2>2. Различия</h2>
+      <p class="sub" id="resultSub"></p>
+      <div class="stats">
+        <div class="st add"><div class="k">Добавлено строк</div><b id="stAdd">0</b></div>
+        <div class="st del"><div class="k">Удалено строк</div><b id="stDel">0</b></div>
+        <div class="st same"><div class="k">Без изменений</div><b id="stSame">0</b></div>
+        <div class="st"><div class="k">Совпадение</div><b id="stSim">0%</b></div>
+      </div>
+      <div class="simbar" aria-hidden="true"><i id="simBar"></i></div>
+      <div class="diff" id="diff"></div>
+      <div class="empty" id="noDiff">Тексты совпадают: различий по строкам не найдено.</div>
+      <div class="row" style="margin-top:12px"><button type="button" class="btn btn-ghost btn-sm" id="copyBtn">Скопировать diff</button></div>
+      <p class="hint">Копируется текстовый diff в формате <code>- удалённые</code>, <code>+ добавленные</code> и <code>  неизменённые</code> строки.</p>
+    </section>
+  </section>
+
+  <section class="card">
+    <h2>Как это работает</h2>
+    <ol class="steps">
+      <li><b>Деление на строки.</b> Оба текста разбиваются по переносам строк. Пустые строки тоже считаются строками.</li>
+      <li><b>Нормализация.</b> Если включено игнорирование регистра или пробелов, для сравнения строки приводятся к нижнему регистру и очищаются от лишних пробелов, а в результате показывается исходный вид.</li>
+      <li><b>Поиск общей подпоследовательности.</b> Алгоритм LCS находит наибольшее число одинаковых строк, идущих в одном порядке. Эти строки считаются неизменёнными.</li>
+      <li><b>Удалённые и добавленные.</b> Строки, которых нет в другой версии, помечаются как удалённые (минус) и добавленные (плюс). Порядок внутри блока изменений сохраняется.</li>
+      <li><b>Статистика.</b> Считается число добавленных, удалённых и неизменённых строк, процент совпадения и рисуется текстовый diff.</li>
+    </ol>
+  </section>
+
+  <section class="tips">
+    <div class="tip"><h3>Сравнение списков</h3><p>Вставьте два списка задач или таблицу и сразу увидите, какие строки пропали, а какие появились. Полезно для проверки чек-листов и правок.</p></div>
+    <div class="tip"><h3>Порядок строк</h3><p>Если поменять две одинаковые строки местами, diff покажет удаление и добавление. Если порядок не важен, сначала отсортируйте списки.</p></div>
+    <div class="tip"><h3>Конфиги и код</h3><p>Для конфигов с разными отступами включите игнорирование пробелов. В коде отступы важны, поэтому там лучше сравнивать без нормализации.</p></div>
+  </section>
+
+  <section class="faq">
+    <h2 style="font-size:1.2rem;margin:0 0 10px">Частые вопросы о сравнении текстов</h2>
+    <details><summary>Как сравнить два текста по строкам?</summary><div class="a"><p>Вставьте первый текст в поле «Было», второй в поле «Стало» и нажмите «Сравнить». Дифф-Мастер найдёт общие строки и покажет добавленные зелёным, удалённые красным, а неизменённые серым. Различия внутри строки не выделяются посимвольно, сравнение идёт по строкам.</p></div></details>
+    <details><summary>Что такое diff и алгоритм LCS?</summary><div class="a"><p>Diff это список изменений между двумя версиями текста. В основе лежит поиск наибольшей общей подпоследовательности строк (LCS): строки, которые есть в обеих версиях, остаются неизменёнными, а остальные помечаются как удалённые или добавленные. Такой алгоритм используется в git и системах контроля версий.</p></div></details>
+    <details><summary>Чем отличаются режимы игнорирования регистра и пробелов?</summary><div class="a"><p>При игнорировании регистра строки «Привет» и «привет» считаются одинаковыми. При игнорировании пробелов лишние пробелы по краям и повторяющиеся пробелы внутри строки не влияют на сравнение, но в результате показывается исходный текст.</p></div></details>
+    <details><summary>Можно ли сравнивать конфиги и списки?</summary><div class="a"><p>Да, Дифф-Мастер подходит для конфигов, списков, таблиц и кода. Для JSON с разным форматированием включите игнорирование пробелов, но помните, что порядок строк и отличия в кавычках всё равно будут считаться различиями.</p></div></details>
+    <details><summary>Отправляются ли тексты на сервер?</summary><div class="a"><p>Нет. Сравнение выполняется целиком в браузере, тексты никуда не передаются. Но не вставляйте в чужие онлайн-инструменты реальные пароли, ключи и конфиденциальные документы.</p></div></details>
+  </section>
+
+  <div class="cta-box">
+    <div class="txt">
+      <b>Сравниваете конфиги VPN или вставляете ключи?</b>
+      <p>Trust VPN: 40+ серверов в 9 странах, протоколы VLESS Reality, gRPC и Hysteria2, бесплатный тест на 3 дня. А проверить безопасность конфига можно в Конфиг-Докторе.</p>
+    </div>
+    <div class="row">
+      <a class="btn btn-cta" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">Открыть @trust_vpn_robot</a>
+      <a class="btn btn-ghost" href="https://staxbern.github.io/config-doctor/" target="_blank" rel="noopener">Конфиг-Доктор</a>
+      <a class="btn btn-ghost" href="https://staxbern.github.io/tools/unicode-doctor.html" target="_blank" rel="noopener">Юникод-Доктор</a>
+    </div>
+  </div>
+
+  <section>
+    <h2 style="font-size:1.2rem;margin:0 0 10px">Связанные инструменты</h2>
+    <div class="links">
+      <a class="glink" href="https://staxbern.github.io/config-doctor/" target="_blank" rel="noopener"><b>Конфиг-Доктор</b><span>Разбор VPN-ссылок и опасных настроек</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/unicode-doctor.html" target="_blank" rel="noopener"><b>Юникод-Доктор</b><span>Скрытые символы, homoglyph и очистка текста</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/seo-doctor.html" target="_blank" rel="noopener"><b>SEO-Доктор</b><span>Проверка метатегов по HTML страницы</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/port-guide.html" target="_blank" rel="noopener"><b>Порт-Гид</b><span>28 портов VPN и сервисов с поиском</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/file-doctor.html" target="_blank" rel="noopener"><b>Файл-Доктор</b><span>Время загрузки и Мбит/с в МБ/с</span></a>
+      <a class="glink" href="https://staxbern.github.io/tools/" target="_blank" rel="noopener"><b>Все проекты</b><span>Хаб всех инструментов</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <div>Дифф-Мастер · построчное сравнение двух текстов. <a href="https://staxbern.github.io/tools/" target="_blank" rel="noopener">Все проекты</a> · <a href="https://github.com/staxbern/tools" target="_blank" rel="noopener">GitHub</a></div>
+  </footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var MAX_LINES=1200;
+function splitLines(s){
+ if(s==='') return [];
+ return s.replace(/\r\n?/g,'\n').replace(/\n$/,'').split('\n');
+}
+function normLine(line,ic,is){
+ var t=line;
+ if(is) t=t.trim().replace(/\s+/g,' ');
+ if(ic) t=t.toLowerCase();
+ return t;
+}
+function run(){
+ var leftRaw=$('left').value, rightRaw=$('right').value;
+ $('leftCount').textContent=splitLines(leftRaw).length+' строк';
+ $('rightCount').textContent=splitLines(rightRaw).length+' строк';
+ var A=splitLines(leftRaw), B=splitLines(rightRaw);
+ if(!A.length&&!B.length){
+  $('hint').textContent='Вставьте хотя бы один текст, чтобы сравнить.'; $('hint').style.color='var(--bad)';
+  $('result').classList.remove('show'); return;
+ }
+ $('hint').textContent='Максимум 1200 строк в каждом тексте. Сравнение идёт по строкам, символы внутри строки не выделяются.'; $('hint').style.color='';
+ if(A.length>MAX_LINES||B.length>MAX_LINES){
+  $('hint').textContent='Слишком большой текст: максимум '+MAX_LINES+' строк в каждом поле (сейчас '+A.length+' и '+B.length+').';
+  $('hint').style.color='var(--bad)'; $('result').classList.remove('show'); return;
+ }
+ var ic=$('icase').checked, is=$('ispace').checked;
+ var n=A.length, m=B.length;
+ var NA=new Array(n), NB=new Array(m);
+ for(var i=0;i<n;i++) NA[i]=normLine(A[i],ic,is);
+ for(var j=0;j<m;j++) NB[j]=normLine(B[j],ic,is);
+ // LCS lengths
+ var dp=new Array(n+1);
+ for(var r=0;r<=n;r++){ dp[r]=new Uint16Array(m+1); }
+ for(var i2=n-1;i2>=0;i2--){
+  var row=dp[i2], next=dp[i2+1];
+  for(var j2=m-1;j2>=0;j2--){
+   row[j2]=NA[i2]===NB[j2]?next[j2+1]+1:Math.max(next[j2],row[j2+1]);
+  }
+ }
+ // backtrack -> ops {type:'same'|'del'|'add', text, oldNo, newNo}
+ var ops=[], oi=0, nj=0, aOld=1, bNew=1;
+ while(oi<n&&nj<m){
+  if(NA[oi]===NB[nj]){ ops.push({type:'same',oa:A[oi],ob:B[nj],a:aOld,b:bNew}); oi++;nj++;aOld++;bNew++; }
+  else if(dp[oi+1][nj]>=dp[oi][nj+1]){ ops.push({type:'del',oa:A[oi],a:aOld,b:''}); oi++;aOld++; }
+  else { ops.push({type:'add',ob:B[nj],a:'',b:bNew}); nj++;bNew++; }
+ }
+ while(oi<n){ ops.push({type:'del',oa:A[oi],a:aOld,b:''}); oi++;aOld++; }
+ while(nj<m){ ops.push({type:'add',ob:B[nj],a:'',b:bNew}); nj++;bNew++; }
+ // group: reorder within a change hunk so dels come before adds? LCS backtracking may interleave; display as produced but compact hunk: collect consecutive non-same, separate dels then adds.
+ var grouped=[];
+ for(var k=0;k<ops.length;){
+  if(ops[k].type==='same'){ grouped.push(ops[k]); k++; continue; }
+  var dels=[], adds=[];
+  while(k<ops.length&&ops[k].type!=='same'){ if(ops[k].type==='del') dels.push(ops[k]); else adds.push(ops[k]); k++; }
+  dels.concat(adds).forEach(function(x){ grouped.push(x); });
+ }
+ var add=0,del=0,same=0, html='', plain='';
+ grouped.forEach(function(op){
+  var oldNo=op.a||'', newNo=op.b||'', sign='', tx='', cls='';
+  if(op.type==='same'){ same++; sign=' '; tx=op.oa; cls='same'; plain+='  '+tx+'\n'; }
+  else if(op.type==='del'){ del++; sign='-'; tx=op.oa; cls='del'; plain+='- '+tx+'\n'; }
+  else { add++; sign='+'; tx=op.ob; cls='add'; plain+='+ '+tx+'\n'; }
+  html+='<div class="drow '+cls+'"><div class="ln">'+oldNo+'</div><div class="ln">'+newNo+'</div><div class="sg">'+sign+'</div><div class="tx">'+(tx===''?'&nbsp;':esc(tx))+'</div></div>';
+ });
+ $('stAdd').textContent=String(add); $('stDel').textContent=String(del); $('stSame').textContent=String(same);
+ var total=Math.max(1,add+del+same);
+ var sim=Math.round((same/total)*100);
+ $('stSim').textContent=sim+'%'; $('simBar').style.width=sim+'%';
+ $('diff').innerHTML=html;
+ $('noDiff').classList.toggle('show',add===0&&del===0);
+ $('resultSub').textContent='Строк в «Было»: '+n+', в «Стало»: '+m+'. Добавлено: '+add+', удалено: '+del+', без изменений: '+same+'.';
+ $('copyBtn').dataset.report=plain;
+ $('result').classList.add('show');
+}
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function updateCounts(){
+ $('leftCount').textContent=splitLines($('left').value).length+' строк';
+ $('rightCount').textContent=splitLines($('right').value).length+' строк';
+}
+$('runBtn').addEventListener('click',run);
+['icase','ispace'].forEach(function(id){ $(id).addEventListener('change',function(){ if($('result').classList.contains('show')) run(); }); });
+$('left').addEventListener('input',updateCounts); $('right').addEventListener('input',updateCounts);
+$('swapBtn').addEventListener('click',function(){
+ var a=$('left').value; $('left').value=$('right').value; $('right').value=a; updateCounts(); if($('result').classList.contains('show')) run();
+});
+$('sampleBtn').addEventListener('click',function(){
+ $('left').value='Сервер: Нидерланды\nПорт: 443\nПротокол: VLESS Reality\nПроверка: включена\nЛишняя строка\nПользователь: admin\nПароль: admin';
+ $('right').value='Сервер: Германия\nПорт: 443\nПротокол: VLESS Reality\nПроверка: включена\nПользователь: admin\nПароль: длинный-случайный-пароль\nДвухфакторная защита: включена';
+ $('icase').checked=false; $('ispace').checked=false; updateCounts(); run();
+});
+$('clearBtn').addEventListener('click',function(){
+ $('left').value=''; $('right').value=''; updateCounts(); $('result').classList.remove('show');
+ $('hint').textContent='Максимум 1200 строк в каждом тексте. Сравнение идёт по строкам, символы внутри строки не выделяются.'; $('hint').style.color='';
+});
+$('copyBtn').addEventListener('click',function(){
+ var btn=$('copyBtn'), text=btn.dataset.report||'';
+ function done(ok){ btn.textContent=ok?'Скопировано':'Не удалось скопировать'; btn.classList.toggle('done',ok); setTimeout(function(){ btn.textContent='Скопировать diff'; btn.classList.remove('done'); },1700); }
+ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){done(true);}).catch(fallback); } else fallback();
+ function fallback(){ var ok=false; try{ var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); document.body.removeChild(ta); }catch(e){ ok=false; } done(ok); }
+});
+updateCounts();
+})();
+</script>
+</body>
+</html>
