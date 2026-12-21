@@ -26,7 +26,7 @@
 - [Протокол-Квиз](https://staxbern.github.io/protocol-quiz/): квиз из 5 вопросов и рекомендация протокола VLESS Reality, gRPC или Hysteria2.
 - [VPS-Мастер](https://staxbern.github.io/vps-master/): генератор bash-скрипта для VPS: обновления, ufw, BBR, fail2ban, Docker, SSH.
 - [Утечка-Доктор](https://staxbern.github.io/leak-doctor/): проверка пароля по Pwned Passwords через k-anonymity и локальная оценка стойкости.
-- [Часы-Доктор](https://staxbern.github.io/tools/clock-doctor.html): проверка точности времени по UTC, расхождение с серверами и инструкции по синхронизации.
+- [Часы-Доктор](https://staxbern.github.io/clock-doctor/): проверка точности времени по UTC, расхождение с серверами и инструкции по синхронизации.
 - [Выбор-Гид](https://staxbern.github.io/tools/choice-guide.html): VPN, прокси, MTProto-прокси или Tor: подбор по задаче, таблица сравнения и мифы.
 - [Страны-Гид Trust VPN](https://staxbern.github.io/tools/countries-guide.html): 9 стран серверов Trust VPN и подбор локации под задачу.
 - [Клиент-Гид](https://staxbern.github.io/client-guide/): какое приложение выбрать для ключа Trust VPN: Hiddify, v2rayN, Streisand, sing-box.
